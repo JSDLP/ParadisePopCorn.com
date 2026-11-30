@@ -2931,7 +2931,46 @@ html.occ-von,html.occ-von body{overflow:hidden}
 /* ===== Partículas de temporada ===== */
 .pp-part{position:fixed;inset:0;pointer-events:none;z-index:3}
 @media (prefers-reduced-motion:reduce){.pp-part{display:none}}
-</style><style>.sx-es{display:grid;gap:6px;margin:10px 0 4px}.sx-es select{width:100%;box-sizing:border-box;padding:11px 12px;border-radius:12px;border:1px solid rgba(255,200,61,.45);background:rgba(0,0,0,.3);color:#fff1e6;font:inherit;font-weight:700}</style></head>
+</style><style>.sx-es{display:grid;gap:6px;margin:10px 0 4px}.sx-es select{width:100%;box-sizing:border-box;padding:11px 12px;border-radius:12px;border:1px solid rgba(255,200,61,.45);background:rgba(0,0,0,.3);color:#fff1e6;font:inherit;font-weight:700}</style><style id="pp-sw-sol">
+/* Interruptor sol y luna (prendido = día con sol · apagado = noche con luna) */
+html body .sw.ds{width:76px;height:34px;flex:none}
+html body .sw.ds span{overflow:hidden;border:0!important;border-radius:999px;isolation:isolate;
+ background:linear-gradient(180deg,#3a3c46,#2a2c34)!important;
+ box-shadow:inset 0 3px 6px rgba(0,0,0,.45),inset 0 -2px 3px rgba(255,255,255,.08),0 2px 0 rgba(255,255,255,.18),0 4px 10px rgba(0,0,0,.35)!important;transition:background .9s ease!important;animation:none!important}
+html body .sw.ds span::before,html body .sw.ds span::after{display:none!important}
+.sw.ds i,.sw.ds b{position:absolute;display:block;pointer-events:none;font-style:normal}
+.sw.ds .dy{inset:0;border-radius:inherit;background:linear-gradient(180deg,#2f6fe0,#4f8ef0);opacity:0;transition:opacity .9s ease .05s}
+.sw.ds .ha{width:110px;height:110px;top:50%;margin-top:-55px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.16) 0 30%,rgba(255,255,255,.1) 30% 50%,rgba(255,255,255,.06) 50% 70%,transparent 70%);transition:transform 1s cubic-bezier(.55,0,.25,1)}
+.sw.ds .st{inset:0;opacity:1;transition:opacity .5s ease .25s,transform 1s cubic-bezier(.55,0,.25,1);
+ background:radial-gradient(circle at 14% 26%,#fff 0 1px,transparent 1.6px),radial-gradient(circle at 30% 70%,#fff 0 .9px,transparent 1.5px),radial-gradient(circle at 44% 30%,rgba(255,255,255,.8) 0 .7px,transparent 1.3px),radial-gradient(circle at 22% 50%,rgba(255,255,255,.7) 0 .6px,transparent 1.2px),radial-gradient(circle at 52% 78%,rgba(255,255,255,.7) 0 .6px,transparent 1.2px)}
+.sw.ds .st::before,.sw.ds .st::after{content:"";position:absolute;width:7px;height:7px;background:#fff;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:swTw 2.4s ease-in-out infinite}
+.sw.ds .st::before{left:9px;top:6px}.sw.ds .st::after{left:26px;top:19px;width:6px;height:6px;animation-delay:-1.2s}
+@keyframes swTw{0%,100%{opacity:.4;transform:scale(.7)}50%{opacity:1;transform:scale(1)}}
+.sw.ds .sun{left:4px;top:4px;width:26px;height:26px;border-radius:50%;z-index:3;
+ background:radial-gradient(circle at 35% 30%,#ffe27a,#ffcd2a 45%,#f5b300 80%);box-shadow:inset -2px -3px 4px rgba(190,110,0,.35),inset 2px 2px 3px rgba(255,255,255,.5),0 1px 3px rgba(0,0,0,.25);
+ transform:translate(-8px,34px) rotate(-30deg);transition:transform 1s cubic-bezier(.55,0,.25,1)}
+.sw.ds .moon{right:4px;top:4px;width:26px;height:26px;border-radius:50%;z-index:3;
+ background:radial-gradient(circle at 62% 30%,rgba(120,120,128,.9) 0 3.6px,transparent 4.2px),radial-gradient(circle at 28% 52%,rgba(130,130,138,.85) 0 2.4px,transparent 3px),radial-gradient(circle at 58% 72%,rgba(120,120,128,.9) 0 2px,transparent 2.6px),radial-gradient(circle at 70% 82%,rgba(120,120,128,.8) 0 1.4px,transparent 2px),radial-gradient(circle at 40% 35%,#e9e9ee,#c6c6cc 60%,#a7a7ae);
+ box-shadow:inset -2px -3px 4px rgba(0,0,0,.25),inset 2px 2px 3px rgba(255,255,255,.6),0 1px 3px rgba(0,0,0,.35);
+ transform:translate(0,0);transition:transform 1s cubic-bezier(.55,0,.25,1) .08s}
+.sw.ds .cb,.sw.ds .cf{left:0;right:0;bottom:0;height:34px;z-index:2;transform:translateY(30px);transition:transform 1s cubic-bezier(.55,0,.25,1)}
+.sw.ds .cb{background:radial-gradient(circle at 44% 70%,rgba(190,215,255,.75) 0 8px,transparent 8.5px),radial-gradient(circle at 62% 58%,rgba(190,215,255,.75) 0 9px,transparent 9.5px),radial-gradient(circle at 80% 44%,rgba(190,215,255,.75) 0 9px,transparent 9.5px),radial-gradient(circle at 98% 30%,rgba(190,215,255,.75) 0 10px,transparent 10.5px);transition-delay:.04s}
+.sw.ds .cf{z-index:4;background:radial-gradient(circle at 34% 112%,#fff 0 9px,transparent 9.5px),radial-gradient(circle at 52% 96%,#fff 0 10px,transparent 10.5px),radial-gradient(circle at 70% 82%,#fff 0 10px,transparent 10.5px),radial-gradient(circle at 88% 66%,#fff 0 10px,transparent 10.5px),radial-gradient(circle at 104% 50%,#fff 0 11px,transparent 11.5px);filter:drop-shadow(0 -1px 1px rgba(40,80,160,.25))}
+.sw.ds .ha{left:-38px;transform:translateX(42px)}
+/* prendido = día */
+.sw.ds input:checked+span .dy{opacity:1}
+.sw.ds input:checked+span .sun{transform:none;transition-delay:.08s}
+.sw.ds input:checked+span .moon{transform:translate(4px,36px) rotate(30deg);transition-delay:0s}
+.sw.ds input:checked+span .cb,.sw.ds input:checked+span .cf{transform:none;transition-delay:.12s}
+.sw.ds input:checked+span .cb{transition-delay:.16s}
+.sw.ds input:checked+span .st{opacity:0;transform:translateY(-10px);transition-delay:0s}
+.sw.ds input:checked+span .ha{transform:none}
+.sw.ds input:active+span .sun{transform:scale(.92)}
+.sw.ds input:not(:checked):active+span .moon{transform:scale(.92)}
+.sw.ds input:focus-visible+span{outline:3px solid #fff4c2;outline-offset:2px}
+.sw.ds input:disabled+span{filter:saturate(.7) brightness(.9)}
+@media (prefers-reduced-motion:reduce){.sw.ds *{transition-duration:.01s!important;animation:none!important}}
+</style></head>
 <body>
 <style>/* ===== Intro Paradise Owner ===== */
 #poi{position:fixed;inset:0;z-index:99;background:radial-gradient(110% 80% at 50% 44%,#161616 0%,#070707 55%,#000 100%);overflow:hidden;font-family:"Bricolage Grotesque",Helvetica Neue,Arial,sans-serif;color:#fff}
@@ -3438,6 +3477,15 @@ html.poi-on,html.poi-on body{overflow:hidden!important}
               <div class="vt-acts"><button type="button" class="ghost" data-vt-cancel>Cancelar</button><button type="submit" class="go" data-vt-save>Publicar votación 🚀</button></div>
             </form>
           </div>
+        </div>
+      </section>
+
+      <section class="dsec" data-ot="cartelera" data-solo-dueno data-rgx aria-labelledby="t-rgx">
+        <h3 class="dsec-t" id="t-rgx"><span>Regala y comparte 🎁</span></h3>
+        <p class="pr-intro">La tarjeta de regalo y «Comparte tu favorito» de tu página principal. Prende o apaga la sección completa; tu página se actualiza sola.</p>
+        <div class="vt vtx rgx">
+          <div class="vtx-sw"><span class="vtx-ic" aria-hidden="true">🎁</span><div><b>Mostrar «Regala y comparte»</b><small data-rgx-t>Tus clientes pueden regalar y compartir su favorito</small></div><label class="sw"><input type="checkbox" data-rgx-on checked><span></span><em class="sr">Mostrar Regala y comparte</em></label></div>
+          <p class="msg" data-rgx-msg hidden></p>
         </div>
       </section>
 
@@ -6257,7 +6305,7 @@ return {QRCode:require('./index'),L:require('./QRErrorCorrectLevel')}})();
   });
   /* ---------- Promociones ---------- */
   var MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
-  var PR=$('[data-pr]'),prCargado=false,PR_VOTA={activa:true};window.ppPrVota=function(v){if(v)PR_VOTA=v;return PR_VOTA};
+  var PR=$('[data-pr]'),prCargado=false,PR_VOTA={activa:true};window.ppPrVota=function(v){if(v)PR_VOTA=v;return PR_VOTA};var PR_REGALA={activa:true};window.ppPrRegala=function(v){if(v)PR_REGALA=v;return PR_REGALA};
   (function(){var base=PR&&PR.elements.d_sabor;if(!base)return;[1,2,3,4,5].forEach(function(i){var sel=PR.elements['t_s'+i];if(!sel||sel.options.length)return;sel.innerHTML='<option value="">— Elige un sabor —</option>'+base.innerHTML;sel.value=''})})();
   function cap(t){return t.charAt(0).toUpperCase()+t.slice(1)}
   function prVista(){
@@ -6280,7 +6328,7 @@ return {QRCode:require('./index'),L:require('./QRErrorCorrectLevel')}})();
     f.a_activa.checked=!!c.aviso.activa;f.a_texto.value=c.aviso.texto||'';var r=PR.querySelector('[name=a_estilo][value="'+(c.aviso.estilo||'info')+'"]');if(r)r.checked=true;
     var tp=c.top||{},ts=tp.sabores||[];f.t_activa.checked=!!tp.activa;
     [1,2,3,4,5].forEach(function(i){var sel=f['t_s'+i],v=ts[i-1]||'';if(v&&!Array.prototype.some.call(sel.options,function(o){return o.value===v})){var o=document.createElement('option');o.textContent=v;sel.appendChild(o)}sel.value=v});
-    f.w_activa.checked=!!(c.muro&&c.muro.activa);f.r_activa.checked=!(c.rifa&&c.rifa.activa===false);f.rx_activa.checked=!(c.ruleta&&c.ruleta.activa===false);f.fx_activa.checked=!(c.fotos&&c.fotos.activa===false);f.s_n.value=(c.sabores&&c.sabores.n)||40;(function(){var r=(c.club&&c.club.metas&&c.club.niveles)?c.club:{metas:[6,10,15],niveles:[5,7,10]};f.c_m1.value=r.metas[0];f.c_m2.value=r.metas[1];f.c_m3.value=r.metas[2];f.c_n1.value=r.niveles[0];f.c_n2.value=r.niveles[1];f.c_n3.value=r.niveles[2];if(c.club&&window.ppReglas)ppReglas(c.club)})();PR_VOTA=c.vota||PR_VOTA;f.d_color.value=(c.dosx1&&c.dosx1.color)||'#d10f1f';f.g_color.value=(c.gourmet&&c.gourmet.color)||'#6b2a9e';f.m_color.value=(c.mes&&c.mes.color)||'#ffc83d';if(window.ppClrSync)ppClrSync();
+    f.w_activa.checked=!!(c.muro&&c.muro.activa);f.r_activa.checked=!(c.rifa&&c.rifa.activa===false);f.rx_activa.checked=!(c.ruleta&&c.ruleta.activa===false);f.fx_activa.checked=!(c.fotos&&c.fotos.activa===false);f.s_n.value=(c.sabores&&c.sabores.n)||40;(function(){var r=(c.club&&c.club.metas&&c.club.niveles)?c.club:{metas:[6,10,15],niveles:[5,7,10]};f.c_m1.value=r.metas[0];f.c_m2.value=r.metas[1];f.c_m3.value=r.metas[2];f.c_n1.value=r.niveles[0];f.c_n2.value=r.niveles[1];f.c_n3.value=r.niveles[2];if(c.club&&window.ppReglas)ppReglas(c.club)})();PR_VOTA=c.vota||PR_VOTA;PR_REGALA=c.regala||PR_REGALA;f.d_color.value=(c.dosx1&&c.dosx1.color)||'#d10f1f';f.g_color.value=(c.gourmet&&c.gourmet.color)||'#6b2a9e';f.m_color.value=(c.mes&&c.mes.color)||'#ffc83d';if(window.ppClrSync)ppClrSync();
     var g=c.gourmet||{activa:true,precios:[35,65,130,200],fin:''},gpz=g.precios||[35,65,130,200];f.g_activa.checked=!!g.activa;
     [1,2,3,4].forEach(function(i){f['g_p'+i].value=gpz[i-1]||''});f.g_fin.value=g.fin||'';
     prVista();
@@ -6306,7 +6354,7 @@ return {QRCode:require('./index'),L:require('./QRErrorCorrectLevel')}})();
     var cm=[f.c_m1,f.c_m2,f.c_m3].map(function(x){return parseInt(x.value,10)}),cn=[f.c_n1,f.c_n2,f.c_n3].map(function(x){return parseInt(x.value,10)});
     if(cm.some(function(v){return !(v>=1&&v<=50)}))return show(m,'Los sellos de cada tarjeta deben ser del 1 al 50.');
     if(!(cn[0]>=1&&cn[1]>cn[0]&&cn[2]>cn[1]))return show(m,'Los niveles deben ir de menos a más sellos: Plata < Oro < Diamante.');
-    var cfg={vota:PR_VOTA,club:{metas:cm,niveles:cn},sabores:{n:sn},gourmet:{activa:f.g_activa.checked,precios:gpr,fin:f.g_fin.value||'',color:f.g_color.value},dosx1:{activa:f.d_activa.checked,dia:+f.d_dia.value,sabor:f.d_sabor.value,color:f.d_color.value},mes:{activa:f.m_activa.checked,sabor:f.m_sabor.value,texto:f.m_texto.value,color:f.m_color.value},aviso:{activa:f.a_activa.checked,texto:f.a_texto.value,estilo:(PR.querySelector('[name=a_estilo]:checked')||{}).value||'info'},top:{activa:f.t_activa.checked,sabores:topS},muro:{activa:f.w_activa.checked},rifa:{activa:f.r_activa.checked},ruleta:{activa:f.rx_activa.checked},fotos:{activa:f.fx_activa.checked}};
+    var cfg={vota:PR_VOTA,regala:PR_REGALA,club:{metas:cm,niveles:cn},sabores:{n:sn},gourmet:{activa:f.g_activa.checked,precios:gpr,fin:f.g_fin.value||'',color:f.g_color.value},dosx1:{activa:f.d_activa.checked,dia:+f.d_dia.value,sabor:f.d_sabor.value,color:f.d_color.value},mes:{activa:f.m_activa.checked,sabor:f.m_sabor.value,texto:f.m_texto.value,color:f.m_color.value},aviso:{activa:f.a_activa.checked,texto:f.a_texto.value,estilo:(PR.querySelector('[name=a_estilo]:checked')||{}).value||'info'},top:{activa:f.t_activa.checked,sabores:topS},muro:{activa:f.w_activa.checked},rifa:{activa:f.r_activa.checked},ruleta:{activa:f.rx_activa.checked},fotos:{activa:f.fx_activa.checked}};
     b.disabled=true;b.textContent='Publicando…';
     api({accion:'guardarPromos',pin:A.pin,config:JSON.stringify(cfg)}).then(function(d){
       if(!d||!d.ok){if(!salir(d&&d.error))show(m,(d&&d.error)||'No se pudo publicar.');return}
@@ -6973,6 +7021,21 @@ document.querySelectorAll('[data-nv-card]').forEach(function(c){if(matchMedia('(
   document.addEventListener('change',function(e){if(e.target&&e.target.closest&&e.target.closest('[data-clr]'))ppClrSync()});
   setTimeout(ppClrSync,0);
 })();
+/* Regala y comparte: mostrar / esconder en la página principal */
+(function(){
+  var on=document.querySelector('[data-rgx-on]'),box=document.querySelector('.rgx'),msg=document.querySelector('[data-rgx-msg]'),txt=document.querySelector('[data-rgx-t]');if(!on)return;
+  function pinta(v){on.checked=v;box.classList.toggle('off',!v);txt.textContent=v?'Tus clientes pueden regalar y compartir su favorito':'Escondida: tu página no muestra «Regala y comparte»'}
+  function sm(t,ok){msg.hidden=!t;msg.textContent=t||'';msg.className='msg'+(ok?' ok':'')}
+  function cargar(){var P=window.ppClub;if(!P)return;P.api({accion:'promos'}).then(function(d){if(d&&d.ok&&d.promos){var v=d.promos.regala||{activa:true};window.ppPrRegala&&ppPrRegala(v);pinta(v.activa!==false)}}).catch(function(){})}
+  on.addEventListener('change',function(){var v=on.checked,P=window.ppClub;if(!P)return;pinta(v);on.disabled=true;sm('Guardando…',true);
+    P.api({accion:'promos'}).then(function(d){if(!d||!d.ok||!d.promos)throw {msg:'No pudimos leer tus promociones.'};var c=JSON.parse(JSON.stringify(d.promos));c.regala={activa:v};
+      return P.api({accion:'guardarPromos',pin:P.pin(),config:JSON.stringify(c)})}).then(function(d){
+      if(!d||!d.ok)throw {msg:(d&&d.error)||'No se pudo guardar.'};
+      if(!(d.promos&&d.promos.regala)){sm('⚠️ Tu código de Google no guardó este cambio. Hay que actualizarlo para que guarde "regala".');pinta(!v);return}
+      window.ppPrRegala&&ppPrRegala(d.promos.regala);sm(v?'✅ «Regala y comparte» ya se ve en tu página.':'✅ «Regala y comparte» ya no sale en tu página.',true);try{P.toast&&P.toast(v?'🎁 Regala y comparte visible':'🎁 Regala y comparte escondida')}catch(e){}})
+    .catch(function(e){sm((e&&e.msg)||'No pudimos conectar. Inténtalo otra vez.');pinta(!v)}).then(function(){on.disabled=false})});
+  var tries=0,t=setInterval(function(){if(document.body.classList.contains('owner')&&window.ppClub){clearInterval(t);cargar()}if(++tries>120)clearInterval(t)},1000);
+})();
 /* Votación: mostrar / esconder en la página principal */
 (function(){
   var on=document.querySelector('[data-vt-on]'),box=document.querySelector('.vtx'),msg=document.querySelector('[data-vt-swmsg]'),txt=document.querySelector('[data-vt-swt]');if(!on)return;
@@ -7511,5 +7574,12 @@ body.owner .pnv{bottom:calc(env(safe-area-inset-bottom,0px) + 22px)!important}
  body.gerente .pnv-av{margin-left:10px}}
 </style>
 <script>document.addEventListener('change',function(e){var t=e.target;if(!t||!t.closest)return;var w=t.closest('.sw');if(!w)return;w.classList.remove('pop');void w.offsetWidth;w.classList.add('pop')});</script>
-</body>
+<script>
+/* Interruptor sol y luna para todos los botones de prendido y apagado */
+(function(){var IN='<i class="dy"></i><i class="ha"></i><b class="st"></b><i class="cb"></i><i class="sun"></i><i class="moon"></i><i class="cf"></i>';
+  function arma(r){(r||document).querySelectorAll('label.sw:not(.ds)').forEach(function(l){var s=l.querySelector('input+span');if(!s)return;l.classList.add('ds');s.innerHTML=IN;s.setAttribute('aria-hidden','true')})}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){arma()});else arma();
+  try{new MutationObserver(function(){arma()}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}
+})();
+</script></body>
 </html>
