@@ -64,6 +64,7 @@ body.dia .lb.poi span{filter:brightness(.8)}
 .err{position:fixed;inset:0;z-index:9;display:none;place-items:center;text-align:center;padding:30px;background:#0d1322}
 @media (max-width:520px){.pin .ph{width:66px;height:66px}.pin b{font-size:16px}}
 /* modo dueño: el mapa va dentro del panel (sin ficha de clientes) */
+body.dueno .stack{top:calc(env(safe-area-inset-top,0px) + 70px)!important}body.dueno .cmp{top:calc(env(safe-area-inset-top,0px) + 186px)!important}
 body.dueno #sheet,body.dueno .back,body.dueno #hint,body.dueno #sw,body.dueno #wx{display:none!important}
 </style>
 </head>
@@ -110,7 +111,7 @@ var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var cv=$('c'),R;
 try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'})}catch(e){$('err').style.display='grid';return}
 R.setPixelRatio(Math.min(devicePixelRatio||1,1.5));R.outputEncoding=THREE.LinearEncoding;
-R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFShadowMap;R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=true;
+R.shadowMap.enabled=true;R.shadowMap.type=matchMedia('(pointer:coarse)').matches?THREE.BasicShadowMap:THREE.PCFShadowMap;R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=true;
 var S=new THREE.Scene(),C=new THREE.PerspectiveCamera(40,1,1,4000);
 var FOG=new THREE.Fog(0x1b2336,260,900);S.fog=FOG;
 var CT=new THREE.OrbitControls(C,cv);
@@ -856,16 +857,16 @@ var v=new THREE.Vector3();
 function tam(){var w=innerWidth,h=innerHeight;R.setSize(w,h,false);C.aspect=w/h;C.fov=w<h?52:40;C.updateProjectionMatrix();shTam()}
 addEventListener('resize',tam);tam();
 var dial=$('dial');
-var SUCIO=6,DPR_HI=Math.min(devicePixelRatio||1,1.5),DPR_LO=Math.min(DPR_HI,1);CT.addEventListener('change',function(){SUCIO=2});addEventListener('resize',function(){SUCIO=3});
+var MOV=matchMedia('(pointer:coarse)').matches,DUE=document.body.classList.contains('dueno');var SUCIO=6,DPR_HI=Math.min(devicePixelRatio||1,MOV?(DUE?1.2:1.35):1.5),DPR_LO=Math.min(DPR_HI,MOV?.8:1),LAST=0,LISTO=false;CT.addEventListener('change',function(){SUCIO=2});addEventListener('resize',function(){SUCIO=3});
 function frame(now){requestAnimationFrame(frame);
   if(fly){fly(now);SUCIO=2}CT.update();
-  if(C.position.distanceTo(P.getWorldPosition(v))<35)SUCIO=Math.max(SUCIO,1);
+  if(C.position.distanceTo(P.getWorldPosition(v))<14&&now-LAST>33)SUCIO=Math.max(SUCIO,1);
   if(OSM.puertas&&OSM.puertas.tick())SUCIO=Math.max(SUCIO,1);
-  if(SUCIO<=0)return;var want=SUCIO>1?DPR_LO:DPR_HI;if(R.getPixelRatio()!==want){R.setPixelRatio(want);R.setSize(innerWidth,innerHeight,false)}SUCIO--;
+  if(SUCIO<=0)return;var want=SUCIO>1?DPR_LO:DPR_HI;if(R.getPixelRatio()!==want){R.setPixelRatio(want);R.setSize(innerWidth,innerHeight,false)}SUCIO--;LAST=now;
   var az=CT.getAzimuthalAngle();dial.setAttribute('transform','rotate('+(az*180/Math.PI)+' 28 28)');
   var t=now/1000;sparks.forEach(function(s){var u=s.userData;s.position.set(Math.cos(t*u.s+u.a)*u.r*.8,1.2+((t*.35*u.s+u.y)%2.4),1.2+Math.sin(t*u.s+u.a)*.4);s.rotation.x=t*2;s.rotation.y=t})
   ;
-  R.render(S,C);
+  R.render(S,C);if(!LISTO&&OSM.tiles!==undefined||!LISTO&&now>4000){LISTO=true;try{parent!==window&&parent.postMessage({ppListo:1,tema:document.body.style.background==='rgb(191, 211, 238)'||document.body.style.background==='#bfd3ee'?'dia':'noche'},location.origin)}catch(e){}}
   var W=innerWidth,H=innerHeight,dist=C.position.distanceTo(CT.target);
   var pp=PIN.p.clone().project(C),px0=(pp.x+1)/2*W,py0=(1-pp.y)/2*H,placed=pp.z<1?[[px0-60,py0-130,px0+60,py0+70]]:[];LBL.forEach(function(l){v.copy(l.p).project(C);var x=(v.x+1)/2*W,y=(1-v.y)/2*H,vis=v.z<1&&Math.abs(v.x)<1.1&&Math.abs(v.y)<1.1&&dist<420&&dist>14;
     if(vis){if(!l.w)l.w=l.e.offsetWidth||120;var r=[x-l.w/2-4,y-15,x+l.w/2+4,y+15];if(placed.some(function(p){return r[0]<p[2]&&r[2]>p[0]&&r[1]<p[3]&&r[3]>p[1]}))vis=false;else placed.push(r)}
