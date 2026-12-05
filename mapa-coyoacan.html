@@ -109,13 +109,13 @@ var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- motor ---------- */
 var cv=$('c'),R;
-try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'})}catch(e){$('err').style.display='grid';return}
+var LIG=matchMedia('(pointer:coarse)').matches;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:!LIG,powerPreference:'high-performance',stencil:false})}catch(e){$('err').style.display='grid';return}
 R.setPixelRatio(Math.min(devicePixelRatio||1,1.5));R.outputEncoding=THREE.LinearEncoding;
-R.shadowMap.enabled=true;R.shadowMap.type=matchMedia('(pointer:coarse)').matches?THREE.BasicShadowMap:THREE.PCFShadowMap;R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=true;
-var S=new THREE.Scene(),C=new THREE.PerspectiveCamera(40,1,1,4000);
-var FOG=new THREE.Fog(0x1b2336,260,900);S.fog=FOG;
+R.shadowMap.enabled=!LIG;R.shadowMap.type=THREE.PCFShadowMap;R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=true;
+var S=new THREE.Scene(),C=new THREE.PerspectiveCamera(40,1,1,LIG?700:4000);
+var FOG=new THREE.Fog(0x1b2336,LIG?200:260,LIG?560:900);S.fog=FOG;
 var CT=new THREE.OrbitControls(C,cv);
-CT.enableDamping=true;CT.dampingFactor=.09;CT.screenSpacePanning=false;CT.minDistance=3;CT.maxDistance=520;CT.maxPolarAngle=1.32;
+CT.enableDamping=true;CT.dampingFactor=.09;CT.screenSpacePanning=false;CT.minDistance=3;CT.maxDistance=LIG?330:520;CT.maxPolarAngle=1.32;
 CT.touches={ONE:THREE.TOUCH.PAN,TWO:THREE.TOUCH.DOLLY_ROTATE};
 CT.mouseButtons={LEFT:THREE.MOUSE.PAN,MIDDLE:THREE.MOUSE.DOLLY,RIGHT:THREE.MOUSE.ROTATE};
 CT.enabled=false;
@@ -204,7 +204,7 @@ function arbolGeo2(tipo){
   var CC=[[0x2f5a2a,0x7db04a],[0x35652c,0x93bf58],[0x27513a,0x6aa665]][tipo];
   var c0=new THREE.Color(CC[0]),c1=new THREE.Color(CC[1]),top=0;cen.forEach(function(c){top=Math.max(top,c[1]+c[3])});
   var mid=new THREE.Vector3(lean*.4,H+1.8,0);
-  cen.forEach(function(c){var nC=Math.round(6+c[3]*5);for(var k=0;k<nC;k++){
+  cen.forEach(function(c){var nC=Math.round(LIG?(4+c[3]*3):(6+c[3]*5));for(var k=0;k<nC;k++){
     var u=r()*2-1,ph=r()*6.283,rr=Math.cbrt(r())*c[3],sx=Math.sqrt(1-u*u);var px=c[0]+sx*Math.cos(ph)*rr,py=c[1]+u*rr*.8,pz=c[2]+sx*Math.sin(ph)*rr;
     var s=1.1+r()*.9,g=new THREE.PlaneGeometry(s,s);g.rotateX(r()*6.283);g.rotateY(r()*6.283);g.rotateZ(r()*6.283);g.translate(px,py,pz);g=g.toNonIndexed();
     var p=g.attributes.position.array,uv=g.attributes.uv.array;
@@ -522,7 +522,7 @@ function osmBuild(J){
   FAKE.forEach(function(o){o.visible=false});FAKE2.forEach(function(o){o.visible=false});
   LAMPS=LAMPS.filter(function(o){return FAKE2.indexOf(o)<0});roadLbls.forEach(function(m){m.visible=false});roadLater=function(){};
   LBL.forEach(function(l){l.e.remove()});LBL.length=0;OSM.on=true;OSM.land=[0x1e2740,0xc6bdab];
-  OSM.mats=teselas(18,7,.02).concat(teselas(16,5,-.03));
+  OSM.mats=[];OSM.tiles=true;/* sin teselas externas: el piso lo dibujamos nosotros */
   function inPoly(x,z,p){var c=false;for(var i=0,j=p.length-1;i<p.length;j=i++){var a=p[i],b=p[j];if((a[1]>z)!==(b[1]>z)&&x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
   function area(p){var s=0;for(var i=0,j=p.length-1;i<p.length;j=i++)s+=(p[j][0]+p[i][0])*(p[j][1]-p[i][1]);return s/2}
   /* calles (para nombres y para orientar el local) */
@@ -571,11 +571,15 @@ function osmBuild(J){
   var mkWall=new THREE.MeshLambertMaterial({map:facT,clippingPlanes:hole,clipIntersection:true});mkWall.userData={n:0xc9d3e8,d:0xffffff};
   var mkRoof=tm(0x8a7aa8,0xb9654d,{clippingPlanes:hole,clipIntersection:true});
   var bW=tm(0x4d5d84,0xd7d1c5),bR=tm(0x5d6e97,0xe8e3d9),uW=tm(0x566290,0xd9b9a8),uR=tm(0x6a5a86,0xc98472);
-  var tinac=[];
+  var tinac=[],JN=[[[],[]],[[],[]]];
+  /* todos los edificios en 4 piezas (techos y muros) en lugar de cientos: mucho más fluido */
+  function juntar(g,f){var p=g.attributes.position.array,n=g.attributes.normal.array;g.groups.forEach(function(gr){var dst=JN[f][gr.materialIndex?1:0];for(var i=gr.start*3;i<(gr.start+gr.count)*3;i++)dst.push(p[i],n[i])});g.dispose()}
   B.forEach(function(b){var h=b===mk?mkH:(b.h||(5.2+(b.id%4)*1.5));var sh=new THREE.Shape();b.p.forEach(function(p,i){i?sh.lineTo(p[0],-p[1]):sh.moveTo(p[0],-p[1])});
     var g=new THREE.ExtrudeGeometry(sh,{depth:h,bevelEnabled:false});g.rotateX(-Math.PI/2);
-    var m=new THREE.Mesh(g,b===mk?[mkRoof,mkWall]:(b.t&&b.t.unidad?[uR,uW]:[bR,bW]));m.castShadow=true;m.receiveShadow=true;S.add(m);
+    if(b===mk){var m=new THREE.Mesh(g,[mkRoof,mkWall]);m.castShadow=true;m.receiveShadow=true;S.add(m)}else juntar(g,b.t&&b.t.unidad?1:0);
     if(b!==mk&&(b.id%3)!==0){var cx=0,cz=0;b.p.forEach(function(p){cx+=p[0];cz+=p[1]});tinac.push([cx/b.p.length,h,cz/b.p.length])}});
+  [[bR,bW],[uR,uW]].forEach(function(ms,f){[0,1].forEach(function(k){var a=JN[f][k];if(!a.length)return;var P=new Float32Array(a.length/2),N=new Float32Array(a.length/2);for(var i=0,j=0;i<a.length;i+=2,j++){P[j]=a[i];N[j]=a[i+1]}
+    var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('normal',new THREE.BufferAttribute(N,3));var m=new THREE.Mesh(g,ms[k]);m.castShadow=true;m.receiveShadow=true;S.add(m)})});
   if(tinac.length){var tnM=tm(0x2b3348,0x9aa0aa);var TN=new THREE.InstancedMesh(tinG,tnM,tinac.length);tinac.forEach(function(t,i){mx.makeScale(.6,.7,.6);mx.setPosition(t[0],t[1]+.02,t[2]);TN.setMatrixAt(i,mx)});S.add(TN)}
   var tinac2=[];
   OSM.mk=mk;OSM.mkH=mkH;
@@ -857,7 +861,7 @@ var v=new THREE.Vector3();
 function tam(){var w=innerWidth,h=innerHeight;R.setSize(w,h,false);C.aspect=w/h;C.fov=w<h?52:40;C.updateProjectionMatrix();shTam()}
 addEventListener('resize',tam);tam();
 var dial=$('dial');
-var MOV=matchMedia('(pointer:coarse)').matches,DUE=document.body.classList.contains('dueno');var SUCIO=6,DPR_HI=Math.min(devicePixelRatio||1,MOV?(DUE?1.2:1.35):1.5),DPR_LO=Math.min(DPR_HI,MOV?.8:1),LAST=0,LISTO=false;CT.addEventListener('change',function(){SUCIO=2});addEventListener('resize',function(){SUCIO=3});
+var MOV=matchMedia('(pointer:coarse)').matches,DUE=document.body.classList.contains('dueno');var SUCIO=6,DPR_HI=Math.min(devicePixelRatio||1,MOV?1.1:1.5),DPR_LO=DPR_HI,LAST=0,LISTO=false;CT.addEventListener('change',function(){SUCIO=2});addEventListener('resize',function(){SUCIO=3});
 function frame(now){requestAnimationFrame(frame);
   if(fly){fly(now);SUCIO=2}CT.update();
   if(C.position.distanceTo(P.getWorldPosition(v))<14&&now-LAST>33)SUCIO=Math.max(SUCIO,1);
