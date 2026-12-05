@@ -1,0 +1,267 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:B;src:url(b.ttf);font-weight:200 800}
+*{box-sizing:border-box;margin:0}
+html,body{width:1180px;height:820px;overflow:hidden;font-family:B,sans-serif;color:#fff1e6;background:#140102}
+#bg{position:absolute;inset:0;background:radial-gradient(60% 55% at 15% 10%,rgba(209,15,31,.55),transparent 70%),radial-gradient(55% 60% at 95% 95%,rgba(255,120,40,.28),transparent 70%),radial-gradient(40% 40% at 70% 20%,rgba(255,200,61,.12),transparent),linear-gradient(160deg,#1a0203,#2a0606 45%,#5a0910)}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55}
+.g{position:relative;background:linear-gradient(140deg,rgba(255,255,255,.16),rgba(255,255,255,.05) 45%,rgba(255,255,255,.08)),rgba(40,6,10,.35);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 0 0 1px rgba(255,255,255,.1),0 14px 40px rgba(0,0,0,.35)}
+#side{position:absolute;left:14px;top:14px;bottom:14px;width:208px;border-radius:26px;padding:16px 12px;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:10px;padding:2px 6px 14px}.brand img{width:40px;height:40px;border-radius:12px;background:#d10f1f}
+.brand b{font-size:15px;display:block;line-height:1.1}.brand small{font-size:10.5px;opacity:.65}
+.lbl{font-size:9.5px;font-weight:800;letter-spacing:.18em;opacity:.5;margin:10px 8px 6px}
+.it{position:relative;z-index:1;display:flex;align-items:center;gap:10px;padding:8.5px 10px;border-radius:12px;font-size:13px;font-weight:600;opacity:.82}
+.it i{font-style:normal;width:20px;text-align:center}
+.it.on{opacity:1;color:#2a0606;font-weight:800}
+#hl{position:absolute;left:12px;right:12px;height:36px;border-radius:12px;background:linear-gradient(140deg,#fff0b8,#ffc83d 55%,#f0a81e);box-shadow:0 6px 18px rgba(255,200,61,.35),inset 0 1px 0 #fff;z-index:0}
+.who{margin-top:auto;display:flex;align-items:center;gap:10px;padding:10px;border-radius:16px;background:rgba(255,255,255,.06)}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;background:linear-gradient(140deg,#ffeaa6,#ffc83d);color:#2a0606;box-shadow:0 0 0 2px rgba(255,255,255,.3)}
+#top{position:absolute;left:236px;right:14px;top:14px;height:56px;border-radius:20px;display:flex;align-items:center;padding:0 12px 0 16px;gap:10px}
+.srch{flex:1;max-width:400px;height:36px;border-radius:12px;background:rgba(0,0,0,.25);display:flex;align-items:center;gap:8px;padding:0 12px;font-size:13px;opacity:.85}
+.kbd{margin-left:auto;font-size:10px;padding:2px 6px;border-radius:6px;background:rgba(255,255,255,.12)}
+.ic{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);font-size:15px;position:relative}
+.ic .bd{position:absolute;top:5px;right:6px;width:8px;height:8px;border-radius:50%;background:#34e06a;box-shadow:0 0 8px #34e06a}
+#main{position:absolute;left:236px;right:14px;top:84px;bottom:14px}
+.pg{position:absolute;inset:0;border-radius:26px;padding:22px 22px;overflow:hidden}
+.ph{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:16px}
+.ph h2{font-size:30px;font-weight:800;letter-spacing:-.035em;line-height:1}.ph p{font-size:13px;opacity:.7;margin-top:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:8px 12px;border-radius:11px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.chip.au{background:linear-gradient(140deg,#fff0b8,#ffc83d);color:#2a0606;box-shadow:0 4px 14px rgba(255,200,61,.3)}
+.grid{display:grid;gap:12px}
+.c{border-radius:20px;padding:14px 16px;background:linear-gradient(140deg,rgba(255,255,255,.13),rgba(255,255,255,.04)),rgba(30,4,8,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 1px rgba(255,255,255,.08),0 10px 28px rgba(0,0,0,.25);will-change:transform,opacity}
+.k small{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;opacity:.72}.k b{display:block;font-size:26px;font-weight:800;letter-spacing:-.03em;margin-top:6px}.k em{font-style:normal;font-size:11px;font-weight:800;color:#5cf08a}
+.kic{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;font-size:13px;background:rgba(255,200,61,.18)}
+.ct{font-size:13px;font-weight:800;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}.ct span{font-size:11px;opacity:.65;font-weight:600}
+.bar{display:flex;align-items:flex-end;gap:9px;height:150px;padding-top:6px}
+.bar div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.bar i{display:block;width:100%;border-radius:8px 8px 4px 4px;background:linear-gradient(180deg,#ff8a92,#d10f1f)}.bar i.t{background:linear-gradient(180deg,#fff4c8,#ffc83d);box-shadow:0 0 18px rgba(255,200,61,.4)}
+.bar span{font-size:10px;font-weight:800;opacity:.65}
+.ring{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;margin:4px auto 10px}
+.ring b{font-size:26px;font-weight:800;color:#ffc83d}
+.row{display:flex;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px solid rgba(255,255,255,.08);font-size:13px}.row:last-child{border:0}
+.row .r{margin-left:auto;font-weight:800}
+.sab{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:12.5px;font-weight:700}.sab .tr{flex:1;height:8px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden}.sab .tr i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#d10f1f,#ffc83d)}
+.cl{padding:12px}.cl .tp{display:flex;align-items:center;gap:10px}.cl .ava{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;color:#2a0606}
+.cl b{font-size:14px}.cl small{display:block;font-size:11px;opacity:.65}
+.lvl{margin-left:auto;font-size:10px;font-weight:800;padding:4px 8px;border-radius:99px}
+.stp{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-top:12px}.stp i{aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center;font-size:10px;font-style:normal}.stp i.f{background:linear-gradient(140deg,#fff0b8,#ffc83d);box-shadow:0 0 8px rgba(255,200,61,.4)}
+.mapc{border-radius:22px;overflow:hidden;position:relative;background-size:cover;background-position:center}
+.pill{position:absolute;display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:6px 11px;font-size:11.5px;font-weight:800;line-height:1}
+.dot{width:7px;height:7px;border-radius:50%;background:#34e06a;box-shadow:0 0 8px #34e06a}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:13px;padding:10px 14px;font-weight:800;font-size:13px}
+.gold{background:linear-gradient(140deg,#fff0b8,#ffc83d 55%,#f0a81e);color:#2a0606;box-shadow:0 6px 18px rgba(255,200,61,.3),inset 0 1px 0 #fff}
+.tg{width:52px;height:30px;border-radius:99px;position:relative;flex:none;box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}.tg i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:linear-gradient(#fff,#e6e6e6);box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.pr{display:flex;align-items:center;gap:12px;padding:14px}.pr .em{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,.08)}
+.pr b{font-size:15px}.pr small{display:block;font-size:11.5px;opacity:.7;margin-top:2px}
+#cur{position:absolute;left:0;top:0;width:26px;height:26px;z-index:50;pointer-events:none;filter:drop-shadow(0 3px 6px rgba(0,0,0,.5))}
+#rip{position:absolute;width:44px;height:44px;border-radius:50%;border:2px solid #ffc83d;z-index:49;pointer-events:none;opacity:0}
+#spl{position:absolute;inset:0;z-index:60;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#5a0910,#1a0203 70%)}
+#spl img{width:170px;height:170px;border-radius:40px;box-shadow:0 30px 80px rgba(209,15,31,.6)}
+#spl .t{text-align:center;margin-top:20px}#spl .t b{font-size:30px;letter-spacing:-.03em;display:block}#spl .t small{font-size:12px;letter-spacing:.3em;color:#ffc83d;font-weight:800}
+#full{position:absolute;inset:0;border-radius:26px;overflow:hidden;opacity:0;background-size:cover;background-position:center}
+.toast{position:absolute;right:26px;top:96px;z-index:40;border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;opacity:0}
+</style></head><body>
+<div id="bg"><div class="blob" style="width:420px;height:420px;left:-120px;top:-100px;background:#d10f1f" id="b1"></div><div class="blob" style="width:380px;height:380px;right:-90px;bottom:-120px;background:#ff7a2a" id="b2"></div><div class="blob" style="width:260px;height:260px;left:52%;top:30%;background:#ffc83d;opacity:.18" id="b3"></div></div>
+
+<div id="side" class="g">
+ <div class="brand"><img src="logo.webp"><div><b>Paradise Owner</b><small>Panel del dueño</small></div></div>
+ <div id="hl"></div>
+ <div class="lbl">NEGOCIO</div>
+ <div class="it" data-p="0"><i>🏠</i>Inicio</div>
+ <div class="it" data-p="1"><i>💰</i>Corte del día</div>
+ <div class="it" data-p="2"><i>👥</i>Clientes y sellos</div>
+ <div class="it" data-p="3"><i>🗺️</i>Salas · Mapa 3D</div>
+ <div class="lbl">MARKETING</div>
+ <div class="it" data-p="4"><i>🔥</i>Promos</div>
+ <div class="it" data-p="5"><i>🪣</i>Bote del mes</div>
+ <div class="it"><i>📦</i>Paquete Emprendedor</div>
+ <div class="it"><i>🔔</i>Avisos</div>
+ <div class="who"><div class="av">JG</div><div><b style="font-size:13px">J/R DLP</b><small style="display:block;font-size:10.5px;opacity:.65">Dueño</small></div></div>
+</div>
+
+<div id="top" class="g"><div class="srch">🔍 <span>Buscar clientes, sellos, cortes…</span><span class="kbd">⌘K</span></div>
+ <div style="margin-left:auto;display:flex;gap:8px;align-items:center"><span class="chip"><i class="dot"></i>Abierto · 1–9 p.m.</span><div class="ic">🌙</div><div class="ic">🔔<span class="bd"></span></div><div class="av">JG</div></div></div>
+
+<div id="main">
+ <!-- 0 INICIO -->
+ <div class="pg g" id="p0">
+  <div class="ph"><div><h2>Buenas tardes, J/R DLP 👋</h2><p>Así va Paradise hoy · viernes 4 de diciembre</p></div><span class="chip au">Ver reporte ↗</span></div>
+  <div class="grid" style="grid-template-columns:repeat(4,1fr)">
+   <div class="c k a"><small><span class="kic">💰</span>Ventas hoy</small><b data-n="3240" data-f="m">$0</b><em>▲ 18% vs ayer</em></div>
+   <div class="c k a"><small><span class="kic">🍿</span>Pedidos</small><b data-n="47">0</b><em>▲ 9</em></div>
+   <div class="c k a"><small><span class="kic">⭐</span>Sellos dados</small><b data-n="31">0</b><em>▲ 6</em></div>
+   <div class="c k a"><small><span class="kic">👑</span>Club Premium</small><b data-n="128">0</b><em>+4 nuevos</em></div>
+  </div>
+  <div class="grid" style="grid-template-columns:1.6fr 1fr;margin-top:12px">
+   <div class="c a"><div class="ct">Ventas de la semana<span>Coyoacán + Tláhuac</span></div>
+    <svg viewBox="0 0 520 190" width="100%" height="200"><defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc83d" stop-opacity=".45"/><stop offset="1" stop-color="#ffc83d" stop-opacity="0"/></linearGradient></defs>
+     <g stroke="rgba(255,255,255,.08)"><line x1="0" y1="40" x2="520" y2="40"/><line x1="0" y1="90" x2="520" y2="90"/><line x1="0" y1="140" x2="520" y2="140"/></g>
+     <path id="area" d="M0,150 C40,140 60,120 87,118 S150,90 173,96 S230,130 260,104 S320,52 347,60 S410,90 433,70 S500,28 520,24 L520,190 L0,190Z" fill="url(#ga)"/>
+     <path id="ln" d="M0,150 C40,140 60,120 87,118 S150,90 173,96 S230,130 260,104 S320,52 347,60 S410,90 433,70 S500,28 520,24" fill="none" stroke="#ffc83d" stroke-width="3.5" stroke-linecap="round"/>
+     <circle id="lc" cx="520" cy="24" r="6" fill="#fff" stroke="#ffc83d" stroke-width="3"/>
+     <g font-size="10" fill="rgba(255,241,230,.6)" font-weight="700"><text x="0" y="186">SÁB</text><text x="80" y="186">DOM</text><text x="165" y="186">LUN</text><text x="250" y="186">MAR</text><text x="338" y="186">MIÉ</text><text x="425" y="186">JUE</text><text x="495" y="186">VIE</text></g></svg></div>
+   <div class="c a"><div class="ct">Top sabores<span>esta semana</span></div>
+    <div class="sab">🔥 Takis Fuego<div class="tr"><i data-w="92"></i></div>92</div>
+    <div class="sab">🧈 Mantequilla<div class="tr"><i data-w="78"></i></div>78</div>
+    <div class="sab">🍫 Chocoreta<div class="tr"><i data-w="64"></i></div>64</div>
+    <div class="sab">🍍 Piña Colada<div class="tr"><i data-w="51"></i></div>51</div>
+    <div class="sab">🌶️ Mango Habanero<div class="tr"><i data-w="43"></i></div>43</div>
+    <div style="display:flex;align-items:center;gap:10px;margin-top:12px;padding:10px;border-radius:14px;background:rgba(255,200,61,.1)"><img src="pops.webp" style="width:40px;height:40px;object-fit:contain"><div style="font-size:12px;font-weight:700">Pops dice: ¡Takis Fuego va ganando! 🏆</div></div></div>
+  </div>
+ </div>
+
+ <!-- 1 CORTE -->
+ <div class="pg g" id="p1">
+  <div class="ph"><div><h2>Corte del día</h2><p>Lo que gana cada sucursal · diciembre 2026</p></div><div style="display:flex;gap:8px"><span class="chip">📅 Diciembre</span><span class="chip au">+ Registrar corte</span></div></div>
+  <div class="grid" style="grid-template-columns:repeat(4,1fr)">
+   <div class="c k a"><small><span class="kic">📅</span>Llevas en diciembre</small><b data-n="13800" data-f="m">$0</b><em>4 días</em></div>
+   <div class="c k a"><small><span class="kic">🏪</span>Coyoacán hoy</small><b data-n="2000" data-f="m">$0</b><em>▲ 12%</em></div>
+   <div class="c k a"><small><span class="kic">🏪</span>Tláhuac hoy</small><b data-n="1240" data-f="m">$0</b><em>▲ 4%</em></div>
+   <div class="c k a"><small><span class="kic">🧾</span>Ticket promedio</small><b data-n="69" data-f="m">$0</b><em>▲ $3</em></div>
+  </div>
+  <div class="grid" style="grid-template-columns:1.6fr 1fr;margin-top:12px">
+   <div class="c a"><div class="ct">Ventas por mes<span>últimos 7 meses</span></div>
+    <div class="bar" id="bars"><div><i data-h="38"></i><span>JUN</span></div><div><i data-h="46"></i><span>JUL</span></div><div><i data-h="55"></i><span>AGO</span></div><div><i data-h="62"></i><span>SEP</span></div><div><i data-h="81"></i><span>OCT</span></div><div><i data-h="74"></i><span>NOV</span></div><div><i class="t" data-h="96"></i><span>DIC</span></div></div></div>
+   <div class="c a" style="text-align:center"><div class="ct">Meta de diciembre<span>$120,000</span></div>
+    <div class="ring" id="ring"><b>0%</b></div><div style="font-size:12px;opacity:.8">Te faltan <b style="color:#ffc83d">$106,200</b> · 27 días<br>≈ $3,933 por día</div></div>
+  </div>
+  <div class="c a" style="margin-top:12px;padding:8px 16px"><div class="row"><span>🧾</span>Coyoacán · jueves 3<span class="r">$2,000</span></div><div class="row"><span>🧾</span>Tláhuac · jueves 3<span class="r">$1,880</span></div></div>
+ </div>
+
+ <!-- 2 CLIENTES -->
+ <div class="pg g" id="p2">
+  <div class="ph"><div><h2>Clientes y sellos</h2><p>Club Paradise · tarjetas de lealtad y Álbum de Pops</p></div><div style="display:flex;gap:8px"><span class="chip">Todos</span><span class="chip au">💎 Diamante</span><span class="chip">Oro</span></div></div>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr)" id="cls"></div>
+ </div>
+
+ <!-- 3 SALAS -->
+ <div class="pg g" id="p3">
+  <div class="ph"><div><h2>Salas · Mapa 3D</h2><p>Tus sucursales en vivo</p></div><span class="chip"><i class="dot"></i>2 abiertas</span></div>
+  <div class="grid" style="grid-template-columns:1.35fr 1fr">
+   <div class="c a" style="padding:10px"><div class="mapc" id="mapc" style="height:330px;background-image:url(e.png)"><span class="pill g" style="left:12px;top:12px"><i class="dot"></i>En función</span><span class="pill g" style="right:12px;top:12px">3D</span>
+     <div class="g" style="position:absolute;left:10px;right:10px;bottom:10px;border-radius:18px;padding:10px 10px 10px 14px;display:flex;align-items:center;gap:10px"><div style="flex:1"><b style="font-size:16px">Coyoacán</b><div style="font-size:11.5px;opacity:.8">Mercado 412 El Verde</div></div><span class="btn gold" id="ver3d">Ver en 3D ↗</span></div></div></div>
+   <div style="display:flex;flex-direction:column;gap:12px">
+    <div class="c a"><div class="ct">Coyoacán<span>Sala 02</span></div><div style="display:flex;gap:14px;align-items:center"><div class="ring" id="ring2" style="width:84px;height:84px;margin:0"><b style="font-size:18px">0%</b></div><div><small style="font-size:11px;opacity:.7;font-weight:700">VENDIDO EN TOTAL</small><b style="display:block;font-size:24px" data-n="113920" data-f="m">$0</b><small style="font-size:11px;opacity:.7">46 cortes registrados</small></div></div></div>
+    <div class="c a"><div class="ct">Tláhuac<span>Sala 01</span></div><div style="display:flex;gap:14px;align-items:center"><div class="mapc" style="width:84px;height:84px;border-radius:16px;background:radial-gradient(circle,#3a4372,#151a30);display:grid;place-items:center;font-size:28px">🗺️</div><div><small style="font-size:11px;opacity:.7;font-weight:700">VENDIDO EN TOTAL</small><b style="display:block;font-size:24px" data-n="121540" data-f="m">$0</b><small style="font-size:11px;opacity:.7">Mapa 3D próximamente</small></div></div></div>
+   </div>
+  </div>
+  <div id="full" style="background-image:url(h_close.png)">
+   <div class="g" style="position:absolute;left:14px;top:14px;border-radius:18px;padding:8px 14px"><small style="font-size:9.5px;font-weight:800;letter-spacing:.16em;color:#ffd46a">MODO DUEÑO · SALA 02</small><b style="display:block;font-size:16px">Coyoacán · Mercado 412 El Verde</b></div>
+   <div class="g" id="fpan" style="position:absolute;left:14px;top:76px;width:260px;border-radius:22px;padding:12px;background:linear-gradient(140deg,rgba(150,20,40,.62),rgba(60,4,12,.62))">
+    <div class="ct" style="color:#ffd46a;letter-spacing:.14em;font-size:11px">EN FUNCIÓN<span style="color:#fff;letter-spacing:0"><i class="dot" style="display:inline-block"></i> En vivo</span></div>
+    <div class="c" style="padding:10px;display:flex;gap:10px;align-items:center;margin-bottom:8px"><div class="ring" id="ring3" style="width:58px;height:58px;margin:0"><b style="font-size:14px">0%</b></div><div><small style="font-size:10px;font-weight:800;opacity:.75">VENDIDO EN TOTAL</small><b style="display:block;font-size:21px" data-n="113920" data-f="m">$0</b></div></div>
+    <div class="c" style="padding:9px 12px;display:flex;justify-content:space-between;margin-bottom:7px;font-size:12.5px">Último corte<b data-n="2000" data-f="m">$0</b></div>
+    <div class="c" style="padding:9px 12px;display:flex;justify-content:space-between;margin-bottom:7px;font-size:12.5px">Promedio por día<b data-n="2476" data-f="m">$0</b></div>
+    <div class="c" style="padding:9px 12px;display:flex;justify-content:space-between;font-size:12.5px">Mejor día<b data-n="5500" data-f="m">$0</b></div>
+   </div></div>
+ </div>
+
+ <!-- 4 PROMOS -->
+ <div class="pg g" id="p4">
+  <div class="ph"><div><h2>Promos</h2><p>Prende y apaga lo que ven tus clientes en la página</p></div><span class="chip au">+ Nueva promo</span></div>
+  <div class="grid" style="grid-template-columns:1fr 1fr">
+   <div class="c a pr"><div class="em">🧈</div><div style="flex:1"><b>2x1 los martes</b><small>Mantequilla · todos los tamaños</small></div><div class="tg" data-on="1" data-at="0"><i></i></div></div>
+   <div class="c a pr"><div class="em">✨</div><div style="flex:1"><b>Gourmet a precio de Caramelo</b><small>La misma receta. El mismo tamaño.</small></div><div class="tg" data-on="0" data-at="1.6"><i></i></div></div>
+   <div class="c a pr"><div class="em">🗳️</div><div style="flex:1"><b>Vota por el próximo sabor</b><small>Votos Paradise · 312 votos</small></div><div class="tg" data-on="1" data-at="0"><i></i></div></div>
+   <div class="c a pr"><div class="em">🎁</div><div style="flex:1"><b>Regala y comparte</b><small>Apartado en la página principal</small></div><div class="tg" data-on="0" data-at="3.6"><i></i></div></div>
+  </div>
+  <div class="c a" style="margin-top:12px;display:flex;align-items:center;gap:16px;padding:16px">
+   <img src="foto.webp" style="width:150px;height:96px;object-fit:cover;border-radius:14px">
+   <div style="flex:1"><div style="font-size:11px;font-weight:800;letter-spacing:.16em;color:#ffc83d">ASÍ LO VEN TUS CLIENTES</div><b style="font-size:20px;display:block;margin:4px 0">Gourmet a precio de Caramelo</b><div style="font-size:12.5px;opacity:.8">CH $35 · M $65 · G $130 · J $200</div></div>
+   <span class="btn gold" id="avis">🔔 Avisar a clientes</span></div>
+ </div>
+
+ <!-- 5 BOTE -->
+ <div class="pg g" id="p5">
+  <div class="ph"><div><h2>Bote del mes</h2><p>Los clientes con más sellos de diciembre</p></div><span class="chip au">🏆 Muro de récords</span></div>
+  <div class="grid" style="grid-template-columns:1fr 1.3fr">
+   <div class="c a" style="display:grid;place-items:center;padding:20px">
+    <svg viewBox="0 0 200 240" width="210" height="250"><defs><clipPath id="cb"><path d="M30,60 L170,60 L152,230 L48,230Z"/></clipPath><linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset="1" stop-color="#ffb020"/></linearGradient></defs>
+     <path d="M30,60 L170,60 L152,230 L48,230Z" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.35)" stroke-width="2"/>
+     <g clip-path="url(#cb)"><rect id="fill" x="0" y="230" width="200" height="200" fill="url(#gf)"/><g fill="#d10f1f" opacity=".9"><rect x="44" y="60" width="18" height="180"/><rect x="80" y="60" width="18" height="180"/><rect x="116" y="60" width="18" height="180"/><rect x="152" y="60" width="18" height="180"/></g></g>
+     <g id="pops2" fill="#fff6dc"></g>
+     <text x="100" y="152" text-anchor="middle" font-size="30" font-weight="800" fill="#2a0606" id="bpct">0%</text></svg>
+    <div style="font-size:13px;font-weight:700;margin-top:6px"><b style="color:#ffc83d" data-n="342">0</b> de 500 sellos este mes</div></div>
+   <div class="c a" style="padding:8px 16px" id="rk"></div>
+  </div>
+ </div>
+</div>
+
+<div class="toast g" id="toast"><span style="font-size:20px">🔔</span><div>Aviso enviado<small style="display:block;font-size:11px;opacity:.7;font-weight:600">“Gourmet a precio de Caramelo” · 214 celulares</small></div></div>
+<div id="rip"></div>
+<svg id="cur" viewBox="0 0 24 24"><path d="M4 2 L4 20 L9 15.5 L12.5 22.5 L15.5 21 L12 14 L19 14Z" fill="#fff" stroke="#1a0203" stroke-width="1.4" stroke-linejoin="round"/></svg>
+<div id="spl"><div><img src="logo.webp" id="splimg"><div class="t"><b>Paradise Owner</b><small>MODO DUEÑO</small></div></div></div>
+
+<script>
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+// clientes
+var CL=[['Ana López','A','#ffc83d','💎 Diamante','#9be7ff',9],['Carlos Ruiz','C','#ff8a92','🥇 Oro','#ffd46a',7],['María F.','M','#b5e48c','🥇 Oro','#ffd46a',8],['Diego H.','D','#a3c4f3','🥈 Plata','#d9dde3',5],['Sofía R.','S','#ffafcc','🥈 Plata','#d9dde3',4],['Luis P.','L','#f6bd60','🥉 Bronce','#e0a070',3]];
+$('#cls').innerHTML=CL.map(function(c,i){return '<div class="c a cl"><div class="tp"><div class="ava" style="background:'+c[2]+'">'+c[1]+'</div><div><b>'+c[0]+'</b><small>'+(12+i*7)+' compras · ★ '+(5-(i%2)*0.5)+'</small></div><span class="lvl" style="background:'+c[4]+'33;color:'+c[4]+'">'+c[3]+'</span></div><div class="stp" data-s="'+c[5]+'">'+Array.from({length:10},function(_,k){return '<i>'+(k==9?'🍿':'')+'</i>'}).join('')+'</div><div style="display:flex;justify-content:space-between;margin-top:10px;font-size:11px;opacity:.75"><span>Tarjeta '+(1+i%3)+' · faltan '+(10-c[5])+'</span><span>Álbum '+(12-i)+'/12</span></div></div>'}).join('');
+$('#rk').innerHTML=[['🥇','Ana López',34],['🥈','María F.',29],['🥉','Carlos Ruiz',26],['4','Diego H.',21],['5','Sofía R.',18],['6','Luis P.',15]].map(function(r,i){return '<div class="row a2"><span style="width:26px;text-align:center;font-size:'+(i<3?18:13)+'px;font-weight:800">'+r[0]+'</span>'+r[1]+'<span class="r" style="color:'+(i?'#fff1e6':'#ffc83d')+'">'+r[2]+' sellos</span></div>'}).join('');
+var pops='';for(var i=0;i<9;i++){var x=50+(i%5)*25+(i>4?12:0),y=58-(i>4?16:0);pops+='<circle cx="'+x+'" cy="'+y+'" r="13"/>'}$('#pops2').innerHTML=pops;
+
+function cl(x){return Math.max(0,Math.min(1,x))}
+function eo(x){x=cl(x);return 1-Math.pow(1-x,3)}
+function eio(x){x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
+function bk(x){x=cl(x);var c1=1.4,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)}
+function money(v){return '$'+Math.round(v).toLocaleString('en-US')}
+// línea de tiempo de páginas
+var PG=[[1.6,0],[7.6,1],[13.4,2],[19.0,3],[27.2,4],[33.2,5],[38.6,0]];
+var END=42.5;
+function pageAt(t){var cur=PG[0],prev=null;for(var i=0;i<PG.length;i++){if(t>=PG[i][0]){prev=i?PG[i-1]:null;cur=PG[i]}}return {cur:cur,prev:prev}}
+// cursor keyframes [t,x,y]
+var itY=function(p){var e=$$('.it')[p];var r=e.getBoundingClientRect();return [r.left+60,r.top+r.height/2]};
+var CK=null;
+function build(){var g=function(p){return itY(p)};$$('.pg').forEach(function(e){e.style.display='block';e.style.transform='none'});var C=function(e){var r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]};var v3=$('#ver3d').getBoundingClientRect();var tg=$$('#p4 .tg'),T1=C(tg[1]),T3=C(tg[3]),AV=C($('#avis'));
+ CK=[[0,900,700],[2.5,860,620],[4.8,560,360],[6.4,700,300],[7.2].concat(g(1)),[9.5,520,330],[11.6,900,420],[13.0].concat(g(2)),[15.2,420,280],[16.2,700,520],[18.6].concat(g(3)),[21.0,500,340],[22.0,v3.left+v3.width/2,v3.top+v3.height/2],[25.6,700,500],[26.8].concat(g(4)),[28.4,T1[0],T1[1]],[29.4,T1[0],T1[1]],[30.2,T3[0],T3[1]],[31.0,T3[0],T3[1]],[31.6,AV[0],AV[1]],[32.8].concat(g(5)),[35,560,420],[38.2].concat(g(0)),[40,800,600],[42.5,820,640]];}
+var CLK=[7.2,13.0,18.6,22.0,26.8,28.8,30.8,31.6,32.8,38.2];
+function curAt(t){for(var i=0;i<CK.length-1;i++){var a=CK[i],b=CK[i+1];if(t<=b[0]){var k=eio((t-a[0])/(b[0]-a[0]));return [a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k]}}var l=CK[CK.length-1];return [l[1],l[2]]}
+function stag(els,t0,t,dy,gap){els.forEach(function(e,i){var k=eo((t-t0-i*(gap||.07))/.55);e.style.opacity=k;e.style.transform='translateY('+((1-k)*(dy||22))+'px) scale('+(.965+.035*k)+')'})}
+function count(root,t0,t,dur){$$('[data-n]',root).forEach(function(e){var k=eo((t-t0)/(dur||1.4)),n=+e.getAttribute('data-n')*k;e.textContent=e.getAttribute('data-f')==='m'?money(n):Math.round(n).toLocaleString('en-US')})}
+function ring(e,p,col){e.style.background='radial-gradient(circle,#2a0509 60%,transparent 61%),conic-gradient('+(col||'#ffc83d')+' '+p+'%,rgba(255,255,255,.14) 0)';e.querySelector('b').textContent=Math.round(p)+'%'}
+var LN=null;
+function render(t){
+ if(!CK)build();if(!LN){LN=$('#ln').getTotalLength()}
+ // splash
+ var sp=$('#spl'),so=1-eo((t-1.1)/.6);sp.style.opacity=so;sp.style.display=so<=0.001?'none':'grid';
+ var si=bk(t/.9);$('#splimg').style.transform='scale('+(0.6+0.4*si)+') rotate('+((1-eo(t/.9))*-8)+'deg)';
+ if(t>38.6){var o2=eo((t-41.4)/.9);sp.style.display='grid';sp.style.opacity=o2}
+ // blobs
+ $('#b1').style.transform='translate('+Math.sin(t*.35)*40+'px,'+Math.cos(t*.3)*30+'px)';$('#b2').style.transform='translate('+Math.cos(t*.28)*-40+'px,'+Math.sin(t*.33)*30+'px)';$('#b3').style.transform='translate('+Math.sin(t*.22)*80+'px,'+Math.cos(t*.25)*50+'px)';
+ // shell entrance
+ var sh=eo((t-1.0)/.8);$('#side').style.transform='translateX('+(-40*(1-sh))+'px)';$('#side').style.opacity=sh;$('#top').style.transform='translateY('+(-20*(1-sh))+'px)';$('#top').style.opacity=sh;
+ var P=pageAt(t),cur=P.cur,ts=cur[0];
+ // pages
+ for(var p=0;p<6;p++){var el=$('#p'+p);el.style.display='none'}
+ var k=eo((t-ts)/.55);var ce=$('#p'+cur[1]);ce.style.display='block';ce.style.opacity=k;ce.style.filter='blur('+((1-k)*14)+'px)';ce.style.transform='translateY('+((1-k)*24)+'px) scale('+(.985+.015*k)+')';
+ if(P.prev&&k<1){var pe=$('#p'+P.prev[1]);if(pe!==ce){pe.style.display='block';pe.style.opacity=1-k;pe.style.filter='blur('+(k*14)+'px)';pe.style.transform='translateY('+(-k*16)+'px) scale('+(1-.02*k)+')'}}
+ // highlight sidebar
+ var its=$$('.it');its.forEach(function(e,i){e.classList.toggle('on',+e.getAttribute('data-p')===cur[1]&&e.hasAttribute('data-p'))});
+ var sideR=$('#side').getBoundingClientRect();var y1=P.prev?its[P.prev[1]].offsetTop:its[cur[1]].offsetTop,y2=its[cur[1]].offsetTop,hk=eio((t-ts)/.45);$('#hl').style.top=(y1+(y2-y1)*hk)+'px';
+ // page-specific
+ var lt=t-ts,pg=cur[1],root=ce;
+ stag($$('.a',root),ts+.15,t);
+ count(root,ts+.35,t);
+ if(pg===0){var lk=eo((lt-.5)/1.6);$('#ln').style.strokeDasharray=LN;$('#ln').style.strokeDashoffset=LN*(1-lk);$('#area').style.opacity=lk;$('#lc').style.opacity=cl((lt-2)/.3);$('#lc').setAttribute('r',6+Math.sin(t*5)*1.2);
+  $$('.sab i',root).forEach(function(e,i){e.style.width=(+e.getAttribute('data-w')*eo((lt-.6-i*.1)/1))+'%'})}
+ if(pg===1){$$('#bars i').forEach(function(e,i){e.style.height=(+e.getAttribute('data-h')*eo((lt-.5-i*.08)/.9))+'%'});ring($('#ring'),11.5*eo((lt-.6)/1.5))}
+ if(pg===2){$$('.stp',root).forEach(function(s,j){var n=+s.getAttribute('data-s');$$('i',s).forEach(function(e,i){var on=i<n&&lt>.8+j*.08+i*.07;e.classList.toggle('f',on);e.style.transform='scale('+(on?bk((lt-.8-j*.08-i*.07)/.35):1)+')'})});
+  var cards=$$('.cl',root);var hv=cl((lt-2.6)/.3)*(1-cl((lt-4.4)/.3));if(cards[1]){var tr=cards[1].style.transform;cards[1].style.transform=tr+' translateY('+(-8*hv)+'px)';cards[1].style.boxShadow='inset 0 1px 0 rgba(255,255,255,.35),0 '+(10+16*hv)+'px '+(28+20*hv)+'px rgba(0,0,0,.35),0 0 0 '+(hv*2)+'px rgba(255,200,61,.6)'}}
+ if(pg===3){ring($('#ring2'),48*eo((lt-.5)/1.4));var fk=eio((t-22.15)/.8),fo=1-eio((t-25.3)/.6);var f=$('#full');var vis=t>22.1&&t<26;f.style.display=vis?'block':'none';
+  var mr=$('#mapc').getBoundingClientRect(),pr=$('#p3').getBoundingClientRect();var l=(mr.left-pr.left)*(1-fk),tp=(mr.top-pr.top)*(1-fk),rr=(pr.right-mr.right)*(1-fk),bb=(pr.bottom-mr.bottom)*(1-fk);
+  f.style.clipPath='inset('+tp+'px '+rr+'px '+bb+'px '+l+'px round '+(22-0*fk)+'px)';f.style.opacity=Math.min(cl((t-22.1)/.15),fo);
+  var fp=eo((t-22.9)/.6);$('#fpan').style.opacity=fp;$('#fpan').style.transform='translateX('+(-30*(1-fp))+'px)';$('#full').style.backgroundSize=(100+8*cl((t-22.1)/3.5))+'%';
+  ring($('#ring3'),48*eo((t-23.1)/1.3));count($('#fpan'),23.1,t,1.3)}
+ if(pg===4){$$('.tg',root).forEach(function(g){var on=+g.getAttribute('data-on'),at=+g.getAttribute('data-at'),s=on;if(at){var tk=eio((lt-at)/.35);s=tk}
+   var w=bk((lt-(at||0))/.4);g.style.background=s>.5?'linear-gradient(#3fe27a,#22b956)':'rgba(255,255,255,.18)';g.querySelector('i').style.transform='translateX('+(22*s)+'px) scale('+(1+.12*Math.sin(Math.PI*cl((lt-at)/.35)))+')'});
+  var to=$('#toast'),tk2=cl((t-31.7)/.35)*(1-cl((t-33.6)/.35));to.style.opacity=tk2;to.style.transform='translateY('+(-14*(1-eo((t-31.7)/.4)))+'px)'}
+ else $('#toast').style.opacity=0;
+ if(pg===5){var fl=eo((lt-.6)/1.8)*.684;$('#fill').setAttribute('y',230-170*fl);$('#bpct').textContent=Math.round(fl/.684*68)+'%';
+  $$('#pops2 circle').forEach(function(c,i){var k3=bk((lt-1.8-i*.08)/.5);c.style.transformOrigin=c.getAttribute('cx')+'px '+c.getAttribute('cy')+'px';c.style.transform='scale('+k3+') translateY('+(1-cl((lt-1.8-i*.08)/.5))*-30+'px)'});
+  stag($$('.a2',root),ts+.5,t,14,.09)}
+ // cursor
+ var c=curAt(t),cu=$('#cur');cu.style.transform='translate('+c[0]+'px,'+c[1]+'px)';cu.style.opacity=cl((t-1.6)/.4)*(1-cl((t-40.8)/.5));
+ var rp=$('#rip'),ro=0,rs=0;CLK.forEach(function(ct){var d=t-ct;if(d>=0&&d<.55){ro=1-d/.55;rs=.4+d/.55*1.2;var cc=curAt(ct);rp.style.left=(cc[0]-22)+'px';rp.style.top=(cc[1]-22)+'px'}});rp.style.opacity=ro;rp.style.transform='scale('+rs+')';
+ var press=CLK.some(function(ct){return t-ct>=0&&t-ct<.18});cu.style.transform+=' scale('+(press?.82:1)+')';
+}
+window.render=render;window.END=END;
+</script></body></html>
