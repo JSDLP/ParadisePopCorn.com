@@ -93,7 +93,7 @@
   var WA='525523386765',POPS='img-bce868c739.webp';
   function norm(t){return String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\s+/g,' ').trim()}
   function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-  var FOTO={'suc-tlahuac':/pez vela/,'suc-coyoacan':/rosario|castellanos|coyoacan|culhuacan/};
+  var FOTO={'suc-tlahuac':/tlahuac|pez vela|colonia del mar/,'suc-coyoacan':/rosario|castellanos|coyoacan|culhuacan/};
   function tarjeta(x){
     var dir=x.direccion||x.zona||'',mapa=x.mapa||('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('Paradise Pop Corn '+dir+' Ciudad de México'));
     var a=document.createElement('article');a.className='card prox';a.id='suc-'+norm(x.nombre).replace(/[^a-z0-9]+/g,'-');a.setAttribute('aria-label','Sucursal '+x.nombre);
@@ -122,6 +122,11 @@
       L.forEach(function(x){
         var d=norm(x.nombre+' '+x.direccion+' '+x.zona+' '+x.mapa),card=null;
         Object.keys(FOTO).forEach(function(id){if(!card&&!usados[id]&&x.estado!=='pronto'&&FOTO[id].test(d)){card=document.getElementById(id);usados[id]=1}});
+        if(card){try{var dir=x.direccion||x.zona||'',zn=x.zona||x.direccion||'';
+          if(zn){var ps=card.querySelector('.ph-s > span');if(ps)ps.textContent=zn}
+          if(dir){var dd=card.querySelectorAll('.info dd');if(dd[1])dd[1].textContent=dir;var mp=card.querySelector('.btn.map');if(mp)mp.href=x.mapa||('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('Paradise Pop Corn '+dir+' Ciudad de México'))}
+          if(x.nueva){var pt=card.querySelector('.ph-t');if(pt)pt.textContent='¡Ya abrimos!';var kk=card.querySelectorAll('.ph-k span');if(kk[1])kk[1].textContent='Gran apertura'}
+        }catch(e){}}
         orden.push({x:x,el:card||tarjeta(x)});
       });
       Object.keys(FOTO).forEach(function(id){var c=document.getElementById(id);if(c&&!usados[id])c.hidden=true,c.style.display='none';else if(c){c.hidden=false;c.style.display=''}});
