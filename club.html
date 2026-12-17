@@ -8304,6 +8304,12 @@ body.owner .nc-card.urge{border-color:#ffc83d!important;background:linear-gradie
 .nc-card .nc-tx{flex:1;min-width:0;display:block}.nc-card b{display:block;font-size:19px;font-weight:800;line-height:1.1;color:inherit}.nc-card small{display:block;margin-top:3px;font-size:13px;font-weight:600;color:rgba(255,241,230,.72)}
 .nc-card em{font-style:normal;font-size:32px;font-weight:800;line-height:1;opacity:.8}
 .ps2.nc .ps2-sh{max-width:640px}
+.nc-auto{display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:12px 14px;border-radius:16px;background:rgba(37,211,102,.1);border:1px solid rgba(37,211,102,.35);cursor:pointer}
+.nc-auto span{flex:1;min-width:0}.nc-auto b{display:block;font-size:15px;font-weight:800;color:#fff1e6}.nc-auto small{display:block;margin-top:2px;font-size:12.5px;line-height:1.35;color:rgba(255,241,230,.72)}
+.nc-auto input{position:absolute;opacity:0;pointer-events:none}.nc-auto i{position:relative;flex:none;width:52px;height:30px;border-radius:999px;background:rgba(255,255,255,.2);transition:background .25s}
+.nc-auto i::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.35);transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
+.nc-auto input:checked+i{background:#25d366}.nc-auto input:checked+i::after{transform:translateX(22px)}
+.wa2.push .wa2-c{border-color:#25d366!important}
 .pa-mi .pa-av{font-size:22px}.pa-mi em{font-style:normal;color:#ffc83d;font-size:.8em;margin-left:4px}
 .pa-wa{display:block;margin:6px 0 10px;padding:13px;border-radius:14px;background:#25d366;color:#05310f!important;text-align:center;font:800 15px "Bricolage Grotesque",Arial,sans-serif;text-decoration:none;animation:nci .35s ease both}
 #ow2 .nc-bell{position:relative;font-size:18px}#ow2 .nc-bell i{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#d10f1f;color:#fff;font:800 11px/20px "Bricolage Grotesque",Arial,sans-serif;font-style:normal;text-align:center;display:none;box-shadow:0 0 0 2px #1a0203}
@@ -8352,8 +8358,8 @@ body.gerente [data-qa="aviso"]{display:none!important}
     if(!W){W=el('<div class="wa2" role="status"><div class="wa2-c"><span class="wa2-i">📲</span><span class="wa2-t"><b></b><small></small></span><a target="_blank" rel="noopener">Enviar</a><button type="button" aria-label="Cerrar">✕</button></div></div>');document.body.appendChild(W);
       W.querySelector('button').onclick=function(){W.classList.remove('on')};W.querySelector('a').addEventListener('click',function(){setTimeout(function(){W.classList.remove('on')},400)})}
     var S=+d.sellos||0,M=+d.meta||10;
-    W.querySelector('b').textContent='Avisar a '+nom1(d.nombre)+' por WhatsApp';
-    W.querySelector('small').textContent=tipo==='canje'?'🎁 Mediana canjeada':S>=M?'🎉 ¡Completó su tarjeta!':'⭐ Lleva '+S+' de '+M+' sellos';
+    W.classList.toggle('push',!!d.push);W.querySelector('b').textContent=d.push?'✅ Ya le llegó el aviso a '+nom1(d.nombre):'Avisar a '+nom1(d.nombre)+' por WhatsApp';W.querySelector('a').textContent=d.push?'WhatsApp':'Enviar';
+    W.querySelector('small').textContent=(d.push?'Notificación en su celular · ':(d.auto?'No tiene avisos activados · ':''))+(tipo==='canje'?'🎁 Mediana canjeada':S>=M?'🎉 ¡Completó su tarjeta!':'⭐ Lleva '+S+' de '+M+' sellos');
     W.querySelector('a').href='https://wa.me/52'+String(d.whatsapp).slice(-10)+'?text='+encodeURIComponent(waMsg(d,tipo,n||1));
     W.classList.remove('on');void W.offsetWidth;W.classList.add('on');clearTimeout(wt);wt=setTimeout(function(){W.classList.remove('on')},20000)}
   window.ppWa=ofreceWa;
@@ -8401,7 +8407,7 @@ body.gerente [data-qa="aviso"]{display:none!important}
       return it}
 
   /* ===== Centro de notificaciones (solo dueño) ===== */
-  var NC=null,AV=[],AVOK=true,FIL='todo',MIEM=[];try{AV=JSON.parse(localStorage.getItem('pp-av-cache')||'[]')||[]}catch(e){AV=[]}
+  var NC=null,AV=[],AVOK=true,FIL='todo',MIEM=[],AUTO=null;try{AV=JSON.parse(localStorage.getItem('pp-av-cache')||'[]')||[]}catch(e){AV=[]}
   function visto(){try{return +localStorage.getItem('pp-av-visto')||0}catch(e){return 0}}
   var TIPOS=[['todo','Todo'],['aprobar','Por aprobar'],['clientes','Clientes'],['sellos','Sellos'],['canjes','Canjes'],['equipo','Equipo'],['tienda','Tienda']];
   function tipo(m){if(/^Sello pedido/.test(m))return 'aprobar';if(/Canje/.test(m))return 'canjes';if(/PIN/.test(m))return 'equipo';
@@ -8440,6 +8446,9 @@ body.gerente [data-qa="aviso"]{display:none!important}
     var pm=MIEM.length,ps=LISTA.length,p=pm+ps,n=nuevas(),tot=p+n;c.querySelector('.nc-ic i').textContent=tot>99?'99+':tot;c.classList.toggle('hay',tot>0);c.classList.toggle('urge',p>0);
     c.querySelector('small').textContent=p?([pm?pm+(pm>1?' membresías':' membresía'):'',ps?ps+(ps>1?' sellos':' sello'):''].filter(Boolean).join(' y ')+' por aprobar'+(n?' · '+n+(n>1?' nuevas':' nueva'):'')):(n?n+(n>1?' novedades':' novedad')+' sin ver':'Clientes, sellos, canjes y equipo')}
   function pintaNC(){var b=NC.querySelector('.ps2-b'),v=+(NC.dataset.v||0);b.innerHTML='';
+    var au=el('<label class="nc-auto"><span><b>📲 Avisar automáticamente a mis clientes</b><small>Les llega una notificación a su celular cada vez que les pones un sello, aprueban su membresía o canjean su Mediana.</small></span><input type="checkbox"><i aria-hidden="true"></i></label>');var ai=au.querySelector('input');ai.checked=AUTO!==false;
+    ai.onchange=function(){var v=ai.checked;AUTO=v;P().api({accion:'autoAviso',pin:P().pin(),valor:v?'1':'0'}).then(function(d){if(d&&d.ok){AUTO=d.auto;toast(d.auto?'📲 Avisos automáticos prendidos':'Avisos automáticos apagados')}else{toast(/no v[aá]lida/i.test((d&&d.error)||'')?'Falta pegar el código de Google nuevo (v40)':((d&&d.error)||'No se pudo'));ai.checked=!v;AUTO=!v}}).catch(function(){ai.checked=!v;AUTO=!v;toast('Sin conexión')})};
+    b.appendChild(au);
     var ch=el('<div class="nc-chips" role="tablist"></div>');TIPOS.forEach(function(t){var k=t[0]==='aprobar'?LISTA.length+MIEM.length:0;var x=el('<button type="button" role="tab"></button>');x.textContent=t[1];if(t[0]==='aprobar'&&k){var bb=document.createElement('b');bb.textContent=k;x.appendChild(bb)}
       x.setAttribute('aria-selected',FIL===t[0]?'true':'false');x.onclick=function(){FIL=t[0];pintaNC()};ch.appendChild(x)});b.appendChild(ch);
     if((FIL==='todo'||FIL==='aprobar')&&MIEM.length){var hm=el('<div class="nc-h urge">🍿 Membresías por aprobar <span></span></div>');hm.querySelector('span').textContent=MIEM.length;b.appendChild(hm);MIEM.forEach(function(x){b.appendChild(hazMiem(x))})}
@@ -8460,7 +8469,7 @@ body.gerente [data-qa="aviso"]{display:none!important}
         if(d&&d.miembros)MIEM=d.miembros;
         if(!d||!d.ok){toast((d&&d.error)&&/no v[aá]lida/i.test(d.error)?'Falta pegar el código de Google nuevo (v40)':((d&&d.error)||'No se pudo.'));it.querySelectorAll('button').forEach(function(z){z.disabled=false});pintaPill();return}
         it.classList.add('out');setTimeout(function(){pintaPill();cargaPend()},330);
-        if(ap){toast('✅ Membresía de '+nom1(x.nombre)+' aprobada');try{window.ppFx&&ppFx.confeti&&ppFx.confeti()}catch(e){}
+        if(ap){toast('✅ Membresía de '+nom1(x.nombre)+' aprobada'+(d.push?' · ya le llegó el aviso':''));try{window.ppFx&&ppFx.confeti&&ppFx.confeti()}catch(e){}
           var w='https://wa.me/52'+x.whatsapp+'?text='+encodeURIComponent('¡Hola '+nom1(x.nombre)+'! 🍿 Tu membresía del Club Paradise ya está activa (Miembro #'+x.numero+'). Junta sellos con cada compra y gana una Mediana gratis. Ve tu credencial aquí: '+URLS+'club.html');
           var a=el('<a class="pa-wa" target="_blank" rel="noopener">💬 Avisarle por WhatsApp</a>');a.href=w;setTimeout(function(){var h=NC&&NC.querySelector('.ps2-b');if(h)h.insertBefore(a,h.children[1]||null)},400)}
         else toast('Membresía rechazada')
@@ -8469,7 +8478,7 @@ body.gerente [data-qa="aviso"]{display:none!important}
     return it}
   function abrirNC(f){if(!dueno()){toast('Entra como dueño para ver tus notificaciones');return}
     if(!NC){NC=sheet('🔔 Notificaciones','Todo lo que pasa en tu club: registros, sellos, canjes y tu equipo.');NC.classList.add('nc');NC.alCerrar=function(){try{localStorage.setItem('pp-av-visto',String(Date.now()))}catch(e){}pintaNCcard()}}
-    FIL=f||'todo';NC.dataset.v=visto();pintaNC();NC.abrir();cargaPend()}
+    FIL=f||'todo';NC.dataset.v=visto();pintaNC();NC.abrir();cargaPend();if(AUTO===null)P().api({accion:'autoAviso',pin:P().pin()}).then(function(d){if(d&&d.ok){AUTO=d.auto;var i=NC.querySelector('.nc-auto input');if(i)i.checked=AUTO}}).catch(function(){})}
   window.ppNotis=abrirNC;
   setInterval(function(){if(dueno())pintaNCcard()},5000);
   function abrirPend(){if(!PS)PS=sheet('📨 Sellos por aprobar','La gerente los pidió desde sucursal. Apruébalos y avísale al cliente por WhatsApp.');pintaLista();PS.abrir();cargaPend()}
@@ -8785,7 +8794,39 @@ body.gerente .tq-card,body.gerente .tq-btn{display:none!important}
 })();
 </script>
 
-<template id="pp-ipad"><style id="pp-v2">
+<style id="pp-cav-css">
+.cav{display:flex;align-items:center;gap:12px;margin:14px auto 4px;max-width:520px;padding:14px 16px;border-radius:20px;border:1px solid rgba(255,200,61,.4);background:linear-gradient(135deg,rgba(255,200,61,.18),rgba(255,200,61,.05));color:#fff1e6;font-family:"Bricolage Grotesque",Arial,sans-serif;text-align:left}
+.cav[hidden]{display:none!important}.cav i{font-style:normal;font-size:30px;flex:none;animation:ncb 2.6s ease-in-out infinite}.cav span{flex:1;min-width:0}.cav b{display:block;font-size:16px;font-weight:800;line-height:1.15}.cav small{display:block;margin-top:3px;font-size:13px;font-weight:600;opacity:.82;line-height:1.35}
+.cav button{flex:none;border:0;border-radius:999px;padding:11px 16px;background:#ffc83d;color:#2a0606;font:800 14.5px "Bricolage Grotesque",Arial,sans-serif;cursor:pointer;box-shadow:0 4px 0 #1a0203}.cav button[disabled]{opacity:.6}
+.cav.ok{border-color:#3ecf6e;background:linear-gradient(135deg,rgba(62,207,110,.2),rgba(62,207,110,.05))}.cav.ok i{animation:none}
+body.owner .cav{display:none!important}
+</style><script id="pp-cav-js">
+/* Cliente: avisos a su celular cuando le ponen un sello (se liga por su WhatsApp) */
+(function(){
+  var APP='d5c6e3a8-981e-4988-9ee9-17c63a10769d',sc=location.pathname.replace(/[^/]*$/,''),box=null,listo=null;
+  function M(){try{return JSON.parse(localStorage.getItem('paradise-premium')||'null')||JSON.parse(localStorage.getItem('paradise-sellos')||'null')}catch(e){return null}}
+  var ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),app=navigator.standalone===true||(matchMedia&&matchMedia('(display-mode: standalone)').matches);
+  function pinta(k){if(!box)return;var m=M(),T={no:['🔔','Avísame cuando me pongan un sello','Te llega una notificación a tu celular con cuántos sellos llevas.','Activar'],si:['✅','Avisos de tus sellos activados','Te avisamos cada vez que sumes un sello o ganes tu Mediana.',''],bloq:['🔕','Los avisos están bloqueados','Actívalos en Ajustes de tu celular › Notificaciones.',''],ios:['📲','¿Quieres que te avisemos de tus sellos?','En iPhone: toca Compartir › "Agregar a pantalla de inicio", abre Paradise desde ese ícono y activa los avisos aquí.','']}[k];
+    box.hidden=!m||!m.whatsapp||document.body.classList.contains('owner');box.className='cav'+(k==='si'?' ok':'');
+    box.innerHTML='<i></i><span><b></b><small></small></span>';box.querySelector('i').textContent=T[0];box.querySelector('b').textContent=T[1];box.querySelector('small').textContent=T[2];
+    if(T[3]){var b=document.createElement('button');b.type='button';b.textContent=T[3];box.appendChild(b);b.onclick=function(){b.disabled=true;b.textContent='Un momento…';carga().then(function(OS){return OS.Notifications.requestPermission().then(function(){liga(OS)})}).catch(function(){b.disabled=false;b.textContent=T[3]})}}}
+  function carga(){if(listo)return listo;window.OneSignalDeferred=window.OneSignalDeferred||[];
+    listo=new Promise(function(res,rej){
+      if(window.OneSignal&&window.OneSignal.User){res(window.OneSignal);return}
+      var s=document.createElement('script');s.src='https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';s.defer=true;s.onerror=rej;document.head.appendChild(s);
+      window.OneSignalDeferred.push(function(OS){return OS.init({appId:APP,serviceWorkerPath:sc.slice(1)+'sw.js',serviceWorkerParam:{scope:sc},notifyButton:{enable:false},welcomeNotification:{title:'Paradise Pop Corn',message:'¡Listo! Te avisaremos de tus sellos 🍿'}}).then(function(){res(OS);try{OS.Notifications.addEventListener('permissionChange',function(){liga(OS)})}catch(e){}},rej)})});
+    return listo}
+  function liga(OS){var m=M();try{if(m&&m.whatsapp&&!m.pendiente)OS.User.addTags({tel:String(m.whatsapp)})}catch(e){}
+    var p=OS.Notifications.permissionNative||(window.Notification&&Notification.permission);pinta(p==='denied'?'bloq':(OS.Notifications.permission&&OS.User.PushSubscription.optedIn!==false?'si':'no'))}
+  function arma(){var card=document.querySelector('[data-s-card]');if(!card||box)return;box=document.createElement('div');box.hidden=true;card.parentNode.insertBefore(box,card.nextSibling);
+    var m=M();if(!m||!m.whatsapp)return;
+    if(ios&&!app)return pinta('ios');
+    if(!('Notification' in window))return;
+    if(Notification.permission==='granted'){pinta('si');carga().then(liga).catch(function(){})}else pinta(Notification.permission==='denied'?'bloq':'no')}
+  function inicia(){arma();setInterval(function(){if(!box)return arma();var m=M();if(!m||!m.whatsapp||document.body.classList.contains('owner'))box.hidden=true;else if(box.hidden&&box.innerHTML)box.hidden=false;else if(!box.innerHTML){box=null;var o=document.querySelector('.cav');o&&o.remove();arma()}},3000)}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',inicia);else inicia();
+})();
+</script><template id="pp-ipad"><style id="pp-v2">
 /* ===================== MODO DUEÑO v2 · fondo negro, vidrio cristalino, barra lateral ===================== */
 /* Fondo negro con ondas (siempre el mismo) */
 html body.owner:not(.gerente) #ownbg{display:none!important}
