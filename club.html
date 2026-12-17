@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
-<head><script>(function(){try{if(window.parent===window&&location.hash==="#aprobar"){sessionStorage.setItem("pp-pend","1");history.replaceState(null,"",location.pathname+location.search+"#dueno")}}catch(e){}})();</script><script>window.PP_UNIR=/^#unirme/.test(location.hash);</script><script>(function(){try{if(window.parent===window&&location.hash==="#dueno"){sessionStorage.setItem("pp-own-app","1");sessionStorage.removeItem("pp-ger-app")}else if(window.parent===window&&location.hash==="#gerente"){sessionStorage.setItem("pp-ger-app","1");sessionStorage.removeItem("pp-own-app")}}catch(e){}})();</script>
+<head><script>(function(){try{if(window.parent===window&&(location.hash==="#aprobar"||location.hash==="#avisos")){sessionStorage.setItem("pp-pend",location.hash.slice(1));history.replaceState(null,"",location.pathname+location.search+"#dueno")}}catch(e){}})();</script><script>window.PP_UNIR=/^#unirme/.test(location.hash);</script><script>(function(){try{if(window.parent===window&&location.hash==="#dueno"){sessionStorage.setItem("pp-own-app","1");sessionStorage.removeItem("pp-ger-app")}else if(window.parent===window&&location.hash==="#gerente"){sessionStorage.setItem("pp-ger-app","1");sessionStorage.removeItem("pp-own-app")}}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <script>
@@ -8289,6 +8289,31 @@ body.gerente .pav-card,body.gerente [data-qa="aviso"]{display:none!important}
 .sc2-acts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
 .sc2-fab{position:fixed;right:22px;bottom:22px;z-index:2147482300;display:none;align-items:center;gap:8px;padding:14px 18px;border-radius:999px;border:0;background:linear-gradient(140deg,#fff3c4,#ffc83d 55%,#d9a21f);color:#2a0606;font:800 15px "Bricolage Grotesque",Arial,sans-serif;box-shadow:0 14px 34px rgba(0,0,0,.45);cursor:pointer}
 html.ow2-on body.owner .sc2-fab{display:flex}
+.nc-card{display:none}
+body.owner:not(.gerente) .nc-card{display:flex;align-items:center;gap:14px;width:100%;margin:14px 0 4px;padding:15px 18px;border-radius:22px;border:1px solid rgba(255,200,61,.35)!important;background:linear-gradient(150deg,#3a0a0e,#1f0405)!important;color:#fff1e6!important;font-family:"Bricolage Grotesque",Arial,sans-serif;text-align:left;cursor:pointer;box-shadow:0 12px 28px rgba(0,0,0,.35)}
+.nc-card .nc-ic{position:relative;display:grid;place-items:center;flex:none;width:50px;height:50px;border-radius:16px;background:linear-gradient(140deg,#fff3c4,#ffc83d);font-size:25px}
+.nc-card .nc-ic i{position:absolute;top:-7px;right:-7px;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#d10f1f;color:#fff;font:800 12px/22px "Bricolage Grotesque",Arial,sans-serif;font-style:normal;text-align:center;box-shadow:0 0 0 3px #1a0203;display:none}
+.nc-card.hay .nc-ic i{display:block}.nc-card.hay .nc-ic{animation:ncb 2.6s ease-in-out infinite}
+@keyframes ncb{0%,86%,100%{transform:rotate(0)}89%{transform:rotate(-14deg)}93%{transform:rotate(12deg)}97%{transform:rotate(-6deg)}}
+body.owner .nc-card.urge{border-color:#ffc83d!important;background:linear-gradient(140deg,#fff3c4,#ffc83d 55%,#d9a21f)!important;color:#2a0606!important}body.owner .nc-card.urge b{color:#2a0606!important}.nc-card.urge small{color:#5a2a10!important}.nc-card.urge .nc-ic{background:#2a0606}
+.nc-card .nc-tx{flex:1;min-width:0;display:block}.nc-card b{display:block;font-size:19px;font-weight:800;line-height:1.1;color:inherit}.nc-card small{display:block;margin-top:3px;font-size:13px;font-weight:600;color:rgba(255,241,230,.72)}
+.nc-card em{font-style:normal;font-size:32px;font-weight:800;line-height:1;opacity:.8}
+.ps2.nc .ps2-sh{max-width:640px}
+#ow2 .nc-bell{position:relative;font-size:18px}#ow2 .nc-bell i{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#d10f1f;color:#fff;font:800 11px/20px "Bricolage Grotesque",Arial,sans-serif;font-style:normal;text-align:center;display:none;box-shadow:0 0 0 2px #1a0203}
+#ow2 .nc-bell.hay i{display:block}#ow2 .nc-bell.hay{animation:ncb 2.6s ease-in-out infinite}
+.nc-chips{display:flex;gap:7px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.nc-chips::-webkit-scrollbar{display:none}
+.nc-chips button{flex:none;display:flex;align-items:center;gap:6px;border:1px solid rgba(255,241,230,.18);background:rgba(255,255,255,.06);color:#fff1e6;border-radius:999px;padding:8px 14px;font:700 14px "Bricolage Grotesque",Arial,sans-serif;cursor:pointer}
+.nc-chips button[aria-selected=true]{background:#ffc83d;border-color:#ffc83d;color:#2a0606}
+.nc-chips button b{min-width:20px;height:20px;border-radius:999px;background:#d10f1f;color:#fff;font-size:11.5px;line-height:20px;text-align:center;padding:0 5px}
+.nc-h{margin:14px 2px 6px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,241,230,.55);display:flex;align-items:center;gap:8px}
+.nc-h.urge{color:#ffc83d}.nc-h span{background:#d10f1f;color:#fff;border-radius:999px;padding:1px 8px;letter-spacing:0}
+.nc-it{position:relative;display:flex;align-items:center;gap:12px;padding:11px 12px;margin-bottom:6px;border-radius:16px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.06);animation:nci .35s ease both}
+@keyframes nci{from{opacity:0;transform:translateY(6px)}}
+.nc-it.nuevo{background:rgba(255,200,61,.1);border-color:rgba(255,200,61,.35)}.nc-it.nuevo::before{content:"";position:absolute;left:-4px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#ffc83d;box-shadow:0 0 10px #ffc83d}
+.nc-av{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:14px;font-size:21px;background:rgba(255,255,255,.08)}
+.t-clientes .nc-av{background:rgba(255,200,61,.18)}.t-sellos .nc-av{background:rgba(46,158,79,.22)}.t-canjes .nc-av{background:rgba(209,15,31,.25)}.t-equipo .nc-av{background:rgba(90,120,255,.2)}.t-aprobar .nc-av{background:rgba(255,140,40,.22)}
+.nc-t{flex:1;min-width:0}.nc-t b{display:block;font-size:15px;font-weight:800;line-height:1.2;color:#fff1e6}.nc-t small{display:block;margin-top:2px;font-size:12.5px;color:rgba(255,241,230,.68);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nc-it time{flex:none;font-size:11.5px;font-weight:700;color:rgba(255,241,230,.5)}
 .sc2-cta{display:none}
 body.gerente .sc2-cta{display:flex!important;align-items:center;gap:14px;width:100%;margin:14px 0 4px;padding:16px 18px;border:0;border-radius:22px;background:linear-gradient(140deg,#fff3c4,#ffc83d 55%,#d9a21f)!important;color:#2a0606!important;font-family:"Bricolage Grotesque",Arial,sans-serif;text-align:left;cursor:pointer;box-shadow:0 14px 30px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.7);animation:sc2g 2.4s ease-in-out infinite}
 body.gerente .sc2-cta i{display:grid;place-items:center;flex:none;width:52px;height:52px;border-radius:16px;background:#2a0606;font-style:normal;font-size:26px}
@@ -8344,9 +8369,9 @@ body.gerente [data-qa="aviso"]{display:none!important}
 
   /* ===== Sellos por aprobar (solo dueño) ===== */
   var pill=null,PS=null,LISTA=[],pt=0;
-  function armaPill(){if(pill)return;pill=el('<button type="button" class="pa-pill" aria-label="Sellos por aprobar"><i>📨</i><span>Sellos por aprobar</span><b>0</b></button>');document.body.appendChild(pill);pill.onclick=abrirPend}
-  function pintaPill(){armaPill();var n=LISTA.length;pill.querySelector('b').textContent=n;pill.classList.toggle('on',n>0&&dueno());if(PS&&PS.classList.contains('on'))pintaLista()}
-  function cargaPend(){if(!dueno())return pintaPill();P().api({accion:'pendientes',pin:P().pin()}).then(function(d){if(d&&d.ok){var k=LISTA.length;LISTA=d.pendientes||[];if(LISTA.length>k&&k>=0&&pill&&!pill.classList.contains('on'))try{navigator.vibrate&&navigator.vibrate([15,40,15])}catch(e){}pintaPill()}}).catch(function(){})}
+  function armaPill(){if(pill)return;pill=el('<button type="button" class="pa-pill" aria-label="Sellos por aprobar"><i>📨</i><span>Sellos por aprobar</span><b>0</b></button>');document.body.appendChild(pill);pill.onclick=function(){abrirNC('aprobar')}}
+  function pintaPill(){armaPill();var n=LISTA.length;pill.querySelector('b').textContent=n;pill.classList.toggle('on',n>0&&dueno());if(PS&&PS.classList.contains('on'))pintaLista();try{pintaNCcard();if(NC&&NC.classList.contains('on'))pintaNC()}catch(e){}}
+  function cargaPend(){if(!dueno())return pintaPill();P().api({accion:AVOK?'avisosDueno':'pendientes',pin:P().pin()}).then(function(d){if(d&&d.ok&&d.avisos){AV=d.avisos;try{localStorage.setItem('pp-av-cache',JSON.stringify(AV.slice(0,150)))}catch(e){}}else if(d&&!d.ok&&/no v[aá]lida/i.test(d.error||'')&&AVOK){AVOK=false;return P().api({accion:'pendientes',pin:P().pin()})}return d}).then(function(d){if(d&&d.ok){var k=LISTA.length;LISTA=d.pendientes||[];if(LISTA.length>k&&k>=0&&pill&&!pill.classList.contains('on'))try{navigator.vibrate&&navigator.vibrate([15,40,15])}catch(e){}pintaPill()}}).catch(function(){})}
   function sheet(titulo,sub){var s=el('<div class="ps2" role="dialog" aria-modal="true"><div class="ps2-bg"></div><div class="ps2-sh"><button type="button" class="ps2-x" aria-label="Cerrar">✕</button><h3></h3><p class="sub"></p><div class="ps2-b"></div></div></div>');
     s.querySelector('h3').textContent=titulo;s.querySelector('.sub').textContent=sub;document.body.appendChild(s);
     s.cerrar=function(){s.classList.remove('vis');setTimeout(function(){s.classList.remove('on');if(s.alCerrar)s.alCerrar()},380)};
@@ -8354,7 +8379,8 @@ body.gerente [data-qa="aviso"]{display:none!important}
     s.querySelector('.ps2-x').onclick=s.cerrar;s.querySelector('.ps2-bg').onclick=s.cerrar;return s}
   function pintaLista(){var b=PS.querySelector('.ps2-b');b.innerHTML='';
     if(!LISTA.length){b.innerHTML='<div class="pa-vac"><i>✅</i><b>¡Todo al día!</b><br>No hay sellos por aprobar.</div>';return}
-    LISTA.forEach(function(x){var it=el('<div class="pa-it"><span class="pa-av"></span><span class="pa-tx"><b></b><small></small><small></small></span><span class="pa-b"><button type="button" class="n" aria-label="Rechazar">✕</button><button type="button" class="y">✓ Aprobar</button></span></div>');
+    LISTA.forEach(function(x){b.appendChild(hazPend(x))})}
+  function hazPend(x){var it=el('<div class="pa-it"><span class="pa-av"></span><span class="pa-tx"><b></b><small></small><small></small></span><span class="pa-b"><button type="button" class="n" aria-label="Rechazar">✕</button><button type="button" class="y">✓ Aprobar</button></span></div>');
       it.querySelector('.pa-av').textContent=(x.nombre||'?').charAt(0).toUpperCase();it.querySelector('b').innerHTML=esc(x.nombre)+' <em>+'+x.cantidad+(x.cantidad>1?' sellos':' sello')+'</em>';
       var sm=it.querySelectorAll('small');sm[0].textContent='Lleva '+x.sellos+' de '+x.meta+' · •••• '+String(x.whatsapp).slice(-4);sm[1].textContent='Lo pidió '+(x.quien||'la gerente')+' · '+x.fecha;
       function res(ap){it.querySelectorAll('button').forEach(function(z){z.disabled=true});
@@ -8365,12 +8391,67 @@ body.gerente [data-qa="aviso"]{display:none!important}
           if(ap){toast('⭐ Sello aprobado para '+nom1(x.nombre));ofreceWa(d,'sello',x.cantidad);try{if(window.ppFx&&ppFx.confeti&&+d.sellos>=+d.meta)ppFx.confeti()}catch(e){}}else toast('Sello rechazado')
         }).catch(function(e){toast(P().netErr?P().netErr(e):'Sin conexión');it.querySelectorAll('button').forEach(function(z){z.disabled=false})})}
       it.querySelector('.y').onclick=function(){res(true)};it.querySelector('.n').onclick=function(){if(confirm('¿Rechazar el sello de '+x.nombre+'?'))res(false)};
-      b.appendChild(it)})}
+      return it}
+
+  /* ===== Centro de notificaciones (solo dueño) ===== */
+  var NC=null,AV=[],AVOK=true,FIL='todo';try{AV=JSON.parse(localStorage.getItem('pp-av-cache')||'[]')||[]}catch(e){AV=[]}
+  function visto(){try{return +localStorage.getItem('pp-av-visto')||0}catch(e){return 0}}
+  var TIPOS=[['todo','Todo'],['aprobar','Por aprobar'],['clientes','Clientes'],['sellos','Sellos'],['canjes','Canjes'],['equipo','Equipo'],['tienda','Tienda']];
+  function tipo(m){if(/^Sello pedido/.test(m))return 'aprobar';if(/Canje/.test(m))return 'canjes';if(/PIN/.test(m))return 'equipo';
+    if(/Nuevo miembro|Nueva tarjeta|Membres|Cliente eliminado|Calificaci/.test(m))return 'clientes';if(/^Sello|Ajuste|Rasca/.test(m))return 'sellos';
+    if(/modo gerente|Equipo/.test(m))return 'equipo';return 'tienda'}
+  function info(x){var m=x.m,n=x.n||'',d=x.d||'',q=x.q&&x.q!=='Dueño'?x.q:'',r;
+    if(m==='Nuevo miembro Premium')r=['🍿','Nuevo miembro del Club',(n||'Cliente')+' · Miembro '+(d.split(' · ')[0]||'')];
+    else if(m==='Nueva tarjeta de sellos')r=['🎟️','Nueva tarjeta de sellos',n||d];
+    else if(/^Sello pedido por /.test(m))r=['📨','Pidió un sello: '+m.replace('Sello pedido por ',''),(n||'Cliente')+' · '+d+(d==='+1'?' sello':' sellos')];
+    else if(/^Sello rechazado/.test(m))r=['✕','Sello rechazado',(n||'Cliente')+' · '+m.replace(/^Sello rechazado ?/,'').replace(/[()]/g,'')];
+    else if(m==='Sello')r=['⭐','Sello agregado',(n||'Cliente')+' · lleva '+d];
+    else if(/^Ajuste/.test(m))r=['⭐',/aprobado/.test(d)?'Sello aprobado':'Sellos ajustados',(n||'Cliente')+' · '+d.replace(/ · aprobado.*/,'')];
+    else if(/Canje con QR/.test(m))r=['🎁','Mediana entregada con QR',(n||'Cliente')+' · '+d];
+    else if(/Canje/.test(m))r=['🎁',m.replace(/^Canje( \(dueño\))?: /,'Canje: '),(n||'Cliente')+' · '+d];
+    else if(m==='Cliente eliminado')r=['🗑️','Membresía eliminada',d||n];
+    else if(/^Membresía/.test(m))r=['⏸️',m,d];
+    else if(m==='Calificación')r=['💬','Calificó su pedido',(n||'Cliente')+' · '+d.replace(' de 5','')+' ★'];
+    else if(/^Rasca/.test(m))r=['🎰',m,(n||'Cliente')+' · '+d];
+    else if(/PIN/.test(m))r=['🚨',m==='PIN incorrecto'?'PIN incorrecto en un sello':m,'Alguien escribió un PIN equivocado'+(n?' · '+n:'')];
+    else if(m==='Entrada al modo gerente')r=['👩‍💼','Entró al panel',q||'Gerente'];
+    else if(m==='Aviso enviado')r=['📣','Aviso enviado a clientes',d];
+    else if(m==='Corte del día')r=['💵','Corte del día',d];
+    else r=['⚙️',m,d];
+    if(q&&m!=='Entrada al modo gerente')r[2]+=' · por '+q;return r}
+  function hora(ts){var d=new Date(ts),h=d.getHours(),mi=('0'+d.getMinutes()).slice(-2);return (h%12||12)+':'+mi+(h<12?' a.m.':' p.m.')}
+  function hace(ts){var s=(Date.now()-ts)/1000;if(s<60)return 'ahora';if(s<3600)return 'hace '+Math.floor(s/60)+' min';if(s<6*3600)return 'hace '+Math.floor(s/3600)+' h';return hora(ts)}
+  function dia(ts){var d=new Date(ts),h=new Date();h.setHours(0,0,0,0);var k=Math.round((h-new Date(d.getFullYear(),d.getMonth(),d.getDate()))/864e5);
+    if(k===0)return 'Hoy';if(k===1)return 'Ayer';return ['dom','lun','mar','mié','jue','vie','sáb'][d.getDay()]+' '+d.getDate()+' '+['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'][d.getMonth()]}
+  function nuevas(){var v=visto(),k=0;AV.forEach(function(x){if(x.ts>v&&x.q!=='Dueño'&&tipo(x.m)!=='aprobar')k++});return k}
+  function pintaBell(tot,p){var tr=document.querySelector('#ow2 .w2-tr');if(!tr)return;var bl=tr.querySelector('.nc-bell');
+    if(!bl){bl=el('<button type="button" class="w2-ic nc-bell" aria-label="Notificaciones">🔔<i></i></button>');bl.onclick=function(){abrirNC(LISTA.length?'aprobar':'todo')};var rf=tr.querySelector('[data-o2ref]');tr.insertBefore(bl,rf||tr.firstChild)}
+    bl.querySelector('i').textContent=tot>99?'99+':tot;bl.classList.toggle('hay',tot>0)}
+  function pintaNCcard(){try{pintaBell(LISTA.length+nuevas())}catch(e){}var c=document.querySelector('.nc-card');if(!c){var h=document.querySelector('.dh');if(!h)return;c=el('<button type="button" class="nc-card" data-solo-dueno><span class="nc-ic">🔔<i></i></span><span class="nc-tx"><b>Notificaciones</b><small></small></span><em aria-hidden="true">›</em></button>');c.onclick=function(){abrirNC(LISTA.length?'aprobar':'todo')};h.parentNode.insertBefore(c,h.nextSibling)}
+    var p=LISTA.length,n=nuevas(),tot=p+n;c.querySelector('.nc-ic i').textContent=tot>99?'99+':tot;c.classList.toggle('hay',tot>0);c.classList.toggle('urge',p>0);
+    c.querySelector('small').textContent=p?(p+(p>1?' sellos por aprobar':' sello por aprobar')+(n?' · '+n+(n>1?' nuevas':' nueva'):'')):(n?n+(n>1?' novedades':' novedad')+' sin ver':'Clientes, sellos, canjes y equipo')}
+  function pintaNC(){var b=NC.querySelector('.ps2-b'),v=+(NC.dataset.v||0);b.innerHTML='';
+    var ch=el('<div class="nc-chips" role="tablist"></div>');TIPOS.forEach(function(t){var k=t[0]==='aprobar'?LISTA.length:(t[0]==='todo'?0:0);var x=el('<button type="button" role="tab"></button>');x.textContent=t[1];if(t[0]==='aprobar'&&k){var bb=document.createElement('b');bb.textContent=k;x.appendChild(bb)}
+      x.setAttribute('aria-selected',FIL===t[0]?'true':'false');x.onclick=function(){FIL=t[0];pintaNC()};ch.appendChild(x)});b.appendChild(ch);
+    if((FIL==='todo'||FIL==='aprobar')&&LISTA.length){var hp=el('<div class="nc-h urge">📨 Por aprobar <span></span></div>');hp.querySelector('span').textContent=LISTA.length;b.appendChild(hp);LISTA.forEach(function(x){b.appendChild(hazPend(x))})}
+    var L=AV.filter(function(x){var tp=tipo(x.m);if(FIL==='todo')return true;if(FIL==='aprobar')return tp==='aprobar';return tp===FIL});
+    if(FIL==='aprobar'&&!LISTA.length)b.appendChild(el('<div class="pa-vac"><i>✅</i><b>¡Todo al día!</b><br>No hay sellos por aprobar.</div>'));
+    if(!L.length&&FIL!=='aprobar'){b.appendChild(el('<div class="pa-vac"><i>🔕</i><b>Sin movimientos todavía</b><br>Aquí vas a ver registros, sellos, canjes y más.</div>'));return}
+    var g='';L.slice(0,120).forEach(function(x){var dd=dia(x.ts);if(dd!==g){g=dd;var hh=el('<div class="nc-h"></div>');hh.textContent=dd;b.appendChild(hh)}
+      var r=info(x),it=el('<div class="nc-it"><span class="nc-av"></span><span class="nc-t"><b></b><small></small></span><time></time></div>');
+      it.classList.add('t-'+tipo(x.m));if(x.ts>v&&x.q!=='Dueño')it.classList.add('nuevo');
+      it.querySelector('.nc-av').textContent=r[0];it.querySelector('b').textContent=r[1];it.querySelector('small').textContent=r[2];it.querySelector('time').textContent=hace(x.ts);
+      if(x.t&&window.ppClub&&ppClub.verCliente)it.onclick=function(){ppClub.verCliente(x.t)};b.appendChild(it)})}
+  function abrirNC(f){if(!dueno()){toast('Entra como dueño para ver tus notificaciones');return}
+    if(!NC){NC=sheet('🔔 Notificaciones','Todo lo que pasa en tu club: registros, sellos, canjes y tu equipo.');NC.classList.add('nc');NC.alCerrar=function(){try{localStorage.setItem('pp-av-visto',String(Date.now()))}catch(e){}pintaNCcard()}}
+    FIL=f||'todo';NC.dataset.v=visto();pintaNC();NC.abrir();cargaPend()}
+  window.ppNotis=abrirNC;
+  setInterval(function(){if(dueno())pintaNCcard()},5000);
   function abrirPend(){if(!PS)PS=sheet('📨 Sellos por aprobar','La gerente los pidió desde sucursal. Apruébalos y avísale al cliente por WhatsApp.');pintaLista();PS.abrir();cargaPend()}
   window.ppPendientes=abrirPend;
   setInterval(function(){if(dueno()&&!document.hidden)cargaPend();else if(pill)pill.classList.remove('on')},45000);
   document.addEventListener('visibilitychange',function(){if(!document.hidden&&dueno())cargaPend()});
-  var t0=0,iv=setInterval(function(){if(dueno()){clearInterval(iv);cargaPend();var fp=0;try{fp=sessionStorage.getItem('pp-pend');sessionStorage.removeItem('pp-pend')}catch(e){}if(fp)setTimeout(abrirPend,900)}if(++t0>300)clearInterval(iv)},1500);
+  var t0=0,iv=setInterval(function(){if(dueno()){clearInterval(iv);cargaPend();var fp=0;try{fp=sessionStorage.getItem('pp-pend');sessionStorage.removeItem('pp-pend')}catch(e){}if(fp)setTimeout(function(){abrirNC(fp==='aprobar'?'aprobar':'todo')},900)}if(++t0>300)clearInterval(iv)},1500);
 
   /* ===== Escáner para canjear la Mediana ===== */
   var SC=null,stream=null,loop=0,busy=false;
