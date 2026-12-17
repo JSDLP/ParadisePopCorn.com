@@ -2068,6 +2068,24 @@ body.gerente .pm-ac button.ps{display:none}
 .sx-h button:disabled{opacity:.35}
 .sx-new{grid-column:1 / -1;display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;color:#fff1e6;cursor:pointer}
 .sx-new input{width:22px;height:22px;accent-color:#ffc83d}
+.sx-foto{grid-column:1 / -1;display:grid;grid-template-columns:minmax(150px,210px) 1fr;gap:14px;align-items:start;padding:12px;border-radius:16px;background:rgba(255,200,61,.06);border:1.5px dashed rgba(255,200,61,.35)}
+@media (max-width:520px){.sx-foto{grid-template-columns:1fr}}
+.sx-fv{position:relative;aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:radial-gradient(60% 50% at 50% 45%,#3a0509,#120203);touch-action:none}
+.sx-fv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sx-fe{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:12px;color:rgba(255,241,230,.7);font-weight:700;font-size:13px}
+.sx-man{position:absolute;left:30%;transform:translateX(-50%);pointer-events:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.5))}
+.sx-man svg{display:block;height:100%;width:auto}
+.sx-floor{position:absolute;left:0;right:0;height:0;border-top:2px dashed #ffc83d;pointer-events:none}
+.sx-floor::after{content:"Piso";position:absolute;right:6px;top:-20px;font-size:11px;font-weight:800;color:#2a0606;background:#ffc83d;padding:1px 7px;border-radius:99px}
+.sx-fc{display:grid;gap:9px;align-content:start}
+.sx-fc>b{color:#ffc83d;font-size:15px}.sx-fc>small{color:rgba(255,241,230,.75);font-size:12.5px;line-height:1.35}
+.sx-fb{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border-radius:12px;background:linear-gradient(140deg,#fff3c4,#ffc83d);color:#2a0606;font-weight:800;font-size:14px;cursor:pointer;text-align:center;padding:0 12px}
+.sx-fb.alt{background:none;border:1.5px solid rgba(255,241,230,.35);color:#fff1e6}
+.sx-fb.alt.on{border-color:#ffc83d;color:#ffc83d}
+.sx-rg{display:grid;gap:3px;font-size:12.5px;font-weight:700;color:#fff1e6}.sx-rg input{width:100%;accent-color:#ffc83d;min-height:28px}
+.sx-fbt{display:flex;gap:8px;flex-wrap:wrap}.sx-fbt button{appearance:none;min-height:42px;border-radius:12px;padding:0 14px;font-weight:800;font-size:14px;cursor:pointer;border:0;background:#25c25a;color:#04240f}
+.sx-fbt button.x{background:none;border:1.5px solid rgba(255,156,156,.6);color:#ff9c9c}.sx-fbt button:disabled{opacity:.45}
+.sx-fm{margin:0;font-size:13px;font-weight:700;color:#ffc83d;min-height:1em}.sx-fm.err{color:#ff9c9c}
 
 /* ===== Sala de cine del Club (fondo) ===== */
 .sala{display:none}
@@ -6335,12 +6353,52 @@ return {QRCode:require('./index'),L:require('./QRErrorCorrectLevel')}})();
     d.appendChild(sxCampo('Dirección','direccion',x.direccion,'Calle, número, colonia, alcaldía',true,140));
     d.appendChild(sxCampo('Link de Google Maps (opcional)','mapa',x.mapa,'Si lo dejas vacío, lo armamos con la dirección',true,400));
     var nv=document.createElement('label');nv.className='sx-new';nv.innerHTML='<input type="checkbox" name="nueva"> Marcar como <b>NUEVA</b> en la página';nv.querySelector('input').checked=!!x.nueva;
-    var es=document.createElement('label');es.className='pf sx-es';es.innerHTML='<span>¿Cómo se ve en la página?</span><select name="estado"><option value="abierta">✅ Abierta (ya pueden ir)</option><option value="pronto">🚧 Próximamente (en preparación)</option></select>';es.querySelector('select').value=x.estado==='pronto'?'pronto':'abierta';d.appendChild(es);d.appendChild(nv);
+    var es=document.createElement('label');es.className='pf sx-es';es.innerHTML='<span>¿Cómo se ve en la página?</span><select name="estado"><option value="abierta">✅ Abierta (ya pueden ir)</option><option value="pronto">🚧 Próximamente (en preparación)</option></select>';es.querySelector('select').value=x.estado==='pronto'?'pronto':'abierta';d.appendChild(es);d.appendChild(nv);d.appendChild(sxFoto(d));
     $('[data-up]',d).addEventListener('click',function(){var p=d.previousElementSibling;if(p)d.parentNode.insertBefore(d,p);sxNum()});
     $('[data-dn]',d).addEventListener('click',function(){var n=d.nextElementSibling;if(n)d.parentNode.insertBefore(n,d);sxNum()});
     $('[data-x]',d).addEventListener('click',function(){var nm=$('[name=nombre]',d).value.trim()||'esta sucursal';if(confirm('¿Quitar '+nm+' de tu página? Tus cortes guardados no se borran.')){d.remove();sxNum()}});
     $('[data-sx-list]').appendChild(d);sxNum();return d}
-  function sxLlenar(L){$('[data-sx-list]').innerHTML='';(L&&L.length?L:[{nombre:'Tláhuac'},{nombre:'Coyoacán'}]).forEach(sxItem);$('[data-sx-load]').hidden=true;SX.hidden=false}
+  var SALAS={},SX_MAN='<svg viewBox="0 0 40 100" aria-hidden="true"><circle cx="20" cy="9" r="7" fill="#fff1e6"/><path d="M13 19h14l4 30-6 2-2 18 6 29h-7l-5-26-4 26H6l5-29-2-18-6-2z" fill="#fff1e6" opacity=".92"/></svg>';
+  function sxSlug(t){return String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,30)}
+  function sxAchicar(fl){return new Promise(function(ok,no){var r=new FileReader();r.onerror=no;r.onload=function(){var im=new Image();im.onerror=no;im.onload=function(){
+    var W=im.naturalWidth,H=im.naturalHeight,R=3/4,sw=W,sh=H;if(W/H>R){sw=Math.round(H*R)}else{sh=Math.round(W/R)}var sx=Math.round((W-sw)/2),sy=Math.round((H-sh)/2);
+    var cw=Math.min(720,sw),ch=Math.round(cw/R),cv=document.createElement('canvas');cv.width=cw;cv.height=ch;var g=cv.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(im,sx,sy,sw,sh,0,0,cw,ch);
+    var q=.84,u=cv.toDataURL('image/jpeg',q);while(u.length>190000&&q>.45){q-=.07;u=cv.toDataURL('image/jpeg',q)}
+    if(u.length>190000){var c2=document.createElement('canvas');c2.width=Math.round(cw*.75);c2.height=Math.round(ch*.75);c2.getContext('2d').drawImage(cv,0,0,c2.width,c2.height);u=c2.toDataURL('image/jpeg',.72)}ok(u)};im.src=r.result};r.readAsDataURL(fl)})}
+  function sxFoto(d){
+    if(!d.getAttribute('data-id')){var nm=sxSlug(($('[name=nombre]',d)||{}).value||'');d.setAttribute('data-id',nm&&!$$('.sx-it',SX).some(function(o){return o!==d&&o.getAttribute('data-id')===nm})?nm:'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,5))}
+    var b=document.createElement('div');b.className='sx-foto';
+    b.innerHTML='<div class="sx-fv"><img alt="" hidden><div class="sx-fe">📸 Sin foto todavía</div><div class="sx-floor"></div><div class="sx-man">'+SX_MAN+'</div></div>'+
+      '<div class="sx-fc"><b>Foto de la sala</b><small>Sube la foto de la fachada. En tu página sale con la persona caminando, la luz de la hora y abierto o cerrado.</small>'+
+      '<label class="sx-fb">📸 Subir foto de la sucursal<input type="file" accept="image/*" hidden data-fa></label>'+
+      '<label class="sx-fb alt" data-fcl>🌙 Foto cerrada (opcional)<input type="file" accept="image/*" hidden data-fc></label>'+
+      '<label class="sx-rg"><span>Altura del piso (línea amarilla)</span><input type="range" min="50" max="99" step=".5" value="88" data-piso></label>'+
+      '<label class="sx-rg"><span>Tamaño de la persona</span><input type="range" min="10" max="60" step=".5" value="30" data-alto></label>'+
+      '<div class="sx-fbt"><button type="button" data-fs>Guardar foto</button><button type="button" class="x" data-fq hidden>Quitar foto</button></div><p class="sx-fm" data-fm></p></div>';
+    var st={a:'',c:'',tiene:false},im=$('img',b),fe=$('.sx-fe',b),man=$('.sx-man',b),fl=$('.sx-floor',b),ps=$('[data-piso]',b),al=$('[data-alto]',b),fm=$('[data-fm]',b),bs=$('[data-fs]',b),bq=$('[data-fq]',b),fcl=$('[data-fcl]',b);
+    function msg(t,e){fm.textContent=t||'';fm.classList.toggle('err',!!e)}
+    function pinta(){var p=+ps.value,h=+al.value;fl.style.top=p+'%';man.style.height=h+'%';man.style.top=(p-h)+'%'}
+    function verImg(u){if(u){im.src=u;im.hidden=false;fe.hidden=true}else{im.hidden=true;fe.hidden=false}}
+    ps.addEventListener('input',pinta);al.addEventListener('input',pinta);pinta();
+    var arr=null;$('.sx-fv',b).addEventListener('pointerdown',function(e){arr=$('.sx-fv',b).getBoundingClientRect();mover(e)});
+    function mover(e){if(!arr)return;var y=(e.clientY-arr.top)/arr.height*100;ps.value=Math.max(50,Math.min(99,y));pinta()}
+    $('.sx-fv',b).addEventListener('pointermove',mover);addEventListener('pointerup',function(){arr=null});
+    $('[data-fa]',b).addEventListener('change',function(){var f=this.files&&this.files[0];if(!f)return;msg('Preparando foto…');sxAchicar(f).then(function(u){st.a=u;verImg(u);msg('Acomoda la línea del piso donde pisa la gente y toca Guardar foto.')}).catch(function(){msg('No se pudo leer la foto. Intenta con otra.',1)});this.value=''});
+    $('[data-fc]',b).addEventListener('change',function(){var f=this.files&&this.files[0];if(!f)return;sxAchicar(f).then(function(u){st.c=u;fcl.classList.add('on');fcl.firstChild.textContent='🌙 Foto cerrada lista ✓ ';msg('Foto cerrada lista. Toca Guardar foto.')}).catch(function(){msg('No se pudo leer la foto cerrada.',1)});this.value=''});
+    bs.addEventListener('click',function(){var id=d.getAttribute('data-id');if(!st.a&&!st.tiene)return msg('Primero sube la foto de la sucursal.',1);
+      var q={accion:'guardarFotoSala',pin:A.pin,id:id,piso:ps.value,alto:al.value};if(st.a)q.abierta=st.a;if(st.c)q.cerrada=st.c;
+      bs.disabled=true;bs.textContent='Guardando…';msg('');
+      api(q).then(function(r){if(!r||!r.ok){if(!salir(r&&r.error))msg((r&&r.error)||'No se pudo guardar. Pega el código de Google nuevo (v37).',1);return}
+        SALAS=r.salas||SALAS;st.tiene=true;st.a='';st.c='';bq.hidden=false;
+        msg('✅ Foto guardada. Toca "Publicar en mi página" para que aparezca.');try{toast('📸 Foto de la sala guardada')}catch(e){}
+      }).catch(function(e){msg(netErr(e),1)}).then(function(){bs.disabled=false;bs.textContent='Guardar foto'})});
+    bq.addEventListener('click',function(){if(!confirm('¿Quitar la foto de esta sucursal? En tu página saldrá sin foto.'))return;
+      api({accion:'borrarFotoSala',pin:A.pin,id:d.getAttribute('data-id')}).then(function(r){if(r&&r.ok){SALAS=r.salas||{};st.tiene=false;verImg('');bq.hidden=true;fcl.classList.remove('on');fcl.firstChild.textContent='🌙 Foto cerrada (opcional)';msg('Foto quitada. Toca "Publicar en mi página".')}else msg((r&&r.error)||'No se pudo quitar.',1)}).catch(function(e){msg(netErr(e),1)})});
+    b._carga=function(m){if(!m)return;st.tiene=true;bq.hidden=false;ps.value=m.f;al.value=m.h;pinta();if(m.c){fcl.classList.add('on');fcl.firstChild.textContent='🌙 Foto cerrada ✓ (cambiar) '}
+      fetch(CLUB_URL,{method:'POST',body:new URLSearchParams({accion:'fotoSala',id:d.getAttribute('data-id')})}).then(function(r){return r.json()}).then(function(o){if(o&&o.ok&&o.a)verImg(o.a)}).catch(function(){})};
+    return b}
+  function sxSalas(){if(!A.pin)return;api({accion:'salas',pin:A.pin}).then(function(r){if(!r||!r.ok)return;SALAS=r.salas||{};$$('.sx-it',SX).forEach(function(d){var m=SALAS[d.getAttribute('data-id')],f=$('.sx-foto',d);if(m&&f&&f._carga)f._carga(m)})}).catch(function(){})}
+  function sxLlenar(L){$('[data-sx-list]').innerHTML='';(L&&L.length?L:[{nombre:'Tláhuac'},{nombre:'Coyoacán'}]).forEach(sxItem);$('[data-sx-load]').hidden=true;SX.hidden=false;sxSalas()}
   function sxLeer(){return $$('.sx-it',SX).map(function(d){var v=function(n){return $('[name='+n+']',d).value.trim()};return {id:d.getAttribute('data-id')||'',nombre:v('nombre'),zona:v('zona'),direccion:v('direccion'),mapa:v('mapa'),nueva:$('[name=nueva]',d).checked,estado:$('[name=estado]',d).value}})}
   $('[data-sx-add]').addEventListener('click',function(){var d=sxItem({nueva:true,estado:'pronto'});$('[name=nombre]',d).focus()});
   SX.addEventListener('submit',function(e){e.preventDefault();var m=$('[data-sx-msg]'),b=$('[data-sx-save]'),L=sxLeer();show(m,'');
