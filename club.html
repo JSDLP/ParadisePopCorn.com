@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
-<head><script>(function(){try{if(window.parent===window&&location.hash==="#dueno"){sessionStorage.setItem("pp-own-app","1");sessionStorage.removeItem("pp-ger-app")}else if(window.parent===window&&location.hash==="#gerente"){sessionStorage.setItem("pp-ger-app","1");sessionStorage.removeItem("pp-own-app")}}catch(e){}})();</script>
+<head><script>window.PP_UNIR=/^#unirme/.test(location.hash);</script><script>(function(){try{if(window.parent===window&&location.hash==="#dueno"){sessionStorage.setItem("pp-own-app","1");sessionStorage.removeItem("pp-ger-app")}else if(window.parent===window&&location.hash==="#gerente"){sessionStorage.setItem("pp-ger-app","1");sessionStorage.removeItem("pp-own-app")}}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <script>
@@ -3290,18 +3290,17 @@ html.poi-on,html.poi-on body{overflow:hidden!important}
 
     <!-- Registro -->
     <div class="box" data-reg>
-      <h2>Hazte Premium</h2>
-      <p class="sub">Tu membresía del club más fuera de serie de Paradise.</p>
+      <h2>Únete gratis al Club</h2>
+      <p class="sub">Tu membresía Premium de Paradise ahora es <b>¡GRATIS!</b></p>
       <ol class="steps">
-        <li><i>1</i><span>Haz una compra de <b>$200 o más</b> en sucursal.</span></li>
-        <li><i>2</i><span>El gerente te da tu <b>código Premium</b>.</span></li>
-        <li><i>3</i><span>Regístralo aquí y <b>recibe tu credencial</b>.</span></li>
+        <li><i>1</i><span>Escribe tu <b>nombre</b> y tu <b>WhatsApp</b>.</span></li>
+        <li><i>2</i><span>Recibe al momento tu <b>credencial</b> y tu <b>tarjeta de sellos</b>.</span></li>
+        <li><i>3</i><span>Junta sellos con cada compra y gana tu <b>Mediana gratis</b>.</span></li>
       </ol>
       <form data-reg-form novalidate>
         <label class="fld"><span>Nombre completo</span><input name="nombre" autocomplete="name" maxlength="40" placeholder="Ej. Ana López" required></label>
         <label class="fld"><span>WhatsApp</span><input name="whatsapp" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="14" placeholder="55 1234 5678" required></label>
-        <label class="fld"><span>Código Premium</span><input class="code" name="codigo" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="PPC-XXXXXX" required></label>
-        <button class="go" type="submit">Activar mi membresía ✨</button>
+        <button class="go" type="submit">Unirme gratis ✨</button>
         <p class="msg" data-reg-msg hidden></p>
       </form>
       <p class="priv">🔒 Tu nombre y WhatsApp solo se usan para tu membresía y tu tarjeta de sellos de Paradise Pop Corn. No los compartimos con nadie. Lee nuestro <button type="button" class="plink" data-priv-open>Aviso de privacidad</button>.</p>
@@ -3346,7 +3345,7 @@ html.poi-on,html.poi-on body{overflow:hidden!important}
         <div class="sc-name"><span class="sc-lv" data-s-level>Tarjeta 1</span>Tarjeta de <b data-s-name>—</b></div>
         <div class="slots" data-slots></div>
         <div class="sc-prog"><div class="bar"><i data-s-bar></i></div><p class="sc-txt" data-s-txt></p></div>
-        <div class="won" data-won hidden>🎉 ¡Ganaste una mediana gratis!<small>Muéstrale esta pantalla al gerente para canjearla.</small></div>
+        <div class="won" data-won hidden>🎉 ¡Ganaste una mediana gratis!<small>Enséñale tu QR de canje (abajo) a la gerente para recibirla.</small></div>
         <div class="sc-foot"><span>Medianas ganadas: <b data-s-canjes>0</b></span><span>WhatsApp <b data-s-tel>•••• 0000</b></span></div>
       </div>
       <div class="nv" data-nv data-emb="ico" hidden>
@@ -4044,7 +4043,7 @@ html.poi-on,html.poi-on body{overflow:hidden!important}
     <div class="cel-pops"><img alt="Pops festejando" data-img="POPS"><span class="cel-hat" aria-hidden="true">🎉</span></div>
     <span class="cel-k">¡Tarjeta completa!</span>
     <h2 id="cel-t">¡Ganaste una<br><b>mediana gratis!</b></h2>
-    <p class="cel-p">Muéstrale esta pantalla al gerente para canjearla. 🍿</p>
+    <p class="cel-p">Toca ¡Genial! y enséñale tu QR de canje a la gerente. 🍿</p>
     <div class="cel-ticket"><span>Válido por</span><b>1 MEDIANA</b><small data-cel-name>Paradise Pop Corn</small></div>
     <p class="cel-next" data-cel-next></p>
     <button class="go" type="button" data-cel-x>¡Genial! 🍿</button>
@@ -5399,7 +5398,9 @@ return {QRCode:require('./index'),L:require('./QRErrorCorrectLevel')}})();
     if(p&&p.pin&&window.PP_QUIEN&&!p.quien)p.quien=window.PP_QUIEN;
     if(!CLUB_URL||CLUB_URL.indexOf('PEGA_')===0) return Promise.reject({cfg:true});
     if(navigator.onLine===false)return offline(p,{net:true});
+    try{if(window.ppAntesApi){var px=ppAntesApi(p);if(px)return px}}catch(e){}
     return fetch(CLUB_URL,{method:'POST',body:new URLSearchParams(p)}).then(function(r){return r.json()}).then(function(d){
+      try{window.ppTrasApi&&ppTrasApi(p,d)}catch(e){}
       if(d&&d.ok){offBar('');if(p.accion==='dueno')offRol=d.rol==='gerente'?'gerente':'dueno';
         if(OFF_READ[p.accion])offSet(offKey(p),{t:Date.now(),d:d});
         if(p.accion==='dueno'&&p.pin){var salt=Math.random().toString(36).slice(2)+Date.now().toString(36),rol=d.rol==='gerente'?'gerente':'dueno';
@@ -5481,17 +5482,17 @@ return {QRCode:require('./index'),L:require('./QRErrorCorrectLevel')}})();
   /* ---------- Registro Premium ---------- */
   var regF=$('[data-reg-form]'), regMsg=$('[data-reg-msg]');
   regF.addEventListener('submit',function(e){e.preventDefault();show(regMsg,'');
-    var fd=new FormData(regF), nombre=String(fd.get('nombre')||'').trim(), tel=tel10(fd.get('whatsapp')), codigo=String(fd.get('codigo')||'').trim().toUpperCase();
+    var fd=new FormData(regF), nombre=String(fd.get('nombre')||'').trim(), tel=tel10(fd.get('whatsapp')), codigo='';
     if(nombre.length<2)return show(regMsg,'Escribe tu nombre completo.');
     if(!tel)return show(regMsg,'Escribe tu WhatsApp a 10 dígitos.');
-    if(codigo.replace(/[^A-Z0-9]/g,'').replace(/^PPC/,'').length<6)return show(regMsg,'Escribe el código completo que te dio el gerente (PPC-XXXXXX).');
-    var btn=$('button[type=submit]',regF);btn.disabled=true;btn.textContent='Activando…';
-    api({accion:'registrar',nombre:nombre,whatsapp:tel,codigo:codigo}).then(function(d){
-      if(!d||!d.ok)return show(regMsg,(d&&d.error)||'No pudimos activar tu membresía.');
+    var btn=$('button[type=submit]',regF);btn.disabled=true;btn.textContent='Creando tu membresía…';
+    api({accion:'registrar',nombre:nombre,whatsapp:tel}).then(function(d){
+      if(!d||!d.ok)return show(regMsg,(d&&d.error)||'No pudimos crear tu membresía.');
+      if(d.llave)save('pp-llave',{whatsapp:d.whatsapp,llave:d.llave});
       var m={nombre:d.nombre,numero:d.numero,fecha:d.fecha,whatsapp:d.whatsapp};save(K_PREM,m);
       if(!load(K_SELLOS))save(K_SELLOS,{whatsapp:d.whatsapp,nombre:d.nombre});
-      paint(m);welcome(m,d.ya);
-    }).catch(function(err){show(regMsg,netErr(err))}).then(function(){btn.disabled=false;btn.textContent='Activar mi membresía ✨'});
+      paint(m);welcome(m,d.ya);try{fetchCard(d.whatsapp)}catch(e){}
+    }).catch(function(err){show(regMsg,netErr(err))}).then(function(){btn.disabled=false;btn.textContent='Unirme gratis ✨'});
   });
   function welcome(m,ya){
     var w=$('[data-welcome]');$('[data-w-name]').textContent=m.nombre.split(' ')[0];
@@ -5508,6 +5509,7 @@ return {QRCode:require('./index'),L:require('./QRErrorCorrectLevel')}})();
     var btn=$('button[type=submit]',recF);btn.disabled=true;
     api({accion:'recuperar',whatsapp:tel,numero:num}).then(function(d){
       if(!d||!d.ok)return show(recMsg,(d&&d.error)||'No encontramos esa membresía.');
+      if(d.llave)save('pp-llave',{whatsapp:d.whatsapp,llave:d.llave});
       var m={nombre:d.nombre,numero:d.numero,fecha:d.fecha,whatsapp:d.whatsapp};save(K_PREM,m);paint(m);welcome(m,true);
     }).catch(function(err){show(recMsg,netErr(err))}).then(function(){btn.disabled=false});
   });
@@ -5582,7 +5584,7 @@ return {QRCode:require('./index'),L:require('./QRErrorCorrectLevel')}})();
   var slots=$('[data-slots]'), META=10, card=null;
   armarSlots(slots,META,false);
   function paintCard(d,anim){
-    card=d;META=d.meta||10;save(K_SELLOS,{whatsapp:d.whatsapp,nombre:d.nombre});
+    card=d;try{window.ppCanjeQR&&ppCanjeQR(d)}catch(e){}META=d.meta||10;save(K_SELLOS,{whatsapp:d.whatsapp,nombre:d.nombre});
     if(+slots.getAttribute('data-n')!==META)armarSlots(slots,META,false);
     $$('[data-meta-n]').forEach(function(e){e.textContent=META});var lv=$('[data-s-level]');if(lv)lv.textContent=nivelTxt(d.canjes);
     var nx=$('[data-s-next]');if(nx)nx.textContent=d.siguiente||ppMetaDe((+d.canjes||0)+1);
@@ -5601,7 +5603,7 @@ return {QRCode:require('./index'),L:require('./QRErrorCorrectLevel')}})();
     if(window.ppNivel)window.ppNivel(d,anim);
   }
   function fetchCard(tel,nombre){
-    show(sMsg,'');var p={accion:'tarjeta',whatsapp:tel};if(nombre)p.nombre=nombre;
+    show(sMsg,'');var p={accion:'tarjeta',whatsapp:tel};if(nombre)p.nombre=nombre;var LL=load('pp-llave');if(LL&&LL.whatsapp===tel&&LL.llave)p.llave=LL.llave;
     return api(p).then(function(d){
       if(!d||!d.ok){sReg.hidden=false;sCard.hidden=true;$('[name=whatsapp]',sF).value=tel;show(sMsg,(d&&d.error)||'No encontramos tu tarjeta.');if(d&&d.nueva)$('[name=nombre]',sF).focus();return}
       paintCard(d);
@@ -6511,7 +6513,7 @@ return {QRCode:require('./index'),L:require('./QRErrorCorrectLevel')}})();
   function lss(k,v){try{localStorage.setItem(k,v)}catch(e){}}
   function metaDia(){return Math.max(1,parseInt(lsg('pp-meta-dia','20'),10)||20)}
   function toast(t){var x=document.createElement('div');x.className='toastx';x.textContent=t;document.body.appendChild(x);setTimeout(function(){x.remove()},2600)}
-  window.ppClub={api:api,netErr:netErr,toast:toast,pin:function(){return A.pin},ult:function(){return ULT},ctCargar:function(){try{ctCargar()}catch(e){}}};
+  window.ppClub={api:api,netErr:netErr,toast:toast,rol:function(){return A.rol},pin:function(){return A.pin},ult:function(){return ULT},ctCargar:function(){try{ctCargar()}catch(e){}}};
   function confeti(){
     if(calm)return;var cv=$('[data-confe]'),c=cv.getContext('2d'),dpr=Math.min(2,devicePixelRatio||1),W=innerWidth,H=innerHeight,P=[],t0=performance.now();
     cv.hidden=false;cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';c.setTransform(dpr,0,0,dpr,0,0);
@@ -8216,6 +8218,204 @@ body.gerente .pav-card,body.gerente [data-qa="aviso"]{display:none!important}
     if(h&&!document.querySelector('.pav-card')){var c=el('<button type="button" class="pav-card" data-ot="cartelera" data-solo-dueno><span class="ic">🔔</span><span><b>Mandar aviso a tus clientes</b><small>Una notificación a su celular, con vista previa</small></span><i class="pav-go" aria-hidden="true">›</i></button>');c.onclick=abrir;h.parentNode.insertBefore(c,h.nextSibling)}
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',accesos);else accesos();
+})();
+</script>
+
+<style id="pp-club2-css">
+/* ---- Club gratis: QR de canje del cliente ---- */
+.cq{margin:16px 0 4px;padding:18px;border-radius:24px;text-align:center;color:#fff1e6;background:radial-gradient(110% 80% at 50% 0%,rgba(255,200,61,.22),transparent 60%),linear-gradient(160deg,#3a0509,#140203);border:2px solid #ffc83d;box-shadow:0 18px 40px rgba(0,0,0,.45),0 0 0 6px rgba(255,200,61,.12);animation:cqin .7s cubic-bezier(.2,1.3,.3,1)}
+@keyframes cqin{from{transform:translateY(20px) scale(.96);opacity:0}}
+.cq h3{margin:0;font-size:22px;letter-spacing:-.02em}.cq p{margin:6px 0 0;font-size:14px;line-height:1.35;color:rgba(255,241,230,.8)}
+.cq-qr{width:min(230px,70vw);margin:14px auto 8px;padding:12px;border-radius:18px;background:#fff;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.cq-qr svg{display:block;width:100%;height:auto}
+.cq-c{display:inline-block;margin-top:4px;padding:6px 14px;border-radius:12px;background:rgba(255,241,230,.1);font:800 20px ui-monospace,Menlo,monospace;letter-spacing:.12em;color:#ffc83d}
+.cq small{display:block;margin-top:10px;font-size:12px;color:rgba(255,241,230,.6)}
+.cq .go{margin-top:12px}
+/* ---- Panel: avisar por WhatsApp ---- */
+.wa2{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 96px);z-index:2147482700;width:min(440px,calc(100vw - 24px));transform:translate(-50%,30px);opacity:0;pointer-events:none;transition:transform .45s cubic-bezier(.2,1.3,.3,1),opacity .25s;font-family:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif}
+.wa2.on{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+.wa2-c{display:flex;align-items:center;gap:12px;padding:12px 12px 12px 14px;border-radius:22px;background:linear-gradient(160deg,#0f3d22,#06200f);border:1.5px solid #25c25a;box-shadow:0 18px 40px rgba(0,0,0,.5);color:#eafff1}
+.wa2-i{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:#25c25a;font-size:22px}
+.wa2-t{flex:1;min-width:0}.wa2-t b{display:block;font-size:15px}.wa2-t small{display:block;font-size:12.5px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wa2 a{flex:none;padding:11px 14px;border-radius:14px;background:#25c25a;color:#04240f;font-weight:800;font-size:14px;text-decoration:none}
+.wa2 button{flex:none;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:15px;cursor:pointer}
+/* ---- Panel: sellos por aprobar ---- */
+.pa-pill{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:2147482400;transform:translate(-50%,-80px);display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:1.5px solid #ffc83d;background:linear-gradient(140deg,#3a0509,#1a0203);color:#fff1e6;font:800 14px "Bricolage Grotesque",Arial,sans-serif;white-space:nowrap;box-shadow:0 12px 30px rgba(0,0,0,.5);cursor:pointer;transition:transform .5s cubic-bezier(.2,1.3,.3,1)}
+.pa-pill.on{transform:translate(-50%,0)}.pa-pill b{display:grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:99px;background:#ffc83d;color:#2a0606}
+.pa-pill i{font-style:normal;animation:pavring 2.4s ease-in-out infinite}
+.ps2{position:fixed;inset:0;z-index:2147482600;display:none;font-family:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;color:#fff1e6}
+.ps2.on{display:block}.ps2-bg{position:absolute;inset:0;background:rgba(10,2,3,.6);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);opacity:0;transition:opacity .3s}.ps2.vis .ps2-bg{opacity:1}
+.ps2-sh{position:absolute;left:50%;top:50%;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 40px);overflow:auto;transform:translate(-50%,-46%) scale(.94);opacity:0;transition:transform .5s cubic-bezier(.2,1.25,.3,1),opacity .3s;border-radius:28px;padding:22px;background:radial-gradient(120% 70% at 0% 0%,rgba(255,200,61,.12),transparent 55%),linear-gradient(160deg,#2a0606,#120203);border:1.5px solid rgba(255,200,61,.4);box-shadow:0 30px 90px rgba(0,0,0,.6)}
+.ps2.vis .ps2-sh{transform:translate(-50%,-50%) scale(1);opacity:1}
+.ps2-x{position:absolute;right:12px;top:12px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,241,230,.1);color:#fff1e6;font-size:18px;cursor:pointer}
+.ps2 h3{margin:0 44px 4px 0;font-size:24px;letter-spacing:-.02em}.ps2 .sub{margin:0 0 14px;font-size:13.5px;color:rgba(255,241,230,.7)}
+.pa-it{display:flex;align-items:center;gap:12px;padding:12px;margin-top:10px;border-radius:18px;background:rgba(255,241,230,.06);border:1px solid rgba(255,241,230,.14);transition:transform .35s,opacity .35s}
+.pa-it.out{transform:translateX(40px);opacity:0}
+.pa-av{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#fff2c0,#ffc83d);color:#2a0606;font-weight:800;font-size:18px}
+.pa-tx{flex:1;min-width:0}.pa-tx b{display:block;font-size:15.5px}.pa-tx small{display:block;font-size:12.5px;color:rgba(255,241,230,.65)}
+.pa-tx em{font-style:normal;color:#ffc83d;font-weight:800}
+.pa-b{display:flex;gap:6px;flex:none}.pa-b button{min-width:46px;min-height:44px;border-radius:14px;border:0;font:800 15px "Bricolage Grotesque",Arial,sans-serif;cursor:pointer}
+.pa-b .y{background:#25c25a;color:#04240f;padding:0 12px}.pa-b .n{background:rgba(255,156,156,.15);color:#ff9c9c}
+.pa-b button:disabled{opacity:.5}
+.pa-it{flex-wrap:wrap}@media (max-width:560px){.pa-b{width:100%;justify-content:flex-end}.pa-b .y{flex:1}}
+.pa-vac{text-align:center;padding:26px 10px;color:rgba(255,241,230,.7)}.pa-vac i{display:block;font-size:44px;font-style:normal;margin-bottom:6px}
+/* ---- Escáner de canje ---- */
+.sc2-v{position:relative;margin:6px auto 0;width:100%;max-width:420px;aspect-ratio:1;border-radius:24px;overflow:hidden;background:#000}
+.sc2-v video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sc2-f{position:absolute;inset:16%;border-radius:22px;box-shadow:0 0 0 999px rgba(0,0,0,.45);pointer-events:none}
+.sc2-f::before,.sc2-f::after{content:"";position:absolute;inset:0;border-radius:22px;border:3px solid #ffc83d;clip-path:polygon(0 0,28% 0,28% 6%,6% 6%,6% 28%,0 28%,0 72%,6% 72%,6% 94%,28% 94%,28% 100%,72% 100%,72% 94%,94% 94%,94% 72%,100% 72%,100% 28%,94% 28%,94% 6%,72% 6%,72% 0,100% 0,100% 100%,0 100%)}
+.sc2-f::after{border:0;clip-path:none;background:linear-gradient(transparent,rgba(255,200,61,.5),transparent);height:22%;animation:sc2l 2s ease-in-out infinite alternate}
+@keyframes sc2l{from{transform:translateY(0)}to{transform:translateY(360%)}}
+.sc2-m{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:13.5px;font-weight:700;text-shadow:0 1px 4px #000}
+.sc2-man{margin-top:14px;display:grid;grid-template-columns:1fr 1fr auto;gap:8px}@media (max-width:560px){.sc2-man{grid-template-columns:1fr 1fr}.sc2-man button{grid-column:1 / -1}}
+.sc2-man input{min-width:0;border:0;outline:0;border-radius:14px;padding:12px;font:700 15px "Bricolage Grotesque",Arial,sans-serif;background:#fff6ec;color:#2a0606}
+.sc2-man button,.sc2-b{border:0;border-radius:14px;padding:0 14px;min-height:46px;font:800 15px "Bricolage Grotesque",Arial,sans-serif;background:linear-gradient(140deg,#fff3c4,#ffc83d);color:#2a0606;cursor:pointer}
+.sc2-r{text-align:center;padding:18px 6px 6px}.sc2-r .ok{display:grid;place-items:center;width:110px;height:110px;margin:0 auto;border-radius:50%;background:#25c25a;font-size:56px;color:#fff;box-shadow:0 0 0 12px rgba(37,194,90,.22);animation:sc2p .6s cubic-bezier(.2,1.5,.4,1)}
+.sc2-r .bad{background:#d10f1f;box-shadow:0 0 0 12px rgba(209,15,31,.22)}
+@keyframes sc2p{from{transform:scale(.3);opacity:0}}
+.sc2-r h4{margin:16px 0 4px;font-size:24px}.sc2-r p{margin:0;font-size:14.5px;color:rgba(255,241,230,.8)}
+.sc2-acts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.sc2-fab{position:fixed;right:22px;bottom:22px;z-index:2147482300;display:none;align-items:center;gap:8px;padding:14px 18px;border-radius:999px;border:0;background:linear-gradient(140deg,#fff3c4,#ffc83d 55%,#d9a21f);color:#2a0606;font:800 15px "Bricolage Grotesque",Arial,sans-serif;box-shadow:0 14px 34px rgba(0,0,0,.45);cursor:pointer}
+html.ow2-on body.owner .sc2-fab{display:flex}
+body.gerente [data-qa="aviso"]{display:none!important}
+</style>
+<script id="pp-club2-js">
+(function(){
+  if(window.ppClub2)return;window.ppClub2=1;
+  var URLS='https://jsdlp.github.io/ParadisePopCorn.com/';
+  function P(){return window.ppClub||{}}
+  function rol(){try{return P().rol?P().rol():''}catch(e){return ''}}
+  function dueno(){return document.body.classList.contains('owner')&&rol()==='dueno'&&P().pin&&P().pin()}
+  function staff(){return document.body.classList.contains('owner')&&!!(P().pin&&P().pin())}
+  function el(h){var d=document.createElement('div');d.innerHTML=h;return d.firstChild}
+  function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function nom1(n){return String(n||'').trim().split(/\s+/)[0]||'amigo'}
+  function toast(t){try{P().toast&&P().toast(t)}catch(e){}}
+
+  /* ===== WhatsApp personal al cliente ===== */
+  var W=null,wt=0;
+  function waMsg(d,tipo,n){var N=nom1(d.nombre),M=+d.meta||10,S=+d.sellos||0,f=M-S,link=URLS+'club.html#sellos';
+    if(tipo==='canje')return '¡Gracias '+N+'! 🍿 Canjeaste tu Mediana GRATIS en Paradise Pop Corn. Tu nueva tarjeta ya empezó: junta '+M+' sellos para la siguiente. Si no fuiste tú, respóndenos este mensaje.\n\nVe tu tarjeta: '+link;
+    if(S>=M)return '¡Felicidades '+N+'! 🎉 Completaste tu tarjeta de Paradise Pop Corn y ya tienes una Mediana GRATIS. Abre tu tarjeta y enseña tu QR de canje en sucursal 🍿\n\n'+link;
+    return '¡Hola '+N+'! 🍿 Se te '+(n>1?'añadieron '+n+' sellos':'añadió 1 sello')+' en tu tarjeta de Paradise Pop Corn. Llevas '+S+' de '+M+'. ¡'+(f===1?'Solo te falta 1':'Te faltan '+f)+' para tu Mediana GRATIS!\n\nVe tu tarjeta: '+link}
+  function ofreceWa(d,tipo,n){if(!d||!d.whatsapp||!dueno())return;
+    if(!W){W=el('<div class="wa2" role="status"><div class="wa2-c"><span class="wa2-i">📲</span><span class="wa2-t"><b></b><small></small></span><a target="_blank" rel="noopener">Enviar</a><button type="button" aria-label="Cerrar">✕</button></div></div>');document.body.appendChild(W);
+      W.querySelector('button').onclick=function(){W.classList.remove('on')};W.querySelector('a').addEventListener('click',function(){setTimeout(function(){W.classList.remove('on')},400)})}
+    var S=+d.sellos||0,M=+d.meta||10;
+    W.querySelector('b').textContent='Avisar a '+nom1(d.nombre)+' por WhatsApp';
+    W.querySelector('small').textContent=tipo==='canje'?'🎁 Mediana canjeada':S>=M?'🎉 ¡Completó su tarjeta!':'⭐ Lleva '+S+' de '+M+' sellos';
+    W.querySelector('a').href='https://wa.me/52'+String(d.whatsapp).slice(-10)+'?text='+encodeURIComponent(waMsg(d,tipo,n||1));
+    W.classList.remove('on');void W.offsetWidth;W.classList.add('on');clearTimeout(wt);wt=setTimeout(function(){W.classList.remove('on')},20000)}
+  window.ppWa=ofreceWa;
+
+  /* ===== Reglas nuevas en el panel ===== */
+  window.ppAntesApi=function(p){
+    if(!p||p.accion!=='ajustar'||rol()!=='gerente')return null;
+    if(p.modo==='canjear'){setTimeout(abrirScan,200);return Promise.resolve({ok:false,error:'📷 La Mediana se canjea escaneando el QR del cliente.'})}
+    var v=parseInt(p.valor,10)||0;
+    if(p.modo==='fijar'||v<=0)return Promise.resolve({ok:false,error:'Solo el dueño puede quitar o cambiar sellos.'});
+    return P().api({accion:'pedirSello',pin:p.pin||P().pin(),whatsapp:p.whatsapp,cantidad:v}).then(function(d){
+      if(d&&d.ok)return {ok:false,pedido:true,error:'📨 Listo: le pedí al dueño que apruebe '+(v>1?v+' sellos':'el sello')+' de '+nom1(d.nombre)+'.'};return d})};
+  var antes={};
+  window.ppTrasApi=function(p,d){
+    if(!d||!d.ok||!p)return;
+    if(p.accion==='ajustar'&&rol()==='dueno'){
+      if(p.modo==='canjear')return ofreceWa(d,'canje');
+      var a=d.antes!=null?+d.antes:null;if(a!=null&&+d.sellos>a)ofreceWa(d,'sello',+d.sellos-a)}
+  };
+
+  /* ===== Sellos por aprobar (solo dueño) ===== */
+  var pill=null,PS=null,LISTA=[],pt=0;
+  function armaPill(){if(pill)return;pill=el('<button type="button" class="pa-pill" aria-label="Sellos por aprobar"><i>📨</i><span>Sellos por aprobar</span><b>0</b></button>');document.body.appendChild(pill);pill.onclick=abrirPend}
+  function pintaPill(){armaPill();var n=LISTA.length;pill.querySelector('b').textContent=n;pill.classList.toggle('on',n>0&&dueno());if(PS&&PS.classList.contains('on'))pintaLista()}
+  function cargaPend(){if(!dueno())return pintaPill();P().api({accion:'pendientes',pin:P().pin()}).then(function(d){if(d&&d.ok){var k=LISTA.length;LISTA=d.pendientes||[];if(LISTA.length>k&&k>=0&&pill&&!pill.classList.contains('on'))try{navigator.vibrate&&navigator.vibrate([15,40,15])}catch(e){}pintaPill()}}).catch(function(){})}
+  function sheet(titulo,sub){var s=el('<div class="ps2" role="dialog" aria-modal="true"><div class="ps2-bg"></div><div class="ps2-sh"><button type="button" class="ps2-x" aria-label="Cerrar">✕</button><h3></h3><p class="sub"></p><div class="ps2-b"></div></div></div>');
+    s.querySelector('h3').textContent=titulo;s.querySelector('.sub').textContent=sub;document.body.appendChild(s);
+    s.cerrar=function(){s.classList.remove('vis');setTimeout(function(){s.classList.remove('on');if(s.alCerrar)s.alCerrar()},380)};
+    s.abrir=function(){s.classList.add('on');requestAnimationFrame(function(){requestAnimationFrame(function(){s.classList.add('vis')})})};
+    s.querySelector('.ps2-x').onclick=s.cerrar;s.querySelector('.ps2-bg').onclick=s.cerrar;return s}
+  function pintaLista(){var b=PS.querySelector('.ps2-b');b.innerHTML='';
+    if(!LISTA.length){b.innerHTML='<div class="pa-vac"><i>✅</i><b>¡Todo al día!</b><br>No hay sellos por aprobar.</div>';return}
+    LISTA.forEach(function(x){var it=el('<div class="pa-it"><span class="pa-av"></span><span class="pa-tx"><b></b><small></small><small></small></span><span class="pa-b"><button type="button" class="n" aria-label="Rechazar">✕</button><button type="button" class="y">✓ Aprobar</button></span></div>');
+      it.querySelector('.pa-av').textContent=(x.nombre||'?').charAt(0).toUpperCase();it.querySelector('b').innerHTML=esc(x.nombre)+' <em>+'+x.cantidad+(x.cantidad>1?' sellos':' sello')+'</em>';
+      var sm=it.querySelectorAll('small');sm[0].textContent='Lleva '+x.sellos+' de '+x.meta+' · •••• '+String(x.whatsapp).slice(-4);sm[1].textContent='Lo pidió '+(x.quien||'la gerente')+' · '+x.fecha;
+      function res(ap){it.querySelectorAll('button').forEach(function(z){z.disabled=true});
+        P().api({accion:'resolverSello',pin:P().pin(),id:x.id,aprobar:ap?'1':'0'}).then(function(d){
+          if(d&&d.pendientes)LISTA=d.pendientes;
+          if(!d||!d.ok){toast((d&&d.error)||'No se pudo.');pintaPill();return}
+          it.classList.add('out');setTimeout(pintaPill,330);
+          if(ap){toast('⭐ Sello aprobado para '+nom1(x.nombre));ofreceWa(d,'sello',x.cantidad);try{if(window.ppFx&&ppFx.confeti&&+d.sellos>=+d.meta)ppFx.confeti()}catch(e){}}else toast('Sello rechazado')
+        }).catch(function(e){toast(P().netErr?P().netErr(e):'Sin conexión');it.querySelectorAll('button').forEach(function(z){z.disabled=false})})}
+      it.querySelector('.y').onclick=function(){res(true)};it.querySelector('.n').onclick=function(){if(confirm('¿Rechazar el sello de '+x.nombre+'?'))res(false)};
+      b.appendChild(it)})}
+  function abrirPend(){if(!PS)PS=sheet('📨 Sellos por aprobar','La gerente los pidió desde sucursal. Apruébalos y avísale al cliente por WhatsApp.');pintaLista();PS.abrir();cargaPend()}
+  window.ppPendientes=abrirPend;
+  setInterval(function(){if(dueno()&&!document.hidden)cargaPend();else if(pill)pill.classList.remove('on')},45000);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden&&dueno())cargaPend()});
+  var t0=0,iv=setInterval(function(){if(dueno()){clearInterval(iv);cargaPend()}if(++t0>300)clearInterval(iv)},1500);
+
+  /* ===== Escáner para canjear la Mediana ===== */
+  var SC=null,stream=null,loop=0,busy=false;
+  function cargaJsQR(){return window.jsQR?Promise.resolve():new Promise(function(ok,no){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+  function para(){cancelAnimationFrame(loop);if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}}
+  function vista(html){SC.querySelector('.ps2-b').innerHTML=html}
+  function pantallaScan(){busy=false;
+    vista('<div class="sc2-v"><video playsinline muted autoplay></video><div class="sc2-f"></div><div class="sc2-m">Apunta al QR de canje del cliente</div></div>'+
+      '<div class="sc2-man"><input inputmode="numeric" maxlength="10" placeholder="WhatsApp" aria-label="WhatsApp del cliente"><input maxlength="9" placeholder="Código ABCD-1234" aria-label="Código de canje" autocapitalize="characters"><button type="button">Canjear</button></div>');
+    var b=SC.querySelector('.ps2-b'),ins=b.querySelectorAll('input');
+    b.querySelector('.sc2-man button').onclick=function(){var t=ins[0].value.replace(/\D/g,'').slice(-10),c=ins[1].value.trim();if(t.length!==10||c.replace(/[^A-Za-z0-9]/g,'').length!==8){toast('Escribe el WhatsApp y el código de 8 letras');return}canjea({whatsapp:t,codigo:c})};
+    var v=b.querySelector('video'),m=b.querySelector('.sc2-m');
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){m.textContent='Tu navegador no deja usar la cámara: escribe el código abajo.';return}
+    navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false}).then(function(s){stream=s;v.srcObject=s;v.play().catch(function(){});
+      var det=('BarcodeDetector' in window)?new BarcodeDetector({formats:['qr_code']}):null,cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
+      (det?Promise.resolve():cargaJsQR()).then(function(){
+        function tick(){if(!stream||busy)return;if(v.readyState>=2){
+            if(det){det.detect(v).then(function(r){if(r&&r[0])leido(r[0].rawValue);else loop=requestAnimationFrame(tick)}).catch(function(){loop=requestAnimationFrame(tick)});return}
+            var w=v.videoWidth,h=v.videoHeight,k=Math.min(1,640/Math.max(w,h));cv.width=w*k;cv.height=h*k;cx.drawImage(v,0,0,cv.width,cv.height);
+            var q=window.jsQR&&jsQR(cx.getImageData(0,0,cv.width,cv.height).data,cv.width,cv.height,{inversionAttempts:'dontInvert'});if(q&&q.data)return leido(q.data)}
+          loop=requestAnimationFrame(tick)}
+        tick()}).catch(function(){m.textContent='No se pudo cargar el lector: escribe el código abajo.'})
+    }).catch(function(){m.textContent='Permite el uso de la cámara o escribe el código abajo.'})}
+  function leido(txt){if(busy)return;if(!/^PPC:\d{10}:[A-Z0-9]{8}$/i.test(String(txt).trim())){var m=SC.querySelector('.sc2-m');if(m)m.textContent='Ese QR no es de canje de Paradise';loop=requestAnimationFrame(function(){setTimeout(function(){busy=false},800)});return}
+    try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}canjea({qr:String(txt).trim()})}
+  function canjea(q){busy=true;para();vista('<div class="sc2-r"><div class="ok" style="background:#3a0509;box-shadow:none;font-size:40px">⏳</div><h4>Revisando…</h4></div>');
+    q.accion='canjearQR';q.pin=P().pin();
+    P().api(q).then(function(d){
+      if(!d||!d.ok){vista('<div class="sc2-r"><div class="ok bad">✕</div><h4>No se puede canjear</h4><p></p><div class="sc2-acts"><button type="button" class="sc2-b" data-otra>📷 Escanear otro</button></div></div>');SC.querySelector('.sc2-r p').textContent=(d&&d.error)||'Intenta de nuevo.';SC.querySelector('[data-otra]').onclick=pantallaScan;try{navigator.vibrate&&navigator.vibrate([60,40,60])}catch(e){}return}
+      vista('<div class="sc2-r"><div class="ok">✓</div><h4>¡Mediana entregada!</h4><p></p><div class="sc2-acts"><button type="button" class="sc2-b" data-otra>📷 Escanear otro</button></div></div>');
+      SC.querySelector('.sc2-r p').textContent=d.nombre+' ya canjeó su Mediana gratis. Su nueva tarjeta empieza en 0 de '+d.meta+'.';SC.querySelector('[data-otra]').onclick=pantallaScan;
+      try{window.ppFx&&ppFx.confeti&&ppFx.confeti()}catch(e){}ofreceWa(d,'canje');toast('🎁 Mediana entregada a '+nom1(d.nombre))
+    }).catch(function(e){vista('<div class="sc2-r"><div class="ok bad">!</div><h4>Sin conexión</h4><p>Revisa el internet e intenta otra vez.</p><div class="sc2-acts"><button type="button" class="sc2-b" data-otra>Reintentar</button></div></div>');SC.querySelector('[data-otra]').onclick=pantallaScan})}
+  function abrirScan(){if(!staff()){toast('Entra al panel primero');return}
+    if(!SC){SC=sheet('📷 Canjear Mediana','Escanea el QR que aparece en la tarjeta del cliente. Cada QR sirve una sola vez.');SC.alCerrar=para}
+    pantallaScan();SC.abrir()}
+  window.ppCanje=abrirScan;
+
+  /* ===== Accesos en el panel ===== */
+  function accesos(){
+    var qa=document.querySelector('[data-a-panel] .qa');
+    if(qa&&!qa.querySelector('[data-qa="canje"]')){var b=el('<button type="button" data-qa="canje"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8 12h8"/></svg><b>Canjear Mediana</b><small>Escanear QR del cliente</small></button>');b.onclick=abrirScan;qa.insertBefore(b,qa.firstChild.nextSibling)}
+    if(qa&&!qa.querySelector('[data-qa="pend"]')){var c=el('<button type="button" data-qa="pend" data-solo-dueno><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg><b>Sellos por aprobar</b><small>Lo que pidió la gerente</small></button>');c.onclick=abrirPend;qa.appendChild(c)}
+    if(!document.querySelector('.sc2-fab')){var f=el('<button type="button" class="sc2-fab">📷 Canjear Mediana</button>');f.onclick=abrirScan;document.body.appendChild(f)}
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',accesos);else accesos();
+
+  /* ===== Cliente: QR de canje en su tarjeta ===== */
+  function qrSvg(t){try{var q=new PPQR.QRCode(-1,PPQR.L.M);q.addData(t);q.make();var n=q.getModuleCount(),d='';for(var r=0;r<n;r++)for(var c=0;c<n;c++)if(q.isDark(r,c))d+='M'+(c+2)+' '+(r+2)+'h1v1h-1z';
+    return '<svg viewBox="0 0 '+(n+4)+' '+(n+4)+'" shape-rendering="crispEdges" aria-label="QR de canje"><rect width="100%" height="100%" fill="#fff"/><path fill="#1a0203" d="'+d+'"/></svg>'}catch(e){return ''}}
+  window.ppCanjeQR=function(d){var card=document.querySelector('[data-s-card]');if(!card)return;var box=card.querySelector('.cq');
+    if(d&&d.canje){if(!box){box=document.createElement('div');box.className='cq';card.appendChild(box)}
+      box.innerHTML='<h3>🎉 ¡Tu Mediana GRATIS está lista!</h3><p>Enséñale este QR a la gerente en sucursal para recibirla.</p><div class="cq-qr">'+qrSvg(d.canje.qr)+'</div><span class="cq-c">'+esc(d.canje.codigo)+'</span><small>🔒 Sirve una sola vez. Después de canjearla, este QR deja de funcionar.</small>';return}
+    if(d&&d.canjeSinLlave){if(!box){box=document.createElement('div');box.className='cq';card.appendChild(box)}
+      box.innerHTML='<h3>🎉 ¡Tu Mediana GRATIS está lista!</h3><p>Para ver tu QR de canje en este celular, recupera tu credencial con tu número de miembro.</p><button type="button" class="go" data-cq-rec>🔑 Recuperar mi credencial</button>';
+      box.querySelector('[data-cq-rec]').onclick=function(){var t=document.querySelector('.tab[data-tab="premium"]');if(t)t.click();setTimeout(function(){var r=document.querySelector('[data-rec-open]'),f=document.querySelector('[data-rec-form]');if(f&&f.hidden&&r)r.click();if(f)f.scrollIntoView({behavior:'smooth',block:'center'})},300)};return}
+    if(box)box.remove()};
+
+  /* ===== Entrada directa desde el QR del mostrador ===== */
+  var UNIR=!!window.PP_UNIR||/^#unirme/.test(location.hash);
+  function unirme(k){if(!UNIR)return;var t=document.querySelector('.tab[data-tab="premium"]');if(t&&t.getAttribute('aria-selected')!=='true')t.click();
+    setTimeout(function(){var r=document.querySelector('[data-reg]');if(r&&!r.hidden){var h=r.querySelector('h2')||r;scrollTo({top:Math.max(0,h.getBoundingClientRect().top+scrollY-110),behavior:k?'smooth':'auto'});if(k){var n=r.querySelector('[name=nombre]');if(n)setTimeout(function(){try{n.focus({preventScroll:true})}catch(e){}},500)}}},300)}
+  [700,1600,2600].forEach(function(ms,i){setTimeout(function(){unirme(i===2)},ms)});
 })();
 </script>
 
