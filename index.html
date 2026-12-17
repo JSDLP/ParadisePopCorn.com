@@ -122,7 +122,7 @@
       a.querySelector('.wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent('Hola, quiero apartar un pedido en la sucursal de '+x.nombre)}
     fill(a,x);
     var sc=a.querySelector('.scene');
-    salaFoto(x.id||'',S.v).then(function(o){var im=sc.querySelector('.base.open');im.onload=function(){sc.classList.add('ok')};im.src=o.a;im.alt='Fachada de la sucursal '+x.nombre;var cf=sc.querySelector('.closed-full');if(cf&&o.c)cf.src=o.c}).catch(function(){var w=sc.querySelector('.ph-wait');if(w)w.textContent='Sin conexión'});
+    salaFoto(x.id||'',S.v).then(function(o){var im=sc.querySelector('.base.open');im.onload=function(){sc.classList.add('ok')};im.src=o.a;im.alt='Fachada de la sucursal '+x.nombre;try{dispatchEvent(new Event('pp-sala-foto'))}catch(e){}var cf=sc.querySelector('.closed-full');if(cf&&o.c)cf.src=o.c}).catch(function(){var w=sc.querySelector('.ph-wait');if(w)w.textContent='Sin conexión'});
     DYN[sid]=a;return a;
   }
   function tarjeta(x){
@@ -669,9 +669,13 @@ document.readyState==="loading"?document.addEventListener("DOMContentLoaded",put
   function norm(t){return String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
   /* ---------- 23 · Elegir sucursal con foto ---------- */
   var fs=$('.ap-suc');
-  function foto(x){var d=norm((x.direccion||'')+' '+(x.zona||'')+' '+(x.mapa||'')+' '+x.nombre),id=/rosario|castellanos|coyoacan|culhuacan/.test(d)?'suc-coyoacan':(/pez vela/.test(d)?'suc-tlahuac':'');
+  function foto(x){
+    if(x.sala){var sid='s-'+String(x.id||norm(x.nombre)).replace(/[^a-z0-9-]/g,'').slice(0,28),di=document.querySelector('#suc-'+sid+' .scene .base.open');if(di&&di.getAttribute('src'))return di.getAttribute('src');
+      try{var c=JSON.parse(localStorage.getItem('pp-sala-'+(x.id||''))||'null');if(c&&c.a)return c.a}catch(e){}}
+    var d=norm((x.direccion||'')+' '+(x.zona||'')+' '+(x.mapa||'')+' '+x.nombre),id=/rosario|castellanos|coyoacan|culhuacan/.test(d)?'suc-coyoacan':(/tlahuac|pez vela|colonia del mar/.test(d)?'suc-tlahuac':'');
     var im=id&&document.querySelector('#'+id+' .scene .base.open');return im?im.getAttribute('src'):''}
-  function armar(L){if(!fs||!Array.isArray(L)||!L.length)return;var prev=(fs.querySelector('input:checked')||{}).value,ab=abierto(),first=null;
+  var LAST=null;addEventListener('pp-sala-foto',function(){if(LAST)armar(LAST)});
+  function armar(L){if(!fs||!Array.isArray(L)||!L.length)return;LAST=L;var prev=(fs.querySelector('input:checked')||{}).value,ab=abierto(),first=null;
     fs.classList.add('ft');fs.innerHTML='<legend>¿Dónde lo recoges?</legend>';
     L.forEach(function(x){if(!x||!x.nombre)return;var pr=x.estado==='pronto',ph=pr?'':foto(x),lb=document.createElement('label');
       lb.innerHTML='<input type="radio" name="ap-suc"><span><img class="sf-im'+(ph?'':' sfp')+'" alt="" loading="lazy"><div class="sf-t"><b></b><small></small><em class="sf-st"></em></div><i class="sf-ck">✓</i></span>';
