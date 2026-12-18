@@ -8468,6 +8468,7 @@ body.owner .nc-card.urge{border-color:#ffc83d!important;background:linear-gradie
 .nc-t{flex:1;min-width:0}.nc-t b{display:block;font-size:15px;font-weight:800;line-height:1.2;color:#fff1e6}.nc-t small{display:block;margin-top:2px;font-size:12.5px;color:rgba(255,241,230,.68);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nc-it time{flex:none;font-size:11.5px;font-weight:700;color:rgba(255,241,230,.5)}
 .sc2-cta{display:none}
+body.owner:not(.gerente) [data-a-panel] > .sc2-cta,body.owner:not(.gerente) [data-a-panel] > .nc-card{grid-column:1 / -1!important;margin:0!important;max-width:none!important}
 body.gerente .sc2-cta{display:flex!important;align-items:center;gap:14px;width:100%;margin:14px 0 4px;padding:16px 18px;border:0;border-radius:22px;background:linear-gradient(140deg,#fff3c4,#ffc83d 55%,#d9a21f)!important;color:#2a0606!important;font-family:"Bricolage Grotesque",Arial,sans-serif;text-align:left;cursor:pointer;box-shadow:0 14px 30px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.7);animation:sc2g 2.4s ease-in-out infinite}
 body.gerente .sc2-cta i{display:grid;place-items:center;flex:none;width:52px;height:52px;border-radius:16px;background:#2a0606;font-style:normal;font-size:26px}
 body.gerente .sc2-cta span{flex:1;min-width:0;display:block}body.gerente .sc2-cta b{display:block;font-size:19px;font-weight:800;line-height:1.1;color:#2a0606}body.gerente .sc2-cta small{display:block;margin-top:3px;font-size:13px;font-weight:600;color:#5a2a10}
@@ -8506,16 +8507,18 @@ body.gerente [data-qa="aviso"]{display:none!important}
 
   /* ===== Reglas nuevas en el panel ===== */
   window.ppAntesApi=function(p){
-    if(!p||p.accion!=='ajustar'||rol()!=='gerente')return null;
+    if(!p||p.accion!=='ajustar'||rol()!=='gerente'||p.__directo)return null;
     if(p.modo==='canjear'){setTimeout(abrirScan,200);return Promise.resolve({ok:false,error:'📷 La Mediana se canjea escaneando el QR del cliente.'})}
     var v=parseInt(p.valor,10)||0;
     if(p.modo==='fijar'||v<=0)return Promise.resolve({ok:false,error:'Solo el dueño puede quitar o cambiar sellos.'});
-    return P().api({accion:'pedirSello',pin:p.pin||P().pin(),whatsapp:p.whatsapp,cantidad:v}).then(function(d){
-      if(d&&d.ok)return {ok:false,pedido:true,error:'📨 Listo: le pedí al dueño que apruebe '+(v>1?v+' sellos':'el sello')+' de '+nom1(d.nombre)+'.'};return d})};
+    /* La gerente pone los sellos al momento (sin aprobación). Si Google aún tiene el código viejo, se manda como solicitud */
+    return P().api(Object.assign({},p,{__directo:1})).then(function(d){
+      if(d&&!d.ok&&/solo para el due/i.test(d.error||''))return P().api({accion:'pedirSello',pin:p.pin||P().pin(),whatsapp:p.whatsapp,cantidad:v}).then(function(r){if(r&&r.ok)return {ok:false,pedido:true,error:'📨 Le pedí al dueño que apruebe '+(v>1?v+' sellos':'el sello')+' de '+nom1(r.nombre)+'.'};return r});
+      return d})};
   var antes={};
   window.ppTrasApi=function(p,d){
     if(!d||!d.ok||!p)return;
-    if(p.accion==='ajustar'&&rol()==='dueno'){
+    if(p.accion==='ajustar'&&(rol()==='dueno'||rol()==='gerente')){
       if(p.modo==='canjear')return ofreceWa(d,'canje');
       var a=d.antes!=null?+d.antes:null;if(a!=null&&+d.sellos>a)ofreceWa(d,'sello',+d.sellos-a)}
   };
@@ -8982,15 +8985,15 @@ html body.owner:not(.gerente) .pg button,html body.owner:not(.gerente) .res butt
   border-color:rgba(255,255,255,.22)!important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(255,255,255,.08),inset 1px 0 0 rgba(255,255,255,.12),0 20px 44px rgba(0,0,0,.45)!important}
 /* Animaciones para todo: botones que responden al tocar y al pasar el cursor */
-body.owner [data-a-panel] button,body.owner:not(.gerente) .v2s button,body.owner [data-a-ed] button{transition:transform .22s cubic-bezier(.3,1.5,.5,1),filter .2s,box-shadow .2s}
-body.owner [data-a-panel] button:active,body.owner [data-a-ed] button:active{transform:scale(.95)}
-@media (hover:hover){body.owner [data-a-panel] button:hover,body.owner [data-a-ed] button:hover{filter:brightness(1.12)}
+body.owner:not(.gerente) [data-a-panel] button,body.owner:not(.gerente) .v2s button,body.owner [data-a-ed] button{transition:transform .22s cubic-bezier(.3,1.5,.5,1),filter .2s,box-shadow .2s}
+body.owner:not(.gerente) [data-a-panel] button:active,body.owner [data-a-ed] button:active{transform:scale(.95)}
+@media (hover:hover){body.owner:not(.gerente) [data-a-panel] button:hover,body.owner [data-a-ed] button:hover{filter:brightness(1.12)}
  body.owner:not(.gerente) .fd:hover,body.owner:not(.gerente) .fc:hover,body.owner:not(.gerente) .wk:hover,body.owner:not(.gerente) .hr:hover{transform:translateY(-2px);transition:transform .3s cubic-bezier(.3,1.4,.5,1)}}
 /* Entrada de cada apartado */
 @keyframes v2in{from{opacity:0;transform:translateY(18px) scale(.985);filter:blur(8px)}}
-body.owner [data-a-panel].v2-anim > :not([hidden]){animation:v2in .55s cubic-bezier(.2,.8,.2,1) both}
-body.owner [data-a-panel].v2-anim > :nth-child(2){animation-delay:.05s}body.owner [data-a-panel].v2-anim > :nth-child(3){animation-delay:.1s}
-body.owner [data-a-panel].v2-anim > :nth-child(4){animation-delay:.15s}body.owner [data-a-panel].v2-anim > :nth-child(n+5){animation-delay:.2s}
+body.owner:not(.gerente) [data-a-panel].v2-anim > :not([hidden]){animation:v2in .55s cubic-bezier(.2,.8,.2,1) both}
+body.owner:not(.gerente) [data-a-panel].v2-anim > :nth-child(2){animation-delay:.05s}body.owner:not(.gerente) [data-a-panel].v2-anim > :nth-child(3){animation-delay:.1s}
+body.owner:not(.gerente) [data-a-panel].v2-anim > :nth-child(4){animation-delay:.15s}body.owner:not(.gerente) [data-a-panel].v2-anim > :nth-child(n+5){animation-delay:.2s}
 
 /* ---------- Barra lateral (iPad y computadora) ---------- */
 .v2s{display:none}
@@ -9076,23 +9079,23 @@ body.owner [data-a-ed].v2-out > *{animation:v2popo .3s ease both!important}
 .v2a-s i{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,255,255,.4);transition:width 1.4s cubic-bezier(.3,.6,.3,1)}
 .v2a-s span{position:relative}
 .v2a-m{margin:10px 0 0;font-size:13px;text-align:center}
-@media (prefers-reduced-motion:reduce){body.owner [data-a-panel].v2-anim > *,body.owner [data-a-ed] > *,.v2-edh,.v2a-nt.drop{animation:none!important}}
+@media (prefers-reduced-motion:reduce){body.owner:not(.gerente) [data-a-panel].v2-anim > *,body.owner [data-a-ed] > *,.v2-edh,.v2a-nt.drop{animation:none!important}}
 
 /* ===================== Tablero a pantalla completa (iPad horizontal y compu) ===================== */
 @media (min-width:1000px){
  html body.owner:not(.gerente) .wrap{width:auto!important;max-width:none!important;margin:0 14px 0 242px!important;padding-left:0!important;padding-right:0!important}
  html body.owner:not(.gerente) .wrap > .panel,html body.owner:not(.gerente) .wrap > *{max-width:none!important;width:auto!important;margin-left:0!important;margin-right:0!important}
- body.owner [data-a-panel]{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:start;grid-auto-flow:row dense;max-width:none!important;width:100%!important;padding:0!important;margin:0!important}
- body.owner [data-a-panel] > *{grid-column:span 6;min-width:0;margin:0!important;max-width:none!important;width:auto!important}
- body.owner [data-a-panel] > header,body.owner [data-a-panel] > .own-sig,body.owner [data-a-panel] > .ger-chip,body.owner [data-a-panel] > [data-a-ed],body.owner [data-a-panel] > .v2a{grid-column:1 / -1}
+ body.owner:not(.gerente) [data-a-panel]{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:start;grid-auto-flow:row dense;max-width:none!important;width:100%!important;padding:0!important;margin:0!important}
+ body.owner:not(.gerente) [data-a-panel] > *{grid-column:span 6;min-width:0;margin:0!important;max-width:none!important;width:auto!important}
+ body.owner:not(.gerente) [data-a-panel] > header,body.owner:not(.gerente) [data-a-panel] > .own-sig,body.owner:not(.gerente) [data-a-panel] > .ger-chip,body.owner:not(.gerente) [data-a-panel] > [data-a-ed],body.owner:not(.gerente) [data-a-panel] > .v2a{grid-column:1 / -1}
  /* encabezados compactos */
- body.owner [data-a-panel] > .tabh{padding:4px 6px 0!important}
- body.owner [data-a-panel] > .tabh h2{font-size:38px!important}
- body.owner [data-a-panel] > .tabh span{opacity:.7}
+ body.owner:not(.gerente) [data-a-panel] > .tabh{padding:4px 6px 0!important}
+ body.owner:not(.gerente) [data-a-panel] > .tabh h2{font-size:38px!important}
+ body.owner:not(.gerente) [data-a-panel] > .tabh span{opacity:.7}
  body.owner:not(.gerente) .own-sig{display:none!important}
  /* Inicio: saludo en una franja de vidrio */
- body.owner [data-a-panel][data-tab="inicio"] > .dh{display:flex!important}
- body.owner [data-a-panel] > .dh{max-width:none!important;align-items:center;gap:20px;min-height:0!important;height:auto!important;padding:16px 22px!important;border-radius:26px!important;overflow:hidden;
+ body.owner:not(.gerente) [data-a-panel][data-tab="inicio"] > .dh{display:flex!important}
+ body.owner:not(.gerente) [data-a-panel] > .dh{max-width:none!important;align-items:center;gap:20px;min-height:0!important;height:auto!important;padding:16px 22px!important;border-radius:26px!important;overflow:hidden;
    background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.04) 40%,rgba(255,255,255,.07)),rgba(14,14,14,.35)!important;-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);
    border:1px solid rgba(255,255,255,.2)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 20px 44px rgba(0,0,0,.45)!important}
  body.owner:not(.gerente) .dh::before,body.owner:not(.gerente) .dh::after,body.owner:not(.gerente) .dh .dh-line{display:none!important}
@@ -9105,7 +9108,7 @@ body.owner [data-a-ed].v2-out > *{animation:v2popo .3s ease both!important}
  body.owner:not(.gerente) .dh .dh-meta{justify-content:flex-start!important;margin-top:6px!important}
  body.owner:not(.gerente) .dh .dh-top{position:static!important;order:2;display:flex!important;gap:10px;align-items:center;margin:0!important;padding:0!important}
  /* Inicio: Función de hoy como tablero */
- body.owner [data-a-panel] > [data-fd]{grid-column:1 / -1}
+ body.owner:not(.gerente) [data-a-panel] > [data-fd]{grid-column:1 / -1}
  body.owner:not(.gerente) [data-fd] > .fd{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;align-items:start}
  body.owner:not(.gerente) [data-fd] > .fd > *{grid-column:span 6;min-width:0;margin:0!important}
  body.owner:not(.gerente) [data-fd] > .fd > .fd-mq{grid-column:1 / -1}
@@ -9115,12 +9118,12 @@ body.owner [data-a-ed].v2-out > *{animation:v2popo .3s ease both!important}
  body.owner:not(.gerente) [data-fd] > .fd > .sh{grid-column:span 5}
  body.owner:not(.gerente) [data-fd] > .fd > .fd-grid{grid-column:1 / -1}
  /* Inicio: el resto en tres columnas */
- body.owner [data-a-panel] > [data-ot="inicio"].dsec:not([data-fd]){grid-column:span 4}
+ body.owner:not(.gerente) [data-a-panel] > [data-ot="inicio"].dsec:not([data-fd]){grid-column:span 4}
  /* Clientes */
- body.owner [data-a-panel] > [data-ot="clientes"].dsec{grid-column:span 6}
+ body.owner:not(.gerente) [data-a-panel] > [data-ot="clientes"].dsec{grid-column:span 6}
  /* Números: corte en dos columnas y lista de días en cuadrícula */
- body.owner [data-a-panel] > [data-ot="numeros"].dsec{grid-column:span 4}
- body.owner [data-a-panel] > [data-ot="numeros"].dsec:has(.ct){grid-column:span 8}
+ body.owner:not(.gerente) [data-a-panel] > [data-ot="numeros"].dsec{grid-column:span 4}
+ body.owner:not(.gerente) [data-a-panel] > [data-ot="numeros"].dsec:has(.ct){grid-column:span 8}
  body.owner:not(.gerente) .ct{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
  body.owner:not(.gerente) .ct > *{grid-column:span 1;min-width:0;margin:0!important}
  body.owner:not(.gerente) .ct > .ct-f{grid-column:2;grid-row:1 / span 3}
@@ -9128,12 +9131,12 @@ body.owner [data-a-ed].v2-out > *{animation:v2popo .3s ease both!important}
  body.owner:not(.gerente) .ct > .ct-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
  body.owner:not(.gerente) .ct > .ct-list > li{margin:0!important}
  /* Cartelera */
- body.owner [data-a-panel] > [data-ot="cartelera"].dsec{grid-column:span 6}
- body.owner [data-a-panel] > [data-ot="cartelera"].dsec.v2a{grid-column:1 / -1}
+ body.owner:not(.gerente) [data-a-panel] > [data-ot="cartelera"].dsec{grid-column:span 6}
+ body.owner:not(.gerente) [data-a-panel] > [data-ot="cartelera"].dsec.v2a{grid-column:1 / -1}
  /* ficha del cliente más ancha */
  body.owner [data-a-ed]:not([hidden]) > *{max-width:1120px!important}
 }
-@media (min-width:1300px){body.owner [data-a-panel] > [data-ot="clientes"].dsec{grid-column:span 6}body.owner:not(.gerente) .ct > .ct-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1300px){body.owner:not(.gerente) [data-a-panel] > [data-ot="clientes"].dsec{grid-column:span 6}body.owner:not(.gerente) .ct > .ct-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 <script>
 /* ===================== MODO DUEÑO v2 ===================== */
