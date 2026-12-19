@@ -3139,7 +3139,7 @@ html.mbx-lock,html.mbx-lock body{overflow:hidden}
 @media (max-width:699px){.q3m .q3-pn{left:10px;right:10px;width:auto;top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);max-height:52%;transform:translateY(30px)}
  .q3m.q3-off .q3-pn{transform:translateY(40px)!important}.q3m .q3-tt b{font-size:15px}.q3m .q3-rg .q3-big{font-size:22px}}
 @media (prefers-reduced-motion:reduce){.q3m,.q3m *,.q3c *{transition:none!important;animation:none!important}}
-</style></head>
+</style><style id="w2-fo-css">#ow2 .w2-fosep{margin:26px 0 14px;padding:16px 18px;border-radius:20px;background:linear-gradient(135deg,rgba(255,200,61,.18),rgba(255,200,61,.05));box-shadow:inset 0 0 0 1px rgba(255,200,61,.35)}#ow2 .w2-fosep b{display:block;font-size:20px;letter-spacing:-.02em;color:#ffc83d}#ow2 .w2-fosep small{display:block;margin-top:4px;color:var(--mu);font-size:13px}#ow2 .w2-pd .fo-box form.pr{display:block!important;margin:0;padding:0;background:none;border:0}#ow2 .w2-pd .fo-box .dsec-t{margin-top:22px}#ow2 .w2-pd .pr-act .go:not(:disabled){color:#2a0606!important;font-weight:800}</style></head>
 <body>
 <style>/* ===== Intro Paradise Owner ===== */
 #poi{position:fixed;inset:0;z-index:99;background:radial-gradient(110% 80% at 50% 44%,#161616 0%,#070707 55%,#000 100%);overflow:hidden;font-family:"Bricolage Grotesque",Helvetica Neue,Arial,sans-serif;color:#fff}
@@ -3926,7 +3926,7 @@ html.poi-on,html.poi-on body{overflow:hidden!important}
       <section class="dsec" data-ot="cartelera" aria-labelledby="t-fo">
         <h3 class="dsec-t" id="t-fo"><span>Fotos de clientes 📸</span></h3>
         <p class="pr-intro">Sube fotos de tus clientes con sus palomitas. Aparecen en tu página principal en la sección <b>Clientes felices</b>. Máximo 10 fotos.</p>
-        <form class="pr" data-fo novalidate>
+        <div class="fo-box" data-fo-box><form class="pr" data-fo novalidate>
           <article class="pc on">
             <header><span class="pc-ic">📷</span><div><b>Nueva foto</b><small>Desde tu galería o tómala en el momento</small></div></header>
             <div class="pc-body">
@@ -3943,7 +3943,7 @@ html.poi-on,html.poi-on body{overflow:hidden!important}
         </form>
         <h3 class="dsec-t" style="margin-top:22px"><span>Fotos publicadas</span></h3>
         <p class="fo-n" data-fo-n></p>
-        <div class="fo-grid" data-fo-list><p class="fo-empty">Cargando fotos…</p></div>
+        <div class="fo-grid" data-fo-list><p class="fo-empty">Cargando fotos…</p></div></div>
       </section>
       <div class="own-sig"><img alt="Logo J/R DLP" data-img="OWNER"><span>Paradise Pop Corn · J/R DLP</span></div>
     </div>
@@ -6750,6 +6750,7 @@ return {QRCode:require('./index'),L:require('./QRErrorCorrectLevel')}})();
         api({accion:'borrarFoto',pin:A.pin,id:f.id}).then(function(r){if(!r||!r.ok){if(!salir(r&&r.error)){x.disabled=false;x.textContent='🗑 Borrar';toast((r&&r.error)||'No se pudo borrar')}return}foLista(r.fotos);toast('🗑 Foto borrada')}).catch(function(err){x.disabled=false;x.textContent='🗑 Borrar';toast(netErr(err))})});
       d.appendChild(x);it.appendChild(d);$('[data-fo-list]').appendChild(it)});
   }
+  window.ppFotosCargar=function(f){if(f)foCargado=false;cargarFotos()};
   function cargarFotos(){
     var dl=$('[data-fo-dl]');if(!dl.children.length){var vs={};$$('[name=d_sabor] option').forEach(function(o){if(!vs[o.value]){vs[o.value]=1;var op=document.createElement('option');op.value=o.value;dl.appendChild(op)}})}
     if(foCargado)return;
@@ -10026,7 +10027,7 @@ html.ow2-on .mbx,html.ow2-on .mbm,html.ow2-on .shm,html.ow2-on .shd,html.ow2-on 
     var mn=$('.w2-mn'),pd=$('[data-pd]');if(!pd){pd=D.createElement('div');pd.className='w2-pd';pd.setAttribute('data-pd','');mn.appendChild(pd)}
     cerrarPd(true);
     var tit=row.querySelector('b').textContent,des=row.querySelector('small').textContent,ic=row.querySelector('.w2-ei').textContent,node=null,sel=null,PR=D.querySelector('[data-pr]');
-    var AJ={mn:'form[data-mn]',sx:'form[data-sx]',fo:'form[data-fo]'},AJP={sabn:1,club:1,equipo:1};
+    var AJ={mn:'form[data-mn]',sx:'form[data-sx]',fo:'[data-fo-box]'},AJP={sabn:1,club:1,equipo:1};
     if(PK[k]||AJP[k]){node=PR;sel=PR&&PR.querySelector('article[data-pc="'+(PK[k]||k)+'"]')}
     else if(AJ[k])node=D.querySelector(AJ[k]);
     else if(k==='vota')node=D.querySelector('section[data-vt] .vt');
@@ -10036,7 +10037,7 @@ html.ow2-on .mbx,html.ow2-on .mbm,html.ow2-on .shm,html.ow2-on .shd,html.ow2-on 
     pd.innerHTML='<button type="button" class="w2-bk2" data-pdx>‹ '+esc(atras)+'</button><div class="w2-pdh"><span class="w2-ei">'+esc(ic)+'</span><div style="flex:1;min-width:0"><h3>'+esc(tit)+'</h3><p>'+esc(des)+'</p></div>'+
       (conSw?'<div style="text-align:center">'+DSW(tit)+'<div style="font-size:11px;font-weight:700;color:var(--mu);margin-top:6px" data-pdsl></div></div>':'')+'</div><div class="w2-pdx" data-pdb></div>'+
       (PK[k]||AJP[k]?'<p class="w2-pdn">Cambia lo que quieras y toca <b>Publicar en mi página</b> para guardarlo. Tu página se actualiza al momento.</p>':'');
-    if(node){var mk=D.createComment('ow2-pd');node.parentNode.insertBefore(mk,node);PDV={n:node,mk:mk,sel:sel,lee:lee};if(sel)sel.classList.add('w2-sel');$('[data-pdb]',pd).appendChild(node)}
+    if(node){var mk=D.createComment('ow2-pd');node.parentNode.insertBefore(mk,node);PDV={n:node,mk:mk,sel:sel,lee:lee};if(sel)sel.classList.add('w2-sel');$('[data-pdb]',pd).appendChild(node);if(k==='fx_activa'||k==='fo'){var fb=D.querySelector('[data-fo-box]');if(k==='fx_activa'&&fb){var mk2=D.createComment('ow2-pd2');fb.parentNode.insertBefore(mk2,fb);PDV.n2=fb;PDV.mk2=mk2;var sep=D.createElement('div');sep.className='w2-fosep';sep.innerHTML='<b>📷 Sube fotos de tus clientes</b><small>Se publican al momento en «Clientes felices». Máximo 10 fotos.</small>';$('[data-pdb]',pd).appendChild(sep);$('[data-pdb]',pd).appendChild(fb)}try{window.ppFotosCargar&&window.ppFotosCargar(true)}catch(e){}}}
     else{PDV={lee:lee};$('[data-pdb]',pd).innerHTML='<div class="w2-em">Todavía no cargan tus promociones. Intenta de nuevo en un momento.</div>'}
     var t=$('.w2-ds',pd);if(t){var i=PK[k]?(PR&&PR.elements[k]):D.querySelector('[name=pq_activo]'),lab=$('[data-pdsl]',pd);
       var pon=function(){t.setAttribute('aria-checked',i&&i.checked?'true':'false');lab.textContent=i&&i.checked?'Prendida':'Apagada'};pon();
@@ -10046,7 +10047,7 @@ html.ow2-on .mbx,html.ow2-on .mbm,html.ow2-on .shm,html.ow2-on .shd,html.ow2-on 
     pd.style.transition='none';pd.style.display='block';pd.scrollTop=0;pd.style.clipPath='inset('+pd._r.join('px ')+'px round 20px)';void pd.offsetWidth;pd.style.transition='';
     requestAnimationFrame(function(){pd.style.clipPath='inset(0px 0px 0px 0px round 28px)'})})}
   function cerrarPd(rapido){var pd=$('[data-pd]');if(!pd||pd.style.display!=='block')return;
-    var fin=function(){if(PDV&&PDV.n&&PDV.mk.parentNode){if(PDV.sel)PDV.sel.classList.remove('w2-sel');PDV.mk.parentNode.insertBefore(PDV.n,PDV.mk);PDV.mk.remove()}var l=PDV&&PDV.lee;PDV=null;pd.style.display='none';pd.innerHTML='';if(l)try{l()}catch(e){}};
+    var fin=function(){if(PDV&&PDV.n&&PDV.mk.parentNode){if(PDV.sel)PDV.sel.classList.remove('w2-sel');PDV.mk.parentNode.insertBefore(PDV.n,PDV.mk);PDV.mk.remove()}if(PDV&&PDV.n2&&PDV.mk2.parentNode){PDV.mk2.parentNode.insertBefore(PDV.n2,PDV.mk2);PDV.mk2.remove()}var l=PDV&&PDV.lee;PDV=null;pd.style.display='none';pd.innerHTML='';if(l)try{l()}catch(e){}};
     if(rapido)return fin();var x=pd._r||[0,0,0,0];pd.style.clipPath='inset('+x.join('px ')+'px round 20px)';setTimeout(fin,600)}
   /* Álbum de Pops */
   function pAlbum(){var pg=$('[data-pg=album]');var E=window.PP_ESTAMPAS||[];
