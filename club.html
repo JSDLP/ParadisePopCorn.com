@@ -6048,7 +6048,7 @@ return {QRCode:require('./index'),L:require('./QRErrorCorrectLevel')}})();
         else{var em=fdEl('div','shp-no');var lg=new Image();lg.alt='';lg.src=(window.IMG&&IMG.LOGOT)||'';em.appendChild(lg);em.appendChild(fdEl('span','','Toca ✎ para ponerle foto'));ph.appendChild(em)}
         c.appendChild(ph);c.appendChild(fdEl('div','shp-fr'));
         var top=fdEl('div','shp-top');top.appendChild(fdEl('span','shp-sala','SALA '+String(i+1).padStart(2,'0')));
-        var ed=fdEl('button','shp-ed','✎');ed.type='button';ed.setAttribute('aria-label','Editar '+x.n);ed.onclick=function(e){e.stopPropagation();abrir(x)};c.tabIndex=0;c.setAttribute('role','button');c.setAttribute('aria-label','Ver todo sobre '+x.n);c.onclick=function(){detalle(x,i,tot)};c.onkeydown=function(e){if(e.key==='Enter')detalle(x,i,tot)};var tr=fdEl('button','shp-ed shp-tr','🗑');tr.type='button';tr.setAttribute('aria-label','Eliminar '+x.n);tr.onclick=function(e){e.stopPropagation();borrarTodo(x)};var gb=fdEl('span','shp-bts');gb.appendChild(tr);gb.appendChild(ed);top.appendChild(gb);c.appendChild(top);
+        var ed=fdEl('button','shp-ed','✎');ed.type='button';ed.setAttribute('aria-label','Editar '+x.n);ed.onclick=function(e){e.stopPropagation();abrir(x)};c.tabIndex=0;c.setAttribute('role','button');c.setAttribute('aria-label','Ver todo sobre '+x.n);c.onclick=function(){detalle(x,i,tot)};c.onkeydown=function(e){if(e.key==='Enter')detalle(x,i,tot)};top.appendChild(ed);c.appendChild(top);
         if(x.abierta)c.appendChild(fdEl('span','shp-st'+(x.nueva?' nv':''),x.nueva?'¡NUEVA!':'● EN FUNCIÓN'));else c.appendChild(fdEl('span','shp-rib','CERRADA'));
         var bt=fdEl('div','shp-bt');bt.appendChild(fdEl('h5','',x.n));if(x.zona)bt.appendChild(fdEl('p','shp-z','📍 '+x.zona));
         var fe=x.desde?(x.abierta?'En cartelera desde '+mesTxt(x.desde):mesTxt(x.desde)+(x.hasta?' — '+mesTxt(x.hasta):'')):'';if(fe)bt.appendChild(fdEl('p','shp-f',fe));
@@ -6068,7 +6068,7 @@ return {QRCode:require('./index'),L:require('./QRErrorCorrectLevel')}})();
       '<div class="shm-f"><span>¿Cómo está?</span><div class="shm-seg"><button type="button" data-est="abierta">● Abierta</button><button type="button" data-est="cerrada">Cerrada</button></div></div>'+
       '<div class="shm-2"><label class="shm-f"><span>Desde (opcional)</span><input name="desde" type="month"></label><label class="shm-f" data-shm-hasta><span>Hasta</span><input name="hasta" type="month"></label></div>'+
       '<p class="shm-m" data-shm-m hidden></p>'+
-      '<button type="submit" class="shm-ok">Guardar sucursal</button><button type="button" class="shm-del" data-shm-del>🗑 Eliminar sucursal y todos sus datos</button></form>';
+      '<button type="submit" class="shm-ok">Guardar sucursal</button><button type="button" class="shm-del" data-shm-del>Eliminar esta sucursal</button></form>';
     document.body.appendChild(M);
     var F=M.querySelector('form'),est='abierta',fotoNueva='',editando=null,msg=M.querySelector('[data-shm-m]'),phb=M.querySelector('[data-shm-ph]');
     function setEst(e){est=e;[].forEach.call(M.querySelectorAll('[data-est]'),function(b){b.classList.toggle('on',b.getAttribute('data-est')===e)});M.querySelector('[data-shm-hasta]').hidden=e!=='cerrada'}
@@ -6104,7 +6104,7 @@ return {QRCode:require('./index'),L:require('./QRErrorCorrectLevel')}})();
         if(!d.borrados){toast('⚠️ Se borró la foto, pero para borrar sus cortes actualiza el código de Google.')}
         guardaResp(d);
         try{if(d.cortes){CT.lista=d.cortes;SH.L=d.cortes}if(CT.sucs)CT.sucs=CT.sucs.filter(function(s){return s!==nom});if(d.sucursales&&d.sucursales.length)ctSetSucs(d.sucursales.map(function(s){return s.nombre||s}))}catch(e){}
-        try{ctPintar()}catch(e){}pintar();if(despues)despues();
+        try{ctPintar()}catch(e){}pintar();if(despues)despues();try{ctCargar()}catch(e){}try{window.ppOw2Recargar&&window.ppOw2Recargar()}catch(e){}
         if(d.borrados)toast('✅ '+nom+' eliminada por completo ('+d.borrados.cortes+(d.borrados.cortes===1?' corte':' cortes')+')');
       }).catch(function(er){toast(netErr(er))})}
     M.querySelector('[data-shm-del]').onclick=function(){if(!editando)return;var x=lista().filter(function(y){return y.n===editando})[0]||{n:editando,k:0,t:0};borrarTodo(x,cerrar)};
@@ -6275,7 +6275,7 @@ return {QRCode:require('./index'),L:require('./QRErrorCorrectLevel')}})();
     MBD_K=k;
     var DS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],DS1=['D','L','M','M','J','V','S'],COLS=['#ffc83d','#ff6b52','#3ddc6c','#7ab8ff','#c08bff','#ff9de2'];
     var Lm=L.filter(function(c){return c.fecha.slice(0,7)===k}),tot=0,dia={},suc={};
-    Lm.forEach(function(c){tot+=c.monto;dia[c.fecha]=(dia[c.fecha]||0)+c.monto;var s=c.sucursal||'Paradise';suc[s]=(suc[s]||0)+c.monto});
+    Lm.forEach(function(c){tot+=c.monto;dia[c.fecha]=(dia[c.fecha]||0)+c.monto;var s=c.sucursal||'Paradise';if(c.monto>0)suc[s]=(suc[s]||0)+c.monto});
     var y=+k.slice(0,4),m=+k.slice(5,7),nd=new Date(y,m,0).getDate(),now=k===mesHoy,hasta=now?+hoy.slice(8,10):nd;
     var fechas=Object.keys(dia).sort(),dc=fechas.length,best=fechas.reduce(function(a,f){return !a||dia[f]>dia[a]?f:a},null);
     var wk=[0,0,0,0,0,0,0],wn=[0,0,0,0,0,0,0];fechas.forEach(function(f){var d=new Date(f+'T12:00:00').getDay();wk[d]+=dia[f];wn[d]++});
@@ -9793,6 +9793,7 @@ html.ow2-on .mbx,html.ow2-on .mbm,html.ow2-on .shm,html.ow2-on .shd,html.ow2-on 
   function fLarga(k){var d=new Date(k+'T12:00:00');return DIA[d.getDay()]+' '+d.getDate()+' '+MES[d.getMonth()]}
   /* ---------- datos ---------- */
   var S={cortes:[],meta:0,metasMes:{},sucs:['Tláhuac','Coyoacán'],estrellas:[],res:null,cli:[],q:'',fil:'todos',cargado:false};
+  window.ppOw2Recargar=function(){try{S.cargado=false;cargar().then(function(){try{ir(CUR)}catch(e){}})}catch(e){}};
   function cargar(){
     return Promise.all([
       api({accion:'cortes'}).then(function(d){if(d&&d.ok){S.cortes=d.cortes||[];S.meta=+d.meta||0;S.metasMes=d.metasMes||{};S.estrellas=d.estrellas||[];if(d.sucursales&&d.sucursales.length)S.sucs=d.sucursales.map(function(x){return x.nombre||x})}}).catch(function(){}),
