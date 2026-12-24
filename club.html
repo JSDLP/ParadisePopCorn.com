@@ -6526,7 +6526,7 @@ return {QRCode:require('./index'),L:require('./QRErrorCorrectLevel')}})();
       c.globalAlpha=1;if(e<ms)requestAnimationFrame(fr);else c.clearRect(0,0,W,H)})(t0);
   }
   var _ent=entrada;
-  entrada=function(fin){if(!MUS.on)sonido('entrada');setTimeout(function(){try{if(navigator.vibrate)navigator.vibrate(18)}catch(e){}},2750);_ent(fin)};
+  entrada=function(fin){setTimeout(function(){try{if(navigator.vibrate)navigator.vibrate(18)}catch(e){}},2750);_ent(fin)};
   function reloj(){
     var d=new Date(),h=d.getHours(),m=d.getMinutes();
     $('[data-a-clock]').textContent=(h%12||12)+':'+('0'+m).slice(-2)+(h<12?' a.m.':' p.m.');
