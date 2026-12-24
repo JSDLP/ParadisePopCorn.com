@@ -10218,24 +10218,28 @@ html.ow2-on .mbx,html.ow2-on .mbm,html.ow2-on .shm,html.ow2-on .shd,html.ow2-on 
 .pidv .pch{position:absolute;left:410px;top:578px;width:228px;height:48px;background:radial-gradient(closest-side,#050403 70%,rgba(5,4,3,0));}
 .pidv .ptx{position:absolute;left:0;width:1048px;top:592px;text-align:center;font:500 14.2px/20px "Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;letter-spacing:.08em;color:#bdb2a0;opacity:0}
 .pidv .ptx b{font-weight:700;color:#e6c35c}
+.pidv.cel .pch{display:none}
+.pidv.cel .ptx{width:1080px;top:1416px;font-size:26px;line-height:34px}
 </style>
 <script id="pp-introv-js">
 (function(){
-  var SRC='intro-dueno.mp4',W=1048,H=720,O=null,V=null,primed=false,activo=false;
+  var O=null,V=null,primed=false,activo=false,W=1048,H=720;
+  function cel(){return innerHeight>innerWidth}
+  function modo(){var c=cel(),src=c?'intro-dueno-cel.mp4':'intro-dueno.mp4';W=c?1080:1048;H=c?1920:720;if(!O)return;if(V.getAttribute('src')!==src){V.setAttribute('src',src);try{V.load()}catch(x){}}O.classList.toggle('cel',c);O.querySelector('.pst').style.width=W+'px';O.querySelector('.pst').style.height=H+'px';ajusta()}
   function arma(){if(O)return;O=document.createElement('div');O.className='pidv';O.hidden=true;
     O.innerHTML='<video playsinline webkit-playsinline preload="auto"></video><div class="pst"><div class="pch"></div><div class="ptx">Hoy llevas <b>0</b> sellos</div></div>';
-    document.body.appendChild(O);V=O.querySelector('video');V.src=SRC;V.setAttribute('playsinline','');
+    document.body.appendChild(O);V=O.querySelector('video');V.setAttribute('playsinline','');modo();
     addEventListener('resize',ajusta)}
   function ajusta(){if(!O)return;var w=innerWidth,h=innerHeight,k=Math.min(w/W,h/H);O.querySelector('.pst').style.transform='translate('+((w-W*k)/2)+'px,'+((h-H*k)/2)+'px) scale('+k+')'}
   /* el toque en el teclado del PIN le da permiso al video para sonar */
-  function prepara(e){if(primed||!e.target||!e.target.closest||!e.target.closest('.ocpad [data-k]'))return;primed=true;try{arma();V.muted=false;var p=V.play();if(p&&p.then)p.then(function(){if(!activo){V.pause();V.currentTime=0}}).catch(function(){})}catch(x){}}
+  function prepara(e){if(primed||!e.target||!e.target.closest||!e.target.closest('.ocpad [data-k]'))return;primed=true;try{arma();modo();V.muted=false;var p=V.play();if(p&&p.then)p.then(function(){if(!activo){V.pause();V.currentTime=0}}).catch(function(){})}catch(x){}}
   document.addEventListener('touchend',prepara,true);document.addEventListener('click',prepara,true);
   var cl=function(x){return Math.max(0,Math.min(1,x))},seg=function(t,a,b){return cl((t-a)/(b-a))},eio=function(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
   window.ppIntroDueno=function(fin,pide){
     try{arma()}catch(x){return false}
     var N=null,hecho=false,cerrado=false,t0=Date.now(),txt=O.querySelector('.ptx'),num=txt.querySelector('b');
     try{pide().then(function(d){if(d&&d.ok)N=+d.sellosHoy||0}).catch(function(){})}catch(x){}
-    activo=true;O.hidden=false;O.classList.remove('out');ajusta();txt.style.opacity=0;
+    activo=true;modo();O.hidden=false;O.classList.remove('out');ajusta();txt.style.opacity=0;
     function entra(){if(hecho)return;hecho=true;try{fin()}catch(x){}O.classList.add('out')}
     function quita(){if(cerrado)return;cerrado=true;activo=false;try{V.pause()}catch(x){}O.hidden=true;O.classList.remove('out')}
     O.onclick=function(){entra();setTimeout(quita,800)};
