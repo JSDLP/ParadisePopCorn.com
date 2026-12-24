@@ -5825,6 +5825,7 @@ return {QRCode:require('./index'),L:require('./QRErrorCorrectLevel')}})();
 
   /* ---------- Entrada del dueño y tablero ---------- */
   function entrada(fin){
+    if(window.ppIntroDueno&&ppIntroDueno(fin,function(){return api({accion:'resumen',pin:A.pin})}))return;
     var e=$('[data-ent]');if(!e){fin();return}
     var nEl=$('[data-ent-n]'),uEl=$('[data-ent-u]');nEl.textContent='…';
     var dato=null,mostrado=false;
@@ -9066,16 +9067,18 @@ body.gerente .tq-card,body.gerente .tq-btn{display:none!important}
     requestAnimationFrame(function(){requestAnimationFrame(function(){W.classList.add('vis');pinta()})});
     P().api({accion:'promos'}).then(function(d){var t=d&&d.promos&&d.promos.temporada;if(t){C=Object.assign(base(),t);if(!Array.isArray(C.precios)||C.precios.length!==4)C.precios=[35,65,130,200]}pinta();
       if(t&&t.fotoV)P().api({accion:'fotoSala',id:'temporada'}).then(function(f){if(f&&f.ok&&f.a){FOTO=f.a;pinta()}}).catch(function(){})}).catch(function(){})}
-  function cerrar(){if(!W)return;W.classList.remove('vis');setTimeout(function(){W.classList.remove('on');document.documentElement.style.overflow=''},380)}
+  function cerrar(){if(!W)return;try{dispatchEvent(new Event('pp-tx-cambio'))}catch(e){}W.classList.remove('vis');setTimeout(function(){W.classList.remove('on');document.documentElement.style.overflow=''},380)}
   function guarda(){if(saving)return;var p=P();if(C.imagen==='foto'&&!NUEVA&&!FOTO)return msg('Sube tu foto o elige un bote.');
     saving=true;var b=W.querySelector('[data-save]');b.disabled=true;b.textContent='Guardando…';msg('');
     var paso=NUEVA&&C.imagen==='foto'?p.api({accion:'guardarFotoSala',pin:p.pin(),id:'temporada',abierta:NUEVA,piso:88,alto:30}).then(function(r){if(!r||!r.ok)throw new Error((r&&r.error)||'No se pudo subir la foto.');var m=r.salas&&r.salas.temporada;C.fotoV=m?m.v:String(Date.now());FOTO=NUEVA;NUEVA='';try{localStorage.removeItem('pp-tx-foto')}catch(e){}}):Promise.resolve();
     paso.then(function(){return p.api({accion:'guardarTemporada',pin:p.pin(),config:JSON.stringify(C)})}).then(function(d){
       if(!d||!d.ok){msg(d&&/no válida/i.test(d.error||'')?'⚠️ Falta pegar el código de Google nuevo (v39).':(d&&d.error)||'No se pudo guardar.');return}
-      msg(C.activa?'✅ ¡Listo! Ya se ve en tu página.':'✅ Guardado. La tarjeta está apagada.',1);try{p.toast&&p.toast(C.activa?'🎄 Sabor de temporada publicado':'Sabor de temporada guardado')}catch(e){}
+      msg(C.activa?'✅ ¡Listo! Ya se ve en tu página.':'✅ Guardado. La tarjeta está apagada.',1);try{dispatchEvent(new Event('pp-tx-cambio'))}catch(e){}try{p.toast&&p.toast(C.activa?'🎄 Sabor de temporada publicado':'Sabor de temporada guardado')}catch(e){}
       try{window.ppFx&&ppFx.confeti&&C.activa&&ppFx.confeti()}catch(e){}
     }).catch(function(e){msg(e&&e.message&&!/fetch/i.test(e.message)?e.message:(p.netErr?p.netErr(e):'Sin conexión'))}).then(function(){saving=false;b.disabled=false;b.textContent='✨ Guardar y publicar'})}
   window.ppTxEdit=abrir;
+  window.ppTxEstado=function(){return P().api({accion:'promos'}).then(function(d){return !!(d&&d.promos&&d.promos.temporada&&d.promos.temporada.activa)})};
+  window.ppTxSet=function(on){var p=P();return p.api({accion:'promos'}).then(function(d){var t=Object.assign(base(),(d&&d.promos&&d.promos.temporada)||{});t.activa=!!on;return p.api({accion:'guardarTemporada',pin:p.pin(),config:JSON.stringify(t)})})};
   function accesos(){
     var h=document.querySelector('[data-a-panel] header.tabh[data-ot="cartelera"]');
     if(h&&!document.querySelector('.tq-card')){var c=el('<button type="button" class="tq-card" data-ot="cartelera" data-solo-dueno><span class="ic">🎄</span><span><b>Sabor de temporada</b><small>Elige el diseño, el sabor y la foto de tu tarjeta</small></span><i class="tq-go" aria-hidden="true">›</i></button>');c.onclick=abrir;var pc=document.querySelector('.pav-card');(pc||h).parentNode.insertBefore(c,(pc||h).nextSibling)}
@@ -10067,17 +10070,21 @@ html.ow2-on .mbx,html.ow2-on .mbm,html.ow2-on .shm,html.ow2-on .shd,html.ow2-on 
   function prListo(){var PR=D.querySelector('[data-pr]');return PR&&!PR.hidden}
   function cargaPromos(cb){if(prListo())return cb();var o=D.querySelector('[data-onav] [data-go="cartelera"]');if(o)o.click();var n=0,t=setInterval(function(){if(prListo()||++n>40){clearInterval(t);var i=D.querySelector('[data-onav] [data-go="inicio"]');if(i)i.click();cb()}},250)}
   function pPromos(){var pg=$('[data-pg=promos]');
-    pg.innerHTML='<div class="w2-ph w2-a"><div><h2>Promos y avisos</h2><p>Prende y apaga lo que ven tus clientes · se publica al momento</p></div><button type="button" class="w2-b w2-au" data-goav>🔔 Mandar aviso</button></div>'+
-     '<div class="w2-gd w2-g2" data-prl>'+[['vota','🗳️','Vota por el próximo sabor','Tus clientes votan en la página'],['regala','🎁','Regala y comparte','Apartado en la página principal']].concat(PROMOS).map(function(p,i){return '<div class="w2-c w2-pr w2-a" style="--i:'+(i+1)+'" data-pk="'+p[0]+'"><span class="w2-ei">'+p[1]+'</span><div><b>'+esc(p[2])+'</b><small>'+esc(p[3])+'</small></div>'+
+    pg.innerHTML='<div class="w2-ph w2-a"><div><h2>Promos y avisos</h2><p>Prende y apaga lo que ven tus clientes · se publica al momento</p></div></div>'+
+     '<div class="w2-gd w2-g2" data-prl>'+[['vota','🗳️','Vota por el próximo sabor','Tus clientes votan en la página'],['regala','🎁','Regala y comparte','Apartado en la página principal']].concat(PROMOS.slice(0,1),[['tq','🎊','Sabor de temporada','Tarjeta especial abajo del 2x1']],PROMOS.slice(1)).map(function(p,i){return '<div class="w2-c w2-pr w2-a" style="--i:'+(i+1)+'" data-pk="'+p[0]+'"'+(p[0]==='tq'?' data-solo-dueno':'')+'><span class="w2-ei">'+p[1]+'</span><div><b>'+esc(p[2])+'</b><small>'+esc(p[3])+'</small></div>'+
       DSW(p[2])+'<span class="w2-go" aria-hidden="true">›</span></div>'}).join('')+'</div>'+
      '<div class="w2-a" style="--i:14" data-avbox></div>';
     var av=D.querySelector('.v2a');if(av){$('[data-avbox]',pg).appendChild(av)}
-    $('[data-goav]',pg).onclick=function(){if(window.ppAviso)ppAviso.abrir();else{var a=$('[data-avbox]',pg);a.scrollIntoView({behavior:'smooth',block:'start'})}};
     function sw(k){return k==='vota'?D.querySelector('[data-vt-swbox] input'):k==='regala'?(D.querySelector('.rgx input[type=checkbox]')||D.querySelectorAll('.vtx-sw input[type=checkbox]')[1]):oldIn(k)}
-    function lee(){$$('[data-pk]',pg).forEach(function(r){var i=sw(r.getAttribute('data-pk'));var t=r.querySelector('.w2-ds');if(i){t.setAttribute('aria-checked',i.checked?'true':'false');r.style.opacity=''}else r.style.opacity='.55'})}
+    function leeTq(){var r=$('[data-pk=tq]',pg);if(!r||!window.ppTxEstado)return;ppTxEstado().then(function(on){r.querySelector('.w2-ds').setAttribute('aria-checked',on?'true':'false');r.style.opacity=''}).catch(function(){})}
+    function lee(){leeTq();$$('[data-pk]',pg).forEach(function(r){if(r.getAttribute('data-pk')==='tq')return;var i=sw(r.getAttribute('data-pk'));var t=r.querySelector('.w2-ds');if(i){t.setAttribute('aria-checked',i.checked?'true':'false');r.style.opacity=''}else r.style.opacity='.55'})}
     cargaPromos(lee);
-    $$('[data-pk]',pg).forEach(function(r){r.tabIndex=0;r.setAttribute('role','button');r.addEventListener('click',function(e){if(e.target.closest('.w2-ds'))return;vib(6);abrirPd(r.getAttribute('data-pk'),r,lee)});r.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.target.closest('.w2-ds'))abrirPd(r.getAttribute('data-pk'),r,lee)})});
-    $$('[data-pk]',pg).forEach(function(r){var t=r.querySelector('.w2-ds'),k=r.getAttribute('data-pk');t.onclick=function(){var i=sw(k);if(!i){toast('Cargando tus promos…');cargaPromos(lee);return}
+    $$('[data-pk]',pg).forEach(function(r){r.tabIndex=0;r.setAttribute('role','button');r.addEventListener('click',function(e){if(e.target.closest('.w2-ds'))return;vib(6);if(r.getAttribute('data-pk')==='tq'){if(window.ppTxEdit)ppTxEdit();return}abrirPd(r.getAttribute('data-pk'),r,lee)});r.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.target.closest('.w2-ds')){if(r.getAttribute('data-pk')==='tq'){if(window.ppTxEdit)ppTxEdit();return}abrirPd(r.getAttribute('data-pk'),r,lee)}})});
+    try{if(!window.__ppTqEv){window.__ppTqEv=1;addEventListener('pp-tx-cambio',function(){var p2=D.querySelector('[data-pg=promos]'),r=p2&&p2.querySelector('[data-pk=tq]');if(r&&window.ppTxEstado)ppTxEstado().then(function(on){r.querySelector('.w2-ds').setAttribute('aria-checked',on?'true':'false')}).catch(function(){})})}}catch(e){}
+    $$('[data-pk]',pg).forEach(function(r){var t=r.querySelector('.w2-ds'),k=r.getAttribute('data-pk');t.onclick=function(){
+      if(k==='tq'){if(!window.ppTxSet)return;var on2=t.getAttribute('aria-checked')!=='true';t.setAttribute('aria-checked',on2?'true':'false');vib(8);r.classList.add('w2-busy');
+        ppTxSet(on2).then(function(d){r.classList.remove('w2-busy');if(!d||!d.ok){t.setAttribute('aria-checked',on2?'false':'true');toast('⚠️ '+((d&&d.error)||'No se pudo guardar'))}else toast((on2?'☀️ Prendiste ':'🌙 Apagaste ')+'Sabor de temporada')}).catch(function(e){r.classList.remove('w2-busy');t.setAttribute('aria-checked',on2?'false':'true');toast('⚠️ Sin conexión')});return}
+      var i=sw(k);if(!i){toast('Cargando tus promos…');cargaPromos(lee);return}
       var on=t.getAttribute('aria-checked')!=='true';t.setAttribute('aria-checked',on?'true':'false');vib(8);r.classList.add('w2-busy');
       if(k==='vota'||k==='regala'){i.click();setTimeout(function(){r.classList.remove('w2-busy');toast((on?'☀️ Prendiste ':'🌙 Apagaste ')+r.querySelector('b').textContent)},900);return}
       i.checked=on;i.dispatchEvent(new Event('change',{bubbles:true}));
@@ -10203,5 +10210,48 @@ html.ow2-on .mbx,html.ow2-on .mbm,html.ow2-on .shm,html.ow2-on .shd,html.ow2-on 
 </script>
 </template>
 <script>/* Modo dueño Liquid Glass: solo en iPad (en iPhone queda el diseño anterior) */(function(){var t=document.getElementById("pp-ipad");if(!t)return;var w=Math.min(screen.width,screen.height);if(w<700)return;document.documentElement.classList.add("pp-ipad");[].slice.call(t.content.childNodes).forEach(function(n){if(n.nodeName==="SCRIPT"){var x=document.createElement("script");x.textContent=n.textContent;document.body.appendChild(x)}else document.body.appendChild(document.importNode(n,true))})})();</script>
+<style id="pp-introv-css">
+.pidv{position:fixed;inset:0;z-index:2147483000;background:#020202;opacity:1;transition:opacity .75s ease;overflow:hidden;touch-action:none}
+.pidv.out{opacity:0;pointer-events:none}
+.pidv video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#020202}
+.pidv .pst{position:absolute;left:0;top:0;width:1048px;height:720px;transform-origin:0 0;pointer-events:none}
+.pidv .pch{position:absolute;left:410px;top:578px;width:228px;height:48px;background:radial-gradient(closest-side,#050403 70%,rgba(5,4,3,0));}
+.pidv .ptx{position:absolute;left:0;width:1048px;top:592px;text-align:center;font:500 14.2px/20px "Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;letter-spacing:.08em;color:#bdb2a0;opacity:0}
+.pidv .ptx b{font-weight:700;color:#e6c35c}
+</style>
+<script id="pp-introv-js">
+(function(){
+  var SRC='intro-dueno.mp4',W=1048,H=720,O=null,V=null,primed=false,activo=false;
+  function arma(){if(O)return;O=document.createElement('div');O.className='pidv';O.hidden=true;
+    O.innerHTML='<video playsinline webkit-playsinline preload="auto"></video><div class="pst"><div class="pch"></div><div class="ptx">Hoy llevas <b>0</b> sellos</div></div>';
+    document.body.appendChild(O);V=O.querySelector('video');V.src=SRC;V.setAttribute('playsinline','');
+    addEventListener('resize',ajusta)}
+  function ajusta(){if(!O)return;var w=innerWidth,h=innerHeight,k=Math.min(w/W,h/H);O.querySelector('.pst').style.transform='translate('+((w-W*k)/2)+'px,'+((h-H*k)/2)+'px) scale('+k+')'}
+  /* el toque en el teclado del PIN le da permiso al video para sonar */
+  function prepara(e){if(primed||!e.target||!e.target.closest||!e.target.closest('.ocpad [data-k]'))return;primed=true;try{arma();V.muted=false;var p=V.play();if(p&&p.then)p.then(function(){if(!activo){V.pause();V.currentTime=0}}).catch(function(){})}catch(x){}}
+  document.addEventListener('touchend',prepara,true);document.addEventListener('click',prepara,true);
+  var cl=function(x){return Math.max(0,Math.min(1,x))},seg=function(t,a,b){return cl((t-a)/(b-a))},eio=function(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+  window.ppIntroDueno=function(fin,pide){
+    try{arma()}catch(x){return false}
+    var N=null,hecho=false,cerrado=false,t0=Date.now(),txt=O.querySelector('.ptx'),num=txt.querySelector('b');
+    try{pide().then(function(d){if(d&&d.ok)N=+d.sellosHoy||0}).catch(function(){})}catch(x){}
+    activo=true;O.hidden=false;O.classList.remove('out');ajusta();txt.style.opacity=0;
+    function entra(){if(hecho)return;hecho=true;try{fin()}catch(x){}O.classList.add('out')}
+    function quita(){if(cerrado)return;cerrado=true;activo=false;try{V.pause()}catch(x){}O.hidden=true;O.classList.remove('out')}
+    O.onclick=function(){entra();setTimeout(quita,800)};
+    V.onended=function(){entra();setTimeout(quita,800)};
+    V.onerror=function(){entra();quita()};
+    try{V.currentTime=0}catch(x){}
+    var p;try{p=V.play()}catch(x){}
+    if(p&&p.catch)p.catch(function(){V.muted=true;var q=V.play();if(q&&q.catch)q.catch(function(){entra();quita()})});
+    (function loop(){if(cerrado)return;var t=V.currentTime||0;
+      if(t<.05&&Date.now()-t0>3500){entra();quita();return}
+      var a=seg(t,5.6,6.0)*(1-seg(t,6.3,6.7));txt.style.opacity=N==null?0:a;
+      if(N!=null){var n=Math.round(eio(seg(t,5.6,6.25))*N);num.textContent=n;txt.lastChild.textContent=n===1&&t>6.2?' sello':' sellos'}
+      if(t>=6.85)entra();if(hecho&&Date.now()-t0>0&&t>=8.9)setTimeout(quita,100);
+      requestAnimationFrame(loop)})();
+    return true};
+})();
+</script>
 </body>
 </html>
