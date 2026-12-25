@@ -10438,7 +10438,8 @@ html.ow2-on .mbx,html.ow2-on .mbm,html.ow2-on .shm,html.ow2-on .shd,html.ow2-on 
       var acc=0,sp=74*k,side=1,lm='';for(i=1;i<RP.length;i++){var a=RP[i-1],b=RP[i],dd=Math.hypot(b[0]-a[0],b[1]-a[1]);acc+=dd;if(acc>=sp&&dd>0){acc=0;var nx=-(b[1]-a[1])/dd,ny=(b[0]-a[0])/dd,lx=b[0]+nx*side*(hw-2),ly=b[1]+ny*side*(hw-2);side=-side;
         if(lx<-10||ly<-10||lx>W+10||ly>H+10)continue;lm+='<circle cx="'+lx.toFixed(1)+'" cy="'+ly.toFixed(1)+'" r="'+(18*k)+'" fill="url(#zL'+u+')"/><circle cx="'+lx.toFixed(1)+'" cy="'+ly.toFixed(1)+'" r="'+(2.4*k)+'" fill="#fff4c9"/>'}}
       h+=lm}
-    return {map:h,over:FL+RU}}
+    var AM='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'"><defs><mask id="m" maskUnits="userSpaceOnUse" x="-50" y="-50" width="'+(W+100)+'" height="'+(H+100)+'"><rect x="-50" y="-50" width="'+(W+100)+'" height="'+(H+100)+'" fill="#fff"/><path d="'+D+'" stroke="#000" stroke-width="'+(62*k)+'" fill="none" stroke-linecap="round"/></mask></defs><g mask="url(#m)"><path d="'+RD+'" stroke="#fff" stroke-width="'+(rw*.86)+'" fill="none"/></g></svg>';
+    return {map:h,over:FL+RU,ruta:RU,agua:AM,baja:RA[1]<0}}
   /* coche de Paradise visto desde arriba */
   function zzCoche(noche){
     var K=[[-3,0,3.4],[-6,-3.5,3],[0,-4,3.1],[-1,4,3.2],[-6.5,3,2.8],[3,1.5,3],[-3.5,-6.5,2.6],[2.5,-6,2.5],[-2,6.8,2.5],[3.5,5.8,2.4],[-8,0,2.4]],kk='';
@@ -10479,13 +10480,16 @@ html.ow2-on .mbx,html.ow2-on .mbm,html.ow2-on .shm,html.ow2-on .shd,html.ow2-on 
   function zzArma(box,sl,P,on,W,H,anima){
     var temp=zzTemp(),noche=zzNoche(),u='z'+(++ZU),k=Math.max(.62,Math.min(1.25,W/620));
     var sv=box.querySelector(':scope > .zz-path'),R=zzDibuja(W,H,P,on,u,temp,noche);sv.setAttribute('viewBox','0 0 '+W+' '+H);sv.innerHTML=R.over;
-    var im=box.querySelector(':scope > img.zz-map');if(!im){im=document.createElement('img');im.className='zz-map';im.alt='';im.decoding='async';box.insertBefore(im,sv)}
+    var grande=box.classList.contains('zzb-box');
+    var ag=box.querySelector(':scope > .zz-agua');if(ag){if(ag.__u)URL.revokeObjectURL(ag.__u);ag.remove()}
+    if(!grande)sv.innerHTML=R.over.replace(/<animate[^>]*\/>/g,'');
+    else{sv.innerHTML=R.ruta;ag=document.createElement('b');ag.className='zz-agua'+(R.baja?'':' sube');var mu=URL.createObjectURL(new Blob([R.agua],{type:'image/svg+xml'}));ag.__u=mu;
+      ag.style.webkitMaskImage=ag.style.maskImage='url("'+mu+'")';ag.innerHTML='<i></i>';box.insertBefore(ag,sv.nextSibling)}
     var url=URL.createObjectURL(new Blob(['<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'">'+R.map+'</svg>'],{type:'image/svg+xml'}));
-    var viejo=im.__u;im.onload=function(){if(viejo)URL.revokeObjectURL(viejo)};im.src=url;im.__u=url;
+    var viejo=box.__zzU;box.__zzU=url;box.style.backgroundImage='url("'+url+'")';box.style.backgroundSize='100% 100%';box.style.backgroundRepeat='no-repeat';if(viejo)setTimeout(function(){URL.revokeObjectURL(viejo)},1500);
     box.classList.toggle('zz-noche',noche);box.classList.toggle('zz-win',on>=6);box.setAttribute('data-temp',temp);
     [].forEach.call(box.querySelectorAll(':scope > .zz-flag'),function(e){e.remove()});
     var fl=document.createElement('i');fl.className='zz-flag';fl.textContent='🏁';fl.style.left=(P[5][0]-P[5][2]*.15)+'px';fl.style.top=(P[5][1]-P[5][2]-(W>420?40:28))+'px';box.appendChild(fl);
-    zzNubes(box);
     var path=sv.querySelector('.zz-ruta'),LL=zzLargos(path,P),dest=zzMeta(P,on,LL,k);
     if(!box.__zzCar){box.__zzCar=document.createElementNS('http://www.w3.org/2000/svg','svg');box.__zzCar.setAttribute('class','zz-car');box.__zzCar.setAttribute('viewBox','-44 -26 88 52')}
     if(!box.__zzCar.isConnected)box.appendChild(box.__zzCar);
@@ -10506,7 +10510,7 @@ html.ow2-on .mbx,html.ow2-on .mbm,html.ow2-on .shm,html.ow2-on .shd,html.ow2-on 
   function zz(box){
     if(!box||!document.body.classList.contains('owner'))return;
     var sl=[].slice.call(box.querySelectorAll(':scope > .slot'));
-    if(sl.length!==6){if(box.classList.contains('zzr')){box.classList.remove('zzr','zz-win','zz-noche');[].forEach.call(box.querySelectorAll(':scope > .zz-path, :scope > .zz-flag, :scope > .zz-zoom, :scope > .zz-car, :scope > .zz-nube, :scope > .zz-cf, :scope > img.zz-map'),function(e){e.remove()});box.__zzCar=null;box.__zzOn=null;box.__zzL=null}return}
+    if(sl.length!==6){if(box.classList.contains('zzr')){box.classList.remove('zzr','zz-win','zz-noche');[].forEach.call(box.querySelectorAll(':scope > .zz-path, :scope > .zz-flag, :scope > .zz-zoom, :scope > .zz-car, :scope > .zz-nube, :scope > .zz-cf, :scope > img.zz-map'),function(e){e.remove()});box.style.backgroundImage='';box.__zzCar=null;box.__zzOn=null;box.__zzL=null}return}
     box.classList.add('zzr');
     var sv=box.querySelector(':scope > .zz-path');if(!sv){sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.setAttribute('class','zz-path');box.insertBefore(sv,box.firstChild);zzToque(sv,box)}
     if(!box.querySelector(':scope > .zz-zoom')){var zb=document.createElement('button');zb.type='button';zb.className='zz-zoom';zb.setAttribute('aria-label','Ver el camino en grande');zb.innerHTML='<b>⤢</b><span>Ver mapa</span>';zzToque(zb,box);box.appendChild(zb)}
@@ -10550,6 +10554,7 @@ html.ow2-on .mbx,html.ow2-on .mbm,html.ow2-on .shm,html.ow2-on .shd,html.ow2-on 
   var mo=new MutationObserver(function(ms){var set=[];ms.forEach(function(m){var t=m.target;if(t.nodeType!==1)t=t.parentElement;if(!t||(t.closest&&t.closest('.zz-path,.zz-car,.zz-cf,.zz-nube')))return;if(t.classList&&(t.classList.contains('zz-cf')||t.classList.contains('zz-car')))return;var b=t.closest&&t.closest(ZSEL);if(b&&set.indexOf(b)<0)set.push(b)});set.forEach(function(b){requestAnimationFrame(function(){zz(b)})})});
   function engancha(){[].forEach.call(document.querySelectorAll(ZSEL),function(b){if(b.__zz)return;b.__zz=1;mo.observe(b,{childList:true,subtree:true,attributes:true,attributeFilter:['class','data-n']})});todos()}
   addEventListener('resize',function(){requestAnimationFrame(todos)});
+  var zzPend=0;new MutationObserver(function(){if(zzPend)return;zzPend=requestAnimationFrame(function(){zzPend=0;if(document.querySelector('.ed [data-a-slots]:not(.zzr) > .slot, #ow2 .w2-scw .slots:not(.zzr) > .slot'))engancha()})}).observe(document.documentElement,{childList:true,subtree:true});
   /* --- frase motivadora en la tarjeta del cliente --- */
   function frase(box){var card=box.closest('.sc');if(!card||card.classList.contains('osc'))return;var head=card.querySelector('.sc-head');if(!head)return;
     var m=head.querySelector('.sc-mot');if(!m){m=document.createElement('div');m.className='sc-mot';head.appendChild(m)}
@@ -10663,7 +10668,6 @@ html body .slots.zzr.zz-win > .slot.prize{box-shadow:none}
 /* v109 · el mapa es una imagen fija; solo se mueven capas ligeras */
 .slots.zzr > img.zz-map,.zzb-box > img.zz-map{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;-webkit-user-select:none;user-select:none}
 html body .slots.zzr > svg.zz-path{background:none;z-index:1}
-.slots.zzr > svg.zz-car{filter:drop-shadow(0 0 0 transparent)}
 .slots.zzr > .zz-nube{left:0!important;top:0;width:100%!important;height:100%!important;border-radius:0!important;background:none!important;animation:zzNube2 46s linear infinite;will-change:transform}
 .slots.zzr > .zz-nube b{position:absolute;display:block;width:62%;height:58%;left:-62%;border-radius:50%;background:radial-gradient(closest-side,rgba(10,20,10,.2),rgba(10,20,10,.08) 55%,transparent)}
 .slots.zzr > .zz-nube.n0 b{top:-12%}
@@ -10671,9 +10675,6 @@ html body .slots.zzr > svg.zz-path{background:none;z-index:1}
 .slots.zzr > .zz-nube.n2{animation-duration:70s}.slots.zzr > .zz-nube.n2 b{top:62%;width:40%;height:40%;left:-40%}
 html body .slots.zzr > .zz-nube.n0,html body .slots.zzr > .zz-nube.n1,html body .slots.zzr > .zz-nube.n2{top:0!important}
 @keyframes zzNube2{from{transform:translate3d(0,0,0)}to{transform:translate3d(170%,0,0)}}
-.slots.zzr{contain:layout paint}
-.slots.zzr > img.zz-map{will-change:transform;transform:translateZ(0)}
-.slots.zzr > svg.zz-path{will-change:transform;transform:translateZ(0)}
 </style>
 <style id="pp-v109b">
 /* v109 · menos trabajo para el iPad mientras el mapa está abierto */
@@ -10684,6 +10685,20 @@ html body .slots.zzr > .zz-nube.n0,html body .slots.zzr > .zz-nube.n1,html body 
 body.zz-abierto .slots.zzr:not(.zzb-box) > .zz-nube,body.zz-abierto .slots.zzr:not(.zzb-box) > .zz-flag{animation-play-state:paused}
 body.zz-abierto .slots.zzr:not(.zzb-box) > svg.zz-path{visibility:hidden}
 body.zz-abierto #ow2,body.zz-abierto .wrap{visibility:hidden}
+</style>
+<style id="pp-v111">
+/* v111 · mapa como fondo (los sellos siempre encima) y tarjeta chica sin animaciones constantes */
+.slots.zzr > img.zz-map{display:none!important}
+.slots.zzr:not(.zzb-box):not(.zz-win) > .zz-flag{animation:none!important}
+.slots.zzr > .zz-nube{display:none!important}
+</style>
+<style id="pp-v111c">
+/* corriente del río con una capa que solo se desliza (no se vuelve a dibujar) */
+.zzb-box > .zz-agua{display:block;position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.zzb-box > .zz-agua i{position:absolute;left:0;right:0;top:-160px;bottom:-160px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='160'%3E%3Cg stroke='%23fff' stroke-linecap='round' fill='none'%3E%3Cpath d='M14 8v26' stroke-width='2.6' opacity='.75'/%3E%3Cpath d='M52 40v18' stroke-width='2' opacity='.6'/%3E%3Cpath d='M30 76v30' stroke-width='2.8' opacity='.7'/%3E%3Cpath d='M72 98v20' stroke-width='2.2' opacity='.55'/%3E%3Cpath d='M10 122v16' stroke-width='2' opacity='.5'/%3E%3Cpath d='M60 136v22' stroke-width='2.4' opacity='.65'/%3E%3Cpath d='M84 14v14' stroke-width='1.8' opacity='.5'/%3E%3C/g%3E%3C/svg%3E") repeat;background-size:90px 160px;animation:zzCorre 2.2s linear infinite;will-change:transform}
+.zzb-box > .zz-agua.sube i{animation-direction:reverse}
+@keyframes zzCorre{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,160px,0)}}
+@media (prefers-reduced-motion:reduce){.zzb-box > .zz-agua i{animation:none}}
 </style>
 </body>
 </html>
