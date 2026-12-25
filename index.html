@@ -195,7 +195,7 @@ html.pp-lite *,html.pp-lite *::before,html.pp-lite *::after{-webkit-backdrop-fil
   try{var C=JSON.parse(localStorage.getItem('pp-sucs')||'null');if(C)window.ppSucs(C)}catch(e){}
 })();
 </script>
-<style>/* Secciones vacías se esconden solas */#records:has(.mr-l:empty){display:none!important}#resenas:has(.rs-row:empty){display:none!important}.fcl.fcl-vacio .fcl-wrap,.fcl.fcl-vacio .suc-h p{display:none!important}/* Burbuja de WhatsApp: aparece después de unos segundos */.wc-bub{animation:wcb-in .45s cubic-bezier(.2,.8,.2,1) 5s both}@keyframes wcb-in{from{opacity:0;transform:translate(10px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.wc-bub{animation:none}}</style><style>
+<style>/* Secciones vacías se esconden solas */#records:has(.mr-l:empty){display:none!important}#resenas:has(.rs-row:empty){display:none!important}.fcl.fcl-vacio .fcl-wrap,.fcl.fcl-vacio .suc-h p{display:none!important}/* Burbuja de WhatsApp: aparece después de unos segundos */.wc-bub{animation:wcb-io 6.5s cubic-bezier(.2,.8,.2,1) 4s 1 none}@keyframes wcb-io{0%{opacity:0;transform:translate(10px)}8%,86%{opacity:1;transform:none}to{opacity:0;transform:translate(10px)}}@media(prefers-reduced-motion:reduce){.wc-bub{animation:none}}</style><style>
 /* ===== Elegir sucursal con foto ===== */
 .ap-suc.ft{grid-template-columns:1fr!important;gap:10px}
 .ap-suc.ft label{position:relative}
@@ -907,9 +907,9 @@ document.readyState==="loading"?document.addEventListener("DOMContentLoaded",put
   /* ---------- 49 · Partículas de temporada ---------- */
   (function(){var q=(location.search.match(/temporada=([a-z]+)/)||[])[1],p=cdmx(),m=p.month,d=p.day,t=q&&q!=='auto'?q:m===12?'navidad':m===2?'amor':m===10?'halloween':'';
     var E={navidad:['❄️','❄️','❅'],amor:['💗','💕','❤️'],halloween:['🍂','🍁','🍂']}[t];if(!E||calm)return;
-    var c=document.createElement('canvas');c.className='pp-part';c.setAttribute('aria-hidden','true');document.body.appendChild(c);var x=c.getContext('2d'),W,H,P=[],N=innerWidth<600?16:28;
+    var c=document.createElement('canvas');c.className='pp-part';c.setAttribute('aria-hidden','true');document.body.appendChild(c);var x=c.getContext('2d'),W,H,P=[],N=innerWidth<600?14:24;
     function sz(){var r=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;c.width=W*r;c.height=H*r;x.setTransform(r,0,0,r,0,0)}sz();addEventListener('resize',sz);
-    for(var i=0;i<N;i++)P.push({x:Math.random()*W,y:Math.random()*H,s:16+Math.random()*22,r:Math.random()*6.28,v:.3+Math.random()*.6,w:Math.random()*6.28,e:E[i%E.length],o:.55+Math.random()*.4});
+    for(var i=0;i<N;i++)P.push({x:Math.random()*W,y:Math.random()*H,s:11+Math.random()*13,r:Math.random()*6.28,v:.3+Math.random()*.6,w:Math.random()*6.28,e:E[i%E.length],o:.55+Math.random()*.4});
     function f(){x.clearRect(0,0,W,H);P.forEach(function(q){q.y+=q.v;q.w+=.02;q.x+=Math.sin(q.w)*.4;if(q.y>H+40){q.y=-40;q.x=Math.random()*W}q.r+=.01;x.save();x.translate(q.x,q.y);x.rotate(Math.sin(q.r)*.5);x.globalAlpha=q.o;x.font=q.s+"px 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',serif";x.textAlign='center';x.shadowColor=t==='navidad'?'rgba(170,215,255,.9)':t==='amor'?'rgba(255,90,150,.8)':'rgba(255,150,60,.6)';x.shadowBlur=14;x.fillStyle=t==='navidad'?'#dff1ff':t==='amor'?'#ff6b9a':'#e08a2a';x.fillText(q.e,0,0);x.restore()});document.hidden?setTimeout(f,600):requestAnimationFrame(f)}f()})();
 })();
 </script><style id="pp-estetica">
@@ -1318,4 +1318,24 @@ setInterval(function(){if(document.hidden)return;i=(i+1)%M.length;q.textContent=
   new MutationObserver(ver).observe(document.documentElement,{childList:true,subtree:true});ver();
 })();
 </script>
+<style id="pp-v103">
+/* v103 · nieve detrás del contenido */
+.pp-part{z-index:2!important}
+/* v103 · la burbuja "¿Se te antojó?" solo sale al entrar */
+.ppchat.mini.hint .wc-bub{opacity:0!important}
+/* v103 · botón dorado para subir: más chico y solo al regresar hacia arriba */
+.ppfab-top{width:44px!important;height:44px!important}
+.ppfab-top svg{width:20px!important;height:20px!important}
+.ppfab-top.on{opacity:0!important;transform:translateY(16px) scale(.8)!important;pointer-events:none!important}
+body.pp-up .ppfab-top.on{opacity:.92!important;transform:none!important;pointer-events:auto!important}
+/* v103 · la cubeta voladora ya no tapa "Menú de sabores" */
+@media(max-width:700px){.pg2 .fly.buck,.pg3 .fly.buck{left:81%!important;width:21%!important;margin-top:60px}}
+/* v103 · iPad: sabores en 3 columnas */
+@media(min-width:760px){
+ .pg3 .cat.wide .body{grid-template-columns:minmax(0,2.3fr) minmax(0,1fr)!important}
+ .pg3 .flv{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 22px!important;align-content:start}
+ .pg3 .flv li{white-space:normal!important}
+}
+</style>
+<script id="pp-v103-js">(function(){var y=scrollY,t;addEventListener('scroll',function(){var n=scrollY,b=document.body;if(!b)return;if(n<y-6&&n>innerHeight*1.2){b.classList.add('pp-up');clearTimeout(t);t=setTimeout(function(){b.classList.remove('pp-up')},2600)}else if(n>y+6){b.classList.remove('pp-up')}y=n},{passive:true})})();</script>
 </body></html>
