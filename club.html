@@ -421,6 +421,23 @@ html body.gerente .ed [data-a-slots][data-n="6"] > .slot.on{animation:zzPop .5s 
 .cqz-c{display:inline-block;margin-top:12px;padding:6px 14px;border-radius:999px;background:#2a0606;color:#ffc83d;font-weight:800;letter-spacing:.18em;font-size:15px}
 .cqz-in small{display:block;margin-top:10px;font-size:12px;font-weight:600;color:rgba(42,6,6,.6)}
 .cqz-in button{margin-top:16px;width:100%;height:52px;border:0;border-radius:999px;font:800 17px "Bricolage Grotesque",Arial,sans-serif;background:linear-gradient(180deg,#ffe08a,#ffc83d);color:#2a0606;cursor:pointer}
+
+/* iPad · Promos: botón grande para mandar notificación (v100) */
+#ow2 .w2-avcta{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:16px;width:100%;margin:14px 0 4px;padding:18px 20px;border-radius:26px;font-family:"Bricolage Grotesque",Arial,sans-serif;color:#2a0606;
+  background:linear-gradient(120deg,#fff0b8,#ffc83d 45%,#e6a92a);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 18px 40px -14px rgba(255,200,61,.7);transition:transform .2s cubic-bezier(.3,1.5,.5,1)}
+#ow2 .w2-avcta:active{transform:scale(.98)}
+#ow2 .w2-avi{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:18px;font-size:28px;background:rgba(42,6,6,.9);box-shadow:inset 0 1px 0 rgba(255,255,255,.2);animation:avRing 2.8s ease-in-out infinite}
+@keyframes avRing{0%,70%,100%{transform:rotate(0)}75%{transform:rotate(-14deg)}80%{transform:rotate(12deg)}85%{transform:rotate(-8deg)}90%{transform:rotate(5deg)}}
+#ow2 .w2-avt{flex:1;min-width:0}#ow2 .w2-avt b{display:block;font-size:21px;font-weight:800;letter-spacing:-.01em}#ow2 .w2-avt small{display:block;margin-top:3px;font-size:13.5px;font-weight:600;opacity:.75}
+#ow2 .w2-avg{flex:none;padding:12px 18px;border-radius:999px;background:#2a0606;color:#ffc83d;font-weight:800;font-size:15px}
+@media (prefers-reduced-motion:reduce){#ow2 .w2-avi{animation:none}}
+
+/* v100: la nieve pasa detrás de las tarjetas del cliente */
+.pp-part{z-index:0!important}
+/* v100: sin "Sellar compra" con PIN del lado del cliente (los sellos se ponen desde el panel) */
+[data-sellar]{display:none!important}
+/* v100: letrero motivador también en la ficha del dueño y del gerente */
+.sc:not(.osc) .sc-head .sc-pops{display:none!important}
 </style>
 <style>
 :root{--red:#d10f1f;--gold:#ffc83d;--cream:#fff1e6;--ink:#2a0606;--deep:#1a0203;--wine:#7a0a12}
@@ -8055,21 +8072,28 @@ document.querySelectorAll('[data-nv-card]').forEach(function(c){if(matchMedia('(
   if(o){window.ppNivel=function(d){var r=o.apply(this,arguments);chkNivel(d);return r};if(window.__ppCardD)setTimeout(function(){chkNivel(window.__ppCardD)},300)}
   function boton(){var tx=document.querySelector('[data-nv] [data-nv-txt]');if(!tx||document.querySelector('.nv-share'))return;var b=document.createElement('button');b.type='button';b.className='nv-share';b.textContent='📸 Compartir mi nivel';b.addEventListener('click',function(){if(ULT)compartir(ULT.k,ULT.nombre)});tx.parentNode.insertBefore(b,tx.nextSibling)}
   function img(src){return new Promise(function(r){if(!src)return r(null);var i=new Image();i.onload=function(){r(i)};i.onerror=function(){r(null)};i.src=src})}
+  function capCard(){return new Promise(function(res){var done=false,fin=function(v){if(!done){done=true;res(v)}};setTimeout(function(){fin(null)},7000);
+    try{var src=document.querySelector('[data-nv] .nv-card');if(!src)return fin(null);var nv=src.closest('.nv');
+      var go=function(){var host=document.createElement('div');host.className='nv';if(nv&&nv.getAttribute('data-k'))host.setAttribute('data-k',nv.getAttribute('data-k'));if(nv&&nv.getAttribute('style'))host.setAttribute('style',nv.getAttribute('style'));
+        host.style.position='fixed';host.style.left='-3000px';host.style.top='0';host.style.width='460px';host.style.margin='0';var cl=src.cloneNode(true);cl.style.transform='none';host.appendChild(cl);document.body.appendChild(host);
+        window.html2canvas(cl,{backgroundColor:null,scale:2.2,useCORS:true,logging:false}).then(function(cv){host.remove();fin(cv)}).catch(function(){host.remove();fin(null)})};
+      if(window.html2canvas)return go();var sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js';sc.onload=go;sc.onerror=function(){fin(null)};document.head.appendChild(sc)}catch(e){fin(null)}})}
   function compartir(k,nombre){
     var c=COL[k]||'#ffc83d',W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;var x=cv.getContext('2d');
     var fam="'Bricolage Grotesque',system-ui,sans-serif";
-    Promise.all([img(window.IMG&&(IMG.LOGOT||IMG.LOGO)),img(window.IMG&&IMG.POPS),document.fonts?document.fonts.load('800 100px "Bricolage Grotesque"').catch(function(){}):0]).then(function(r){
+    Promise.all([img(window.IMG&&(IMG.LOGOT||IMG.LOGO)),img(window.IMG&&IMG.POPS),document.fonts?document.fonts.load('800 100px "Bricolage Grotesque"').catch(function(){}):0]).then(function(r){var CC=null,dy=0;
       var g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1a0203');g.addColorStop(.45,'#5c0710');g.addColorStop(1,'#b8660f');x.fillStyle=g;x.fillRect(0,0,W,H);
       x.save();x.translate(W/2,820);for(var i=0;i<36;i++){x.rotate(Math.PI*2/36);x.fillStyle='rgba(255,200,61,.06)';x.beginPath();x.moveTo(0,0);x.lineTo(-40,-1400);x.lineTo(40,-1400);x.closePath();x.fill()}x.restore();
       var rg=x.createRadialGradient(W/2,820,0,W/2,820,520);rg.addColorStop(0,'rgba(255,214,120,.35)');rg.addColorStop(1,'rgba(255,214,120,0)');x.fillStyle=rg;x.fillRect(0,0,W,H);
       x.strokeStyle=c;x.lineWidth=6;x.beginPath();x.roundRect?x.roundRect(40,40,W-80,H-80,56):x.rect(40,40,W-80,H-80);x.stroke();
-      if(r[0]){var lw=520,lh=lw*r[0].height/r[0].width;x.drawImage(r[0],(W-lw)/2,150,lw,lh)}
-      x.textAlign='center';x.fillStyle=c;x.font='800 54px '+fam;x.letterSpacing='18px';x.fillText('SOY NIVEL',W/2+9,760);x.letterSpacing='0px';
+      if(r[0]){var lw=CC?400:520,lh=lw*r[0].height/r[0].width;x.drawImage(r[0],(W-lw)/2,CC?100:150,lw,lh)}
+      x.textAlign='center';x.fillStyle=c;x.font='800 54px '+fam;x.letterSpacing='18px';x.fillText('SOY NIVEL',W/2+9,760+dy);x.letterSpacing='0px';
       var fs=NOM[k].length>5?230:300;x.font='800 '+fs+'px '+fam;x.shadowColor='rgba(0,0,0,.45)';x.shadowOffsetY=14;x.shadowBlur=20;
-      var tg=x.createLinearGradient(0,800,0,800+fs);tg.addColorStop(0,'#fff');tg.addColorStop(.35,c);tg.addColorStop(1,c);x.fillStyle=tg;x.fillText(NOM[k].toUpperCase(),W/2,800+fs*.82);x.shadowColor='transparent';
-      x.fillStyle='#fff1e6';x.font='700 62px '+fam;x.fillText('en Club Paradise 🍿',W/2,800+fs+80);
-      if(nombre){x.font='600 44px '+fam;x.fillStyle='rgba(255,241,230,.85)';x.fillText(String(nombre).trim().split(/\s+/)[0],W/2,800+fs+160)}
-      if(r[1]){var pw=560,ph=pw*r[1].height/r[1].width;x.drawImage(r[1],(W-pw)/2,H-ph-170,pw,ph)}
+      var tg=x.createLinearGradient(0,800+dy,0,800+dy+fs);tg.addColorStop(0,'#fff');tg.addColorStop(.35,c);tg.addColorStop(1,c);x.fillStyle=tg;x.fillText(NOM[k].toUpperCase(),W/2,800+dy+fs*.82);x.shadowColor='transparent';
+      x.fillStyle='#fff1e6';x.font='700 62px '+fam;x.fillText('en Club Paradise 🍿',W/2,800+dy+fs+80);
+      if(nombre){x.font='600 44px '+fam;x.fillStyle='rgba(255,241,230,.85)';x.fillText(String(nombre).trim().split(/\s+/)[0],W/2,800+dy+fs+160)}
+      if(CC){var cw=880,ch=cw*CC.height/CC.width,cy=1440;x.save();x.translate(W/2,cy);x.rotate(-.06);x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=60;x.shadowOffsetY=30;x.drawImage(CC,-cw/2,-ch/2,cw,ch);x.restore()}
+      else if(r[1]){var pw=560,ph=pw*r[1].height/r[1].width;x.drawImage(r[1],(W-pw)/2,H-ph-170,pw,ph)}
       x.fillStyle='#fff1e6';x.font='700 34px '+fam;x.fillText('jsdlp.github.io/ParadisePopCorn.com',W/2,H-90);
       cv.toBlob(function(b){if(!b)return;var f=null;try{f=new File([b],'mi-nivel-paradise.png',{type:'image/png'})}catch(e){}
         if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:'Soy nivel '+NOM[k]+' en Club Paradise'}).catch(function(){})}
@@ -10144,6 +10168,9 @@ html.ow2-on .mbx,html.ow2-on .mbm,html.ow2-on .shm,html.ow2-on .shd,html.ow2-on 
       DSW(p[2])+'<span class="w2-go" aria-hidden="true">›</span></div>'}).join('')+'</div>'+
      '<div class="w2-a" style="--i:14" data-avbox></div>';
     var av=D.querySelector('.v2a');if(av){$('[data-avbox]',pg).appendChild(av)}
+    (function(){var bx=$('[data-avbox]',pg);if(!bx)return;var b=document.createElement('button');b.type='button';b.className='w2-avcta';b.setAttribute('data-solo-dueno','');
+      b.innerHTML='<span class="w2-avi">🔔</span><span class="w2-avt"><b>Mandar aviso a tus clientes</b><small>Les llega una notificación a su celular · con vista previa</small></span><span class="w2-avg">Escribir aviso ›</span>';
+      b.onclick=function(){vib(8);if(window.ppAviso&&ppAviso.abrir)ppAviso.abrir();else toast('⚠️ El aviso aún está cargando, intenta en unos segundos')};bx.insertBefore(b,bx.firstChild)})();
     function sw(k){return k==='vota'?D.querySelector('[data-vt-swbox] input'):k==='regala'?(D.querySelector('.rgx input[type=checkbox]')||D.querySelectorAll('.vtx-sw input[type=checkbox]')[1]):oldIn(k)}
     function leeTq(){var r=$('[data-pk=tq]',pg);if(!r||!window.ppTxEstado)return;ppTxEstado().then(function(on){r.querySelector('.w2-ds').setAttribute('aria-checked',on?'true':'false');r.style.opacity=''}).catch(function(){})}
     function lee(){leeTq();$$('[data-pk]',pg).forEach(function(r){if(r.getAttribute('data-pk')==='tq')return;var i=sw(r.getAttribute('data-pk'));var t=r.querySelector('.w2-ds');if(i){t.setAttribute('aria-checked',i.checked?'true':'false');r.style.opacity=''}else r.style.opacity='.55'})}
@@ -10372,9 +10399,9 @@ html.ow2-on .mbx,html.ow2-on .mbm,html.ow2-on .shm,html.ow2-on .shd,html.ow2-on 
   function engancha(){[].forEach.call(document.querySelectorAll('[data-a-slots]'),function(b){if(b.__zz)return;b.__zz=1;mo.observe(b,{childList:true,subtree:true,attributes:true,attributeFilter:['class','data-n']})});todos()}
   addEventListener('resize',function(){requestAnimationFrame(todos)});
   /* --- frase motivadora en la tarjeta del cliente --- */
-  function frase(box){var card=box.closest('[data-sc]');if(!card)return;var head=card.querySelector('.sc-head');if(!head)return;
+  function frase(box){var card=box.closest('.sc');if(!card||card.classList.contains('osc'))return;var head=card.querySelector('.sc-head');if(!head)return;
     var m=head.querySelector('.sc-mot');if(!m){m=document.createElement('div');m.className='sc-mot';head.appendChild(m)}
-    var n=+box.getAttribute('data-n')||box.children.length,on=box.querySelectorAll('.slot.on').length,f=Math.max(0,n-on),t,sub='';
+    var n=+box.getAttribute('data-n')||box.querySelectorAll('.slot').length,on=box.querySelectorAll('.slot.on').length,f=Math.max(0,n-on),t,sub='';
     if(!n)return;
     if(on>=n){t='¡Lo lograste! 🎉';sub='Tu Mediana te espera'}
     else if(on===0){t='¡Tu camino empieza hoy! 🍿';sub='Cada compra suma'}
@@ -10384,7 +10411,7 @@ html.ow2-on .mbx,html.ow2-on .mbm,html.ow2-on .shm,html.ow2-on .shd,html.ow2-on 
     else{t='¡Vas muy bien! 🍿';sub='Te faltan '+f}
     if(m.getAttribute('data-t')!==t+sub){m.setAttribute('data-t',t+sub);m.innerHTML=t+'<small>'+sub+'</small>'}}
   var mo2=new MutationObserver(function(){var b=document.querySelector('[data-slots]');if(b)frase(b)});
-  function engancha2(){var b=document.querySelector('[data-slots]');if(b&&!b.__fr){b.__fr=1;mo2.observe(b,{childList:true,subtree:true,attributes:true,attributeFilter:['class']})}if(b)frase(b)}
+  function engancha2(){[].forEach.call(document.querySelectorAll('.sc:not(.osc) .slots'),function(b){if(!b.__fr){b.__fr=1;new MutationObserver(function(){frase(b)}).observe(b,{childList:true,subtree:true,attributes:true,attributeFilter:['class']})}frase(b)})}
   function ini(){engancha();engancha2()}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ini);else ini();
   setInterval(ini,2000);
