@@ -10493,13 +10493,20 @@ html.ow2-on .mbx,html.ow2-on .mbm,html.ow2-on .shm,html.ow2-on .shd,html.ow2-on 
     if(anima==='desde'){var from=zzMeta(P,Math.max(0,on-1),LL,k);zzPonCoche(box,path,from);setTimeout(function(){zzManeja(box,path,from,dest,1900,fiesta)},450)}
     else if(prevOn!=null&&prevOn!==on&&prevL!=null){zzManeja(box,path,Math.min(Math.max(prevL,0),LL.tot),dest,1800,on>prevOn?fiesta:null)}
     else zzPonCoche(box,path,dest)}
+  /* abre el mapa con un toque (también en iPad, aunque la ficha detenga el clic) */
+  function zzToque(el,box){var x0=0,y0=0,t=0,mov=false;
+    el.addEventListener('touchstart',function(e){var p=e.touches[0];x0=p.clientX;y0=p.clientY;mov=false;e.stopPropagation()},{passive:true});
+    el.addEventListener('touchmove',function(e){var p=e.touches[0];if(Math.abs(p.clientX-x0)>10||Math.abs(p.clientY-y0)>10)mov=true},{passive:true});
+    el.addEventListener('touchend',function(e){e.stopPropagation();if(mov)return;e.preventDefault();t=Date.now();zzGrande(box)},{passive:false});
+    el.addEventListener('pointerup',function(e){if(e.pointerType==='touch')return;e.stopPropagation()});
+    el.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();if(Date.now()-t<700)return;zzGrande(box)})}
   function zz(box){
     if(!box||!document.body.classList.contains('owner'))return;
     var sl=[].slice.call(box.querySelectorAll(':scope > .slot'));
     if(sl.length!==6){if(box.classList.contains('zzr')){box.classList.remove('zzr','zz-win','zz-noche');[].forEach.call(box.querySelectorAll(':scope > .zz-path, :scope > .zz-flag, :scope > .zz-zoom, :scope > .zz-car, :scope > .zz-nube, :scope > .zz-cf'),function(e){e.remove()});box.__zzCar=null;box.__zzOn=null;box.__zzL=null}return}
     box.classList.add('zzr');
-    var sv=box.querySelector(':scope > .zz-path');if(!sv){sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.setAttribute('class','zz-path');box.insertBefore(sv,box.firstChild);sv.addEventListener('click',function(ev){ev.stopPropagation();zzGrande(box)})}
-    if(!box.querySelector(':scope > .zz-zoom')){var zb=document.createElement('button');zb.type='button';zb.className='zz-zoom';zb.setAttribute('aria-label','Ver el camino en grande');zb.innerHTML='⤢';zb.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();zzGrande(box)});box.appendChild(zb)}
+    var sv=box.querySelector(':scope > .zz-path');if(!sv){sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.setAttribute('class','zz-path');box.insertBefore(sv,box.firstChild);zzToque(sv,box)}
+    if(!box.querySelector(':scope > .zz-zoom')){var zb=document.createElement('button');zb.type='button';zb.className='zz-zoom';zb.setAttribute('aria-label','Ver el camino en grande');zb.innerHTML='<b>⤢</b><span>Ver mapa</span>';zzToque(zb,box);box.appendChild(zb)}
     var W=box.clientWidth,H=box.clientHeight;if(!W||!H)return;
     var P=zzPos(box,sl),on=sl.filter(function(e){return e.classList.contains('on')}).length;
     var nm=(box.closest('[data-a-ed],.w2-scw')||document).querySelector('[data-a-name]');nm=nm?nm.textContent:'';
@@ -10571,7 +10578,7 @@ html.ow2-on .mbx,html.ow2-on .mbm,html.ow2-on .shm,html.ow2-on .shd,html.ow2-on 
 html body.owner .slots.zzr{overflow:hidden;border-radius:20px;box-shadow:inset 0 0 0 2px rgba(0,0,0,.06),inset 0 6px 18px rgba(0,0,0,.18);background:#7fb04f}
 html body.owner .slots.zzr > .slot{z-index:2}
 html body.owner .slots.zzr .zz-path{pointer-events:auto;cursor:zoom-in}
-html body.owner .slots.zzr > .slot.prize{display:flex!important;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.08!important;padding:0!important;white-space:nowrap;font-size:clamp(7px,1.1vw,11px)!important}
+html body.owner .slots.zzr > .slot.prize{display:flex!important;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.08!important;padding:0!important;white-space:nowrap;font-size:clamp(7px,.8vw,9.5px)!important}
 html body.owner .slots.zzr > .slot.prize em{display:block;position:static!important;transform:none!important;margin:0 0 3px!important;font-size:1.9em!important;line-height:1}
 .slots.zzr > .zz-flag,.slots.zzr > .zz-car{position:absolute;z-index:3;font-style:normal;pointer-events:none;filter:drop-shadow(0 3px 3px rgba(0,0,0,.45))}
 .slots.zzr > .zz-flag{font-size:22px}
@@ -10635,6 +10642,19 @@ html body .slots.zzr.zz-win > .slot.prize{animation:zzGlow 1.3s ease-in-out infi
 .zzb-t + .zzb-x{margin-left:10px!important}
 @media (max-width:760px){.zzb-h .zzb-t button{padding:7px 9px;font-size:0!important}.zzb-h .zzb-t button i{font-size:17px}.zzb-h .zzb-t button.on{font-size:12px!important}}
 @media (prefers-reduced-motion:reduce){.slots.zzr > .zz-nube,.slots.zzr > .zz-flag{animation:none}}
+</style>
+<style id="pp-v108">
+/* v108 · sellos del mapa con su diseño de siempre y botón "Ver mapa" visible */
+html body .slots.zzr > .slot,html body.owner .slots.zzr.zz-noche > .slot,.zzb-box > .slot{box-shadow:0 5px 12px rgba(0,0,0,.38)!important}
+html body .slots.zzr > .slot.on,html body.owner .slots.zzr.zz-noche > .slot.on{box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 6.5px rgba(209,15,31,.75),0 5px 12px rgba(0,0,0,.38)!important}
+html body .zzb .zzb-box > .slot.on{box-shadow:inset 0 0 0 7px #fff,inset 0 0 0 11px rgba(209,15,31,.75),0 8px 18px rgba(0,0,0,.4)!important;border-width:5px!important}
+html body .zzb .zzb-box > .slot:not(.on):not(.prize){border-width:4px!important}
+html body .slots.zzr.zz-win > .slot.prize{box-shadow:none}
+.slots.zzr > .zz-zoom{all:unset;position:absolute;z-index:7;right:10px;top:10px;display:flex;align-items:center;justify-content:center;width:42px;height:42px;padding:0;border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;
+  background:linear-gradient(180deg,#ffe08a,#ffc83d);color:#2a0606;font:800 14px "Bricolage Grotesque",Arial,sans-serif;box-shadow:0 6px 16px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.7)}
+.slots.zzr > .zz-zoom b{font-size:19px;line-height:1}.slots.zzr > .zz-zoom span{display:none}
+.slots.zzr > .zz-zoom:active{transform:scale(.94)}
+@media (max-width:520px){.slots.zzr > .zz-zoom{width:36px;height:36px}}
 </style>
 </body>
 </html>
