@@ -1345,7 +1345,7 @@ body.pp-up .ppfab-top.on{opacity:.92!important;transform:none!important;pointer-
 .pp-cinta span i.pp-iso-i img{height:25px;width:auto;display:block}
 .pp-iso-legal{height:30px;width:auto;vertical-align:-8px;margin-right:8px}
 .tk-side{position:relative;overflow:visible}
-.tk-side .pp-iso-stamp{position:absolute;left:50%;top:52%;width:64px;height:auto;opacity:.26;mix-blend-mode:multiply;pointer-events:none;transform:translate(-50%,-50%) rotate(-12deg)}
+.tk-side .pp-iso-stamp{position:absolute;left:50%;top:52%;width:64px;height:auto;opacity:.22;pointer-events:none;transform:translate(-50%,-50%) rotate(-12deg)}
 /* Pops: reacciones */
 .ppg-pops.pp-feliz{width:clamp(210px,62vw,320px)}
 .rg-none .pp-pops-no{display:block;width:150px;height:auto;margin:0 auto 10px}
@@ -1382,7 +1382,7 @@ body.pp-up .ppfab-top.on{opacity:.92!important;transform:none!important;pointer-
   var pend=0;function luego(){if(pend)return;pend=setTimeout(function(){pend=0;todo()},120)}
   function start(){
     todo();
-    try{new MutationObserver(luego).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden']})}catch(e){}
+    try{new MutationObserver(luego).observe(document.body,{childList:true,subtree:true})}catch(e){}
     /* Gracias por tu compra: Pops feliz */
     var og=window.ppGracias;
     if(typeof og==='function'&&!og.ppFeliz){var w=function(e,a){og(e,a);var i=document.querySelector('[data-ppg-pops]');if(!i)return;if(e==='pedido'){i.src=FEL;i.classList.add('pp-feliz')}else i.classList.remove('pp-feliz')};w.ppFeliz=1;window.ppGracias=w}
