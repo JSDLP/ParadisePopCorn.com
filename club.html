@@ -4162,7 +4162,7 @@ html.poi-on,html.poi-on body{overflow:hidden!important}
 <div class="cel" data-cel hidden role="dialog" aria-modal="true" aria-labelledby="cel-t">
   <div class="cel-rays" aria-hidden="true"></div>
   <div class="cel-in">
-    <div class="cel-pops"><img alt="Pops festejando" data-img="POPS"><span class="cel-hat" aria-hidden="true">🎉</span></div>
+    <div class="cel-pops pp-feliz"><img alt="Pops festejando" src="img-9095fe1c01.webp"></div>
     <span class="cel-k">¡Tarjeta completa!</span>
     <h2 id="cel-t">¡Ganaste una<br><b>mediana gratis!</b></h2>
     <p class="cel-p">Toca ¡Genial! y enséñale tu QR de canje a la gerente. 🍿</p>
@@ -7157,7 +7157,7 @@ window.PP_ESTAMPAS=(function(){
   var NOM=['','Mal','Regular','Bien','Muy bien','¡Fuera de serie!'];
   function calificar(d){
     var val=0,tags={};
-    abrir('<div class="ppm-k">Tu opinión</div><h3>¿Qué tal estuvo tu pedido?</h3>'+
+    abrir('<div class="ppm-k">Tu opinión</div><img class="ppm-rpops" data-rpops alt="" hidden><h3>¿Qué tal estuvo tu pedido?</h3>'+
       '<div class="rate" role="radiogroup" aria-label="Calificación de 1 a 5">'+[1,2,3,4,5].map(function(i){return '<button type="button" role="radio" aria-checked="false" aria-label="'+i+' de 5" data-r="'+i+'"><img alt="" src="'+KER+'"></button>'}).join('')+'</div>'+
       '<div class="rate-l" data-rl>Toca las palomitas</div><div class="tags" data-tags></div>'+
       '<textarea data-com maxlength="300" placeholder="¿Algo más que nos quieras decir? (opcional)" hidden></textarea>'+
@@ -7166,7 +7166,7 @@ window.PP_ESTAMPAS=(function(){
     Array.prototype.forEach.call(M.querySelectorAll('[data-r]'),function(b){b.onclick=function(){
       var nuevo=+b.getAttribute('data-r'),grupo=nuevo>=4?'alto':'bajo',antes=val>=4?'alto':'bajo';val=nuevo;
       Array.prototype.forEach.call(M.querySelectorAll('[data-r]'),function(x){var on=+x.getAttribute('data-r')<=val;x.classList.toggle('on',on);x.setAttribute('aria-checked',+x.getAttribute('data-r')===val)});
-      rl.textContent=NOM[val];com.hidden=false;send.disabled=false;
+      rl.textContent=NOM[val];com.hidden=false;send.disabled=false;var rp=M.querySelector('[data-rpops]');if(rp){if(val>=4){rp.src='img-9095fe1c01.webp';rp.className='ppm-rpops f';rp.hidden=false}else if(val<=2){rp.src='img-3e5a0d0002.webp';rp.className='ppm-rpops m';rp.hidden=false}else rp.hidden=true}
       if(!tg.childNodes.length||grupo!==antes){tags={};tg.innerHTML='';ETQ[grupo].forEach(function(t){var c=document.createElement('button');c.type='button';c.textContent=t;c.onclick=function(){tags[t]=!tags[t];c.classList.toggle('on',!!tags[t])};tg.appendChild(c)})}
       if(fx.burst)fx.burst(b,6);
     }});
@@ -7944,7 +7944,7 @@ document.querySelectorAll('[data-nv-card]').forEach(function(c){if(matchMedia('(
     var zi=$('.rz-pops',z);try{zi.src=IMG.POPS}catch(e){}
     var D3=3*864e5;
     var cv=$('canvas',z),ctx=cv.getContext('2d'),pz=$('[data-rz-pz]',z),cd=$('[data-rz-cd]',z),pide=null,res=null,listo=false,raspado=false;
-    function premio(d){var win=d.premio==='sello';pz.className='rz-pz'+(win?' win':'');pz.innerHTML='<div><div class="e">'+(win?'🎉':'🍿')+'</div><b></b><small></small></div>';
+    function premio(d){var win=d.premio==='sello';pz.className='rz-pz'+(win?' win':'');pz.innerHTML='<div><img class="rz-rpops" alt="" src="'+(win?'img-9095fe1c01.webp':'img-3e5a0d0002.webp')+'"><b></b><small></small></div>';
       $('b',pz).textContent=win?'¡+1 sello extra!':(d.mensaje||'¡Casi! Suerte la próxima semana');$('small',pz).textContent=win?'Ya se sumó a tu tarjeta de sellos':'Vuelve a intentarlo en 3 días'}
     function cuenta(){var st=L(),nx=st&&st.p?st.p:Date.now()+D3,ms=Math.max(0,nx-Date.now()),d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5);cd.textContent=ms<=0?'¡Ya tienes boleto nuevo!':'Nuevo boleto en '+(d?d+' d ':'')+h+' h'}
     function pinta(){var r=cv.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);cv.width=Math.max(10,r.width*dpr);cv.height=Math.max(10,r.height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);var W=r.width,H=r.height;
@@ -10715,6 +10715,14 @@ body.zz-abierto #ow2,body.zz-abierto .wrap{visibility:hidden}
 .q3m .q3-pn button{white-space:nowrap!important;display:inline-flex!important;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px!important;font-size:15px!important}
 .q3m .q3-pn .q3-au{background:linear-gradient(180deg,#ffe08a,#ffc83d)!important;color:#2a0606!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.7)!important}
 .q3m .q3-pn .q3-bt .q3g:not(.q3-au){background:rgba(255,255,255,.1)!important}
+</style>
+<style id="pp-reacciones">
+.cel-pops.pp-feliz{width:clamp(220px,64vw,310px)}
+.rz-pz .rz-rpops{display:block;height:72px;width:auto;margin:0 auto 2px}
+.rz-pz:not(.win) .rz-rpops+b{font-size:18px}
+.ppm-rpops{display:block;height:auto;margin:2px auto 2px}
+.ppm-rpops.f{width:190px}.ppm-rpops.m{width:130px}
+.ppm-rpops[hidden]{display:none}
 </style>
 </body>
 </html>
