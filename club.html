@@ -4162,7 +4162,7 @@ html.poi-on,html.poi-on body{overflow:hidden!important}
 <div class="cel" data-cel hidden role="dialog" aria-modal="true" aria-labelledby="cel-t">
   <div class="cel-rays" aria-hidden="true"></div>
   <div class="cel-in">
-    <div class="cel-pops pp-feliz"><img alt="Pops festejando" src="IMG_1087.webp"></div>
+    <div class="cel-pops pp-feliz"><img alt="Pops festejando" src="IMG_1091.webp"></div>
     <span class="cel-k">¡Tarjeta completa!</span>
     <h2 id="cel-t">¡Ganaste una<br><b>mediana gratis!</b></h2>
     <p class="cel-p">Toca ¡Genial! y enséñale tu QR de canje a la gerente. 🍿</p>
@@ -7166,7 +7166,7 @@ window.PP_ESTAMPAS=(function(){
     Array.prototype.forEach.call(M.querySelectorAll('[data-r]'),function(b){b.onclick=function(){
       var nuevo=+b.getAttribute('data-r'),grupo=nuevo>=4?'alto':'bajo',antes=val>=4?'alto':'bajo';val=nuevo;
       Array.prototype.forEach.call(M.querySelectorAll('[data-r]'),function(x){var on=+x.getAttribute('data-r')<=val;x.classList.toggle('on',on);x.setAttribute('aria-checked',+x.getAttribute('data-r')===val)});
-      rl.textContent=NOM[val];com.hidden=false;send.disabled=false;var rp=M.querySelector('[data-rpops]');if(rp){if(val>=4){rp.src='IMG_1087.webp';rp.className='ppm-rpops f';rp.hidden=false}else if(val<=2){rp.src='IMG_1088.webp';rp.className='ppm-rpops m';rp.hidden=false}else rp.hidden=true}
+      rl.textContent=NOM[val];com.hidden=false;send.disabled=false;var rp=M.querySelector('[data-rpops]');if(rp){if(val>=4){rp.src='IMG_1091.webp';rp.className='ppm-rpops f';rp.hidden=false}else if(val<=2){rp.src='IMG_1092.webp';rp.className='ppm-rpops m';rp.hidden=false}else rp.hidden=true}
       if(!tg.childNodes.length||grupo!==antes){tags={};tg.innerHTML='';ETQ[grupo].forEach(function(t){var c=document.createElement('button');c.type='button';c.textContent=t;c.onclick=function(){tags[t]=!tags[t];c.classList.toggle('on',!!tags[t])};tg.appendChild(c)})}
       if(fx.burst)fx.burst(b,6);
     }});
@@ -7944,7 +7944,7 @@ document.querySelectorAll('[data-nv-card]').forEach(function(c){if(matchMedia('(
     var zi=$('.rz-pops',z);try{zi.src=IMG.POPS}catch(e){}
     var D3=3*864e5;
     var cv=$('canvas',z),ctx=cv.getContext('2d'),pz=$('[data-rz-pz]',z),cd=$('[data-rz-cd]',z),pide=null,res=null,listo=false,raspado=false;
-    function premio(d){var win=d.premio==='sello';pz.className='rz-pz'+(win?' win':'');pz.innerHTML='<div><img class="rz-rpops" alt="" src="'+(win?'IMG_1087.webp':'IMG_1088.webp')+'"><b></b><small></small></div>';
+    function premio(d){var win=d.premio==='sello';pz.className='rz-pz'+(win?' win':'');pz.innerHTML='<div><img class="rz-rpops" alt="" src="'+(win?'IMG_1091.webp':'IMG_1092.webp')+'"><b></b><small></small></div>';
       $('b',pz).textContent=win?'¡+1 sello extra!':(d.mensaje||'¡Casi! Suerte la próxima semana');$('small',pz).textContent=win?'Ya se sumó a tu tarjeta de sellos':'Vuelve a intentarlo en 3 días'}
     function cuenta(){var st=L(),nx=st&&st.p?st.p:Date.now()+D3,ms=Math.max(0,nx-Date.now()),d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5);cd.textContent=ms<=0?'¡Ya tienes boleto nuevo!':'Nuevo boleto en '+(d?d+' d ':'')+h+' h'}
     function pinta(){var r=cv.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);cv.width=Math.max(10,r.width*dpr);cv.height=Math.max(10,r.height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);var W=r.width,H=r.height;
