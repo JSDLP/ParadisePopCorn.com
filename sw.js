@@ -4,7 +4,7 @@ try { importScripts('https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js')
 // Paradise Pop Corn — la página abre aunque no haya internet
 // 1) Con internet: siempre muestra la versión más nueva y la guarda.
 // 2) Sin internet: muestra la última versión guardada (con sus fotos).
-const CACHE = 'paradise-v132';
+const CACHE = 'paradise-v133';
 const OFFLINE = './offline.html';
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 const CORE = [
@@ -18,7 +18,7 @@ const CORE = [
   './reporte.html', './pops-aviso.png', './IMG_4911.webp', './IMG_4912.webp', './IMG_0949.webp', './IMG_0950.webp', './IMG_0951.webp', './img-bce868c739.webp', './IMG_0623.png', './IMG_0624.png', './IMG_0625.png'
 ];
 const ASSET_RE = /(?:img-[0-9a-f]+|IMG_\d+|fz-[a-z-]+|icon-[a-z0-9-]+|apple-touch-icon)\.(?:webp|png|jpe?g)/g;
-const NET_TIMEOUT = 10000; // con internet lento espera más antes de mostrar la copia guardada
+const NET_TIMEOUT = 6000; // con internet lento espera más antes de mostrar la copia guardada
 
 function put(cache, url, res) {
   if (res && res.ok && !res.redirected) return cache.put(url, res.clone()).catch(() => {});
