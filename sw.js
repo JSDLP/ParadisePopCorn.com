@@ -4,7 +4,7 @@ try { importScripts('https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js')
 // Paradise Pop Corn — la página abre aunque no haya internet
 // 1) Con internet: siempre muestra la versión más nueva y la guarda.
 // 2) Sin internet: muestra la última versión guardada (con sus fotos).
-const CACHE = 'paradise-v133';
+const CACHE = 'paradise-v141';
 const OFFLINE = './offline.html';
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 const CORE = [
@@ -13,7 +13,7 @@ const CORE = [
   './icon-maskable-192.png', './icon-maskable-512.png', './og-image.jpg', './fz-co-luces.webp',
   // App Paradise Owner (modo dueño): abre aunque no haya internet
   './dueno.html', './manifest-dueno.json', './IMG_0476.png', './IMG_0477.png',
-  './gerente.html',
+  './gerente.html', './Album_de_Pops.html',
   // Reporte del jefe (abre desde la notificación, también sin internet)
   './reporte.html', './pops-aviso.png', './IMG_4911.webp', './IMG_4912.webp', './IMG_0949.webp', './IMG_0950.webp', './IMG_0951.webp', './img-bce868c739.webp', './IMG_0623.png', './IMG_0624.png', './IMG_0625.png'
 ];
@@ -41,10 +41,19 @@ function saveAssetsOf(cache, pages) {
   ));
 }
 
+// Si algún archivo no se pudo bajar, copia el de la versión anterior (así nunca se queda sin copia)
+function rescata(cache) {
+  return caches.keys().then((keys) => Promise.all(CORE.map((u) => cache.match(u).then((hit) => {
+    if (hit) return;
+    return Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.open(k).then((c) => c.match(u))))
+      .then((rs) => { const r = rs.find(Boolean); if (r) return cache.put(u, r); });
+  })))).catch(() => {});
+}
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE)
-      .then((cache) => saveAll(cache, CORE).then(() => saveAssetsOf(cache, ['./index.html', './club.html'])))
+      .then((cache) => saveAll(cache, CORE).then(() => rescata(cache)).then(() => saveAssetsOf(cache, ['./index.html', './club.html'])))
       .then(() => self.skipWaiting())
   );
 });
@@ -62,7 +71,9 @@ self.addEventListener('message', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('paradise-') && k !== CACHE).map((k) => caches.delete(k))))
+      // Solo borra las copias viejas si la nueva ya tiene las páginas principales
+      .then((keys) => caches.open(CACHE).then((c) => Promise.all(['./club.html', './index.html'].map((u) => c.match(u))))
+        .then((ok) => ok.every(Boolean) ? Promise.all(keys.filter((k) => k.startsWith('paradise-') && k !== CACHE).map((k) => caches.delete(k))) : null))
       .then(() => self.clients.claim())
   );
 });
@@ -94,12 +105,21 @@ function page(event) {
   }).catch(() => {});
   event.waitUntil(saved);
 
-  const fromCache = () => caches.open(CACHE).then((c) => c.match(key)).then((hit) => hit || caches.match(OFFLINE));
+  // Busca la página en TODAS las copias guardadas (por si la nueva no se alcanzó a guardar)
+  const fromCache = () => caches.open(CACHE).then((c) => c.match(key))
+    .then((hit) => hit || caches.match(key, { ignoreSearch: true }))
+    .then((hit) => hit || caches.match(OFFLINE))
+    .then((hit) => hit || sinRed());
   const timeout = new Promise((resolve) => setTimeout(resolve, NET_TIMEOUT));
 
   return Promise.race([net.then((r) => r || Promise.reject()), timeout.then(() => Promise.reject())])
     .catch(() => fromCache().then((hit) => hit || net))
-    .catch(() => caches.match(OFFLINE));
+    .catch(() => caches.match(OFFLINE).then((h) => h || sinRed()));
+}
+
+// Último recurso: nunca regresar una página vacía
+function sinRed() {
+  return new Response('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sin internet</title><body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#1a0203;color:#fff1e6;font-family:system-ui;text-align:center;padding:24px"><div><div style="font-size:64px">🍿</div><h2>Sin internet</h2><p>Abre la app una vez con internet para que se guarde y vuelve a intentarlo.</p><button onclick="location.reload()" style="padding:12px 20px;border:0;border-radius:99px;background:#ffc83d;font-weight:800">Reintentar</button></div>', { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
 }
 
 // Fotos y archivos: muestra la copia guardada al instante y la actualiza por detrás
