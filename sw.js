@@ -4,7 +4,7 @@ try { importScripts('https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js')
 // Paradise Pop Corn — la página abre aunque no haya internet
 // 1) Con internet: siempre muestra la versión más nueva y la guarda.
 // 2) Sin internet: muestra la última versión guardada (con sus fotos).
-const CACHE = 'paradise-v141';
+const CACHE = 'paradise-v146';
 const OFFLINE = './offline.html';
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 const CORE = [
@@ -14,6 +14,7 @@ const CORE = [
   // App Paradise Owner (modo dueño): abre aunque no haya internet
   './dueno.html', './manifest-dueno.json', './IMG_0476.png', './IMG_0477.png',
   './gerente.html', './Album_de_Pops.html',
+  './Album_de_Pops_Capitulo2.html',
   // Reporte del jefe (abre desde la notificación, también sin internet)
   './reporte.html', './pops-aviso.png', './IMG_4911.webp', './IMG_4912.webp', './IMG_0949.webp', './IMG_0950.webp', './IMG_0951.webp', './img-bce868c739.webp', './IMG_0623.png', './IMG_0624.png', './IMG_0625.png'
 ];
