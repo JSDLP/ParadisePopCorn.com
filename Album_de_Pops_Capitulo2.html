@@ -711,7 +711,7 @@ body.flipping *{animation-play-state:paused!important}
 #zoom .zbi .ft{margin-top:auto;font:900 9px "Bricolage Grotesque";letter-spacing:.2em;color:rgba(255,233,184,.7)}
 #zoom .zh{position:absolute;left:0;right:0;bottom:22px;text-align:center;font:700 13px "Bricolage Grotesque";color:rgba(255,241,230,.75)}
 #zoom .zn{bottom:-62px}
-</style><style>#zoom .zf3{transition:none!important;touch-action:none}#zoom .zf3 .zc{transition:none!important}</style>
+</style><style>@media (max-height:520px){#zoom .zh{display:none}}#zoom .zf3{transition:none!important;touch-action:none}#zoom .zf3 .zc{transition:none!important}</style>
 </head><body>
 <!-- PORTADA -->
 <section class="v" id="cover"><div class="lb ch2"><div class="scn" style="width:378px;height:760px" data-scn>
@@ -908,7 +908,8 @@ function zoom(t){var z=document.getElementById('zoom'),idx;
  else front='<img src="'+IMG[c[2]]+'">';
  var back='<div class="zb"><div class="zbi"><div class="isom"><img src="'+((document.querySelector('.lb-medal2 img')||{}).src||'')+'"></div><div class="no">N.º '+n+'</div><div class="nm">'+(on?c[0]:'¿Quién será?')+'</div><span class="rz '+rk+'">'+lab+'</span><p>'+(on?BIO2[idx]:'Esta estampa todavía es un misterio… ¡sigue comprando para descubrirla!')+'</p><div class="how">'+(on?'✓ Desbloqueada con '+UMB2[idx]+(UMB2[idx]==1?' compra':' compras'):'🔒 '+(f==1?'Te falta 1 compra':'Faltan '+f+' compras'))+'</div><div class="ft">PARADISE POP CORN · CAPÍTULO 2</div></div></div>';
  z.innerHTML='<span class="x">✕</span><div class="zw"><div class="zf3"><div class="zc '+rk+' zfr">'+front+'</div><div class="zc '+rk+' zbk">'+back+'</div></div><div class="zn">'+(on?c[0]:'¿Quién será?')+'<small>'+(on?c[1]+' · ':'')+lab+'</small></div></div><div class="zh">Toca la carta para voltearla · toca afuera para cerrar</div>';
- z.classList.add('on');girar(z.querySelector('.zf3'))}
+ z.classList.add('on');girar(z.querySelector('.zf3'));fitZ(z)}
+function fitZ(z){var b=z.querySelector('.zb'),i=z.querySelector('.zbi');if(!b||!i)return;var go=function(){var w=b.offsetWidth,h=b.offsetHeight;if(!w)return;var W=300;i.style.width=W+'px';i.style.height=(W*h/w)+'px';i.style.inset='auto';i.style.boxSizing='border-box';i.style.left='0';i.style.top='0';i.style.transformOrigin='0 0';i.style.transform='scale('+(w/W)+')';var nm=i.querySelector('.nm');if(nm){var f=28;nm.style.fontSize=f+'px';nm.style.whiteSpace='nowrap';while(nm.scrollWidth>W-50&&f>16){f-=2;nm.style.fontSize=f+'px'}}};go();requestAnimationFrame(go);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go)}
 /* girar la carta con el dedo (como en el capítulo 1) */
 function girar(c){if(!c)return;var ang=0,st=null,mv=false,raf=0;
  function set(a){c.style.transform='rotateY('+a+'deg)';c.classList.toggle('fl',Math.cos(a*Math.PI/180)<0)}
