@@ -3277,7 +3277,7 @@ body.vk-mode{overflow:hidden}body.vk-mode #p-ver{position:fixed;inset:0;z-index:
 </style><style id="xm-css">
 /* ===== Miembros exclusivos (equipo Paradise) ===== */
 .xm-card{position:relative;display:flex;align-items:center;gap:12px;margin:0 auto 12px;max-width:460px;padding:12px 14px;border-radius:16px;background:radial-gradient(120% 140% at 90% 0%,rgba(212,175,55,.28),transparent 55%),linear-gradient(135deg,#0b0b0b,#1c1c1c 55%,#050505);box-shadow:0 0 0 1px rgba(212,175,55,.6),0 14px 30px rgba(0,0,0,.45);color:#f3dc8c;font-family:"Bricolage Grotesque",sans-serif;overflow:hidden}
-.xm-card:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,240,190,.18) 50%,transparent 65%);background-size:250% 100%;animation:xmSh 4.5s linear infinite}
+.xm-card:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:linear-gradient(110deg,transparent 35%,rgba(255,240,190,.18) 50%,transparent 65%);background-size:250% 100%;animation:xmSh 4.5s linear infinite}
 @keyframes xmSh{from{background-position:120% 0}to{background-position:-130% 0}}
 .xm-card .xm-i{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:radial-gradient(circle at 35% 30%,#fff2c0,#d4af37 55%,#8a6512);box-shadow:0 0 0 2px #050505,0 0 0 3px #d4af37}
 .xm-card small{display:block;font-size:10px;font-weight:900;letter-spacing:.22em;color:#c9a23a}
@@ -3306,7 +3306,7 @@ body.gerente .xm-box,body.gerente .xm-chip button{display:none}
 .nv.nv-own[data-k] .cx-tier b,.nv.nv-own[data-k] .cx-bl b,.nv.nv-own[data-k] .cx-br b,.nv.nv-own[data-k] .cx-nfc b{color:#e6c35c!important;text-shadow:0 0 8px rgba(212,175,55,.35)!important}
 .nv.nv-own[data-k] .nv-card{box-shadow:0 26px 50px rgba(0,0,0,.7),0 0 0 1px rgba(212,175,55,.55),inset 0 1px 0 rgba(255,255,255,.18)!important}
 </style><style id="xm-firma">
-.xm-fb{border:0;background:none;padding:0;color:#ffc83d;font:800 12px "Bricolage Grotesque",sans-serif;text-decoration:underline;cursor:pointer}
+.xm-fb{position:relative;z-index:2;display:inline-block;padding:6px 4px;margin:-6px -4px;border:0;background:none;color:#ffc83d;font:800 12px "Bricolage Grotesque",sans-serif;text-decoration:underline;cursor:pointer}
 .cx-bl.xm-fon b{display:none}
 .cx-bl .xm-fsig{display:block;height:6.2cqw;max-width:30cqw;object-fit:contain;object-position:left bottom;margin-top:-.6cqw;filter:drop-shadow(0 0 .4cqw rgba(212,175,55,.45))}
 .nvb .xm-fon b{display:none}
@@ -11829,12 +11829,13 @@ if(!window.PP_LIBRO_SOLO){setInterval(dueno,900);dueno()}
   var ultD=null;
   function aplicaCliente(d){d=d||ultD;if(!d)return;ultD=d;var box=document.querySelector('[data-nv]'),sc=document.querySelector('[data-s-card]');if(!box||!sc)return;
     if(document.body.classList.contains('owner'))return;
-    var x=busca(d.whatsapp),cd=sc.querySelector('.xm-card');
+    var x=busca(d.whatsapp),cds=document.querySelectorAll('.xm-card'),cd=cds[0]||null;for(var ci=1;ci<cds.length;ci++)cds[ci].remove();
     box.classList.toggle('nv-own',!!x);var scx=sc.querySelector('.sc');if(scx)scx.classList.toggle('xm-sc',!!x);
     if(x){var nm=box.querySelector('[data-nv-name]'),lv=box.querySelector('[data-nv-lv]');if(lv)lv.textContent='Miembro exclusivo';if(nm)nm.textContent=x.r==='Equipo Paradise'?'Equipo':x.r;
       if(!cd){cd=document.createElement('div');cd.className='xm-card';box.parentNode.insertBefore(cd,box)}
-      cd.innerHTML='<span class="xm-i">👑</span><div><small>MIEMBRO EXCLUSIVO</small><b>'+esc(x.r)+' · Paradise Pop Corn</b><span>Gracias por ser parte del equipo 🍿 · <button type="button" class="xm-fb" data-xf>'+(leeF(d.whatsapp)?'✍️ Cambiar mi firma':'✍️ Poner mi firma')+'</button></span></div>';
-      cd.querySelector('[data-xf]').onclick=function(){pideFirma(d,x)};
+      var htm='<span class="xm-i">👑</span><div><small>MIEMBRO EXCLUSIVO</small><b>'+esc(x.r)+' · Paradise Pop Corn</b><span>Gracias por ser parte del equipo 🍿 · <button type="button" class="xm-fb" data-xf>'+(leeF(d.whatsapp)?'✍️ Cambiar mi firma':'✍️ Poner mi firma')+'</button></span></div>';
+      if(cd._h!==htm){cd.innerHTML=htm;cd._h=htm}
+      cd.querySelector('[data-xf]').onclick=function(e){e.preventDefault();e.stopPropagation();pideFirma(d,x)};
       pintaFirma(leeF(d.whatsapp));
       if(!leeF(d.whatsapp)&&!pidioF[h(d.whatsapp)]){pidioF[h(d.whatsapp)]=1;
         if(xmOn()&&x.fi){xmApi({accion:'exFirmaVer',h:h(d.whatsapp)}).then(function(r){if(r&&r.firma){try{localStorage.setItem(kF(d.whatsapp),r.firma)}catch(e){}aplicaCliente(d)}}).catch(function(){})}
