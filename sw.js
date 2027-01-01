@@ -4,7 +4,7 @@ try { importScripts('https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js')
 // Paradise Pop Corn — la página abre aunque no haya internet
 // 1) Con internet: siempre muestra la versión más nueva y la guarda.
 // 2) Sin internet: muestra la última versión guardada (con sus fotos).
-const CACHE = 'paradise-v148';
+const CACHE = 'paradise-v150';
 const OFFLINE = './offline.html';
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 const CORE = [
@@ -13,8 +13,8 @@ const CORE = [
   './icon-maskable-192.png', './icon-maskable-512.png', './og-image.jpg', './fz-co-luces.webp',
   // App Paradise Owner (modo dueño): abre aunque no haya internet
   './dueno.html', './manifest-dueno.json', './IMG_0476.png', './IMG_0477.png',
-  './gerente.html', './Album_de_Pops.html',
-  './Album_de_Pops_Capitulo2.html',
+  './gerente.html',
+  // Los álbumes (pesados) se guardan la primera vez que se abren, no al instalar
   // Reporte del jefe (abre desde la notificación, también sin internet)
   './reporte.html', './pops-aviso.png', './IMG_4911.webp', './IMG_4912.webp', './IMG_0949.webp', './IMG_0950.webp', './IMG_0951.webp', './img-bce868c739.webp', './IMG_0623.png', './IMG_0624.png', './IMG_0625.png'
 ];
@@ -91,6 +91,31 @@ function cacheKey(url) {
 function page(event) {
   const req = event.request;
   const key = cacheKey(req.url);
+  // Páginas pesadas (club, dueño, gerente): abren AL INSTANTE con la copia guardada
+  // y la versión nueva se baja por detrás (con internet lento ya no se queda a medias).
+  if (/\/(club|dueno|gerente)\.html$/.test(key)) {
+    const bajar = fetch(req, { cache: 'no-cache' }).then((res) => {
+      if (res && res.ok && !res.redirected) return caches.open(CACHE).then((c) => c.put(key, res.clone()).then(() => res));
+      return res;
+    });
+    const firma = (r) => r ? [r.headers.get('etag'), r.headers.get('last-modified'), r.headers.get('content-length')].join('|') : '';
+    return caches.open(CACHE).then((c) => c.match(key))
+      .then((hit) => hit || caches.match(key, { ignoreSearch: true }))
+      .then((hit) => {
+        if (hit) {
+          const vieja = firma(hit);
+          // Si la versión de internet es distinta a la guardada, avisa a la página para que se recargue sola
+          event.waitUntil(bajar.then((res) => {
+            if (!res || !res.ok || firma(res) === vieja) return;
+            return new Promise((ok) => setTimeout(ok, 400)).then(() => self.clients.matchAll({ type: 'window' })).then((cs) => cs.forEach((cl) => {
+              if (cacheKey(cl.url) === key) cl.postMessage({ t: 'pp-nueva' });
+            }));
+          }).catch(() => {}));
+          return hit;
+        }
+        return bajar.catch(() => caches.match(OFFLINE).then((h) => h || sinRed()));
+      });
+  }
   // La copia se saca EN CUANTO llega la página (antes de que el navegador la lea),
   // si no, la copia fallaba sin avisar y sin internet se quedaba la versión vieja.
   let copia = null;
